@@ -43,7 +43,9 @@ export default function Navbar() {
 
   // Transparent + light treatment while sitting on a dark hero
   const lightTop =
-    pathname === '/privacy' || pathname === '/terms' || pathname.startsWith('/blog/')
+    pathname === '/privacy' ||
+    pathname === '/terms' ||
+    pathname.startsWith('/blog/')
   const dark = !scrolled && !open && !lightTop
   const solid = scrolled || open
 

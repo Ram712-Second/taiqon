@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -11,181 +12,6 @@ const facts = [
   { label: '30+ enterprise clients', dot: '#3ee6c4' },
   { label: '98% satisfaction', dot: '#f4c95d' },
 ]
-
-const stackSlabs = [
-  {
-    delta: 0,
-    accent: '#f4c95d',
-    label: 'INTERFACE',
-    sub: 'Next.js · React',
-  },
-  {
-    delta: 140,
-    accent: '#f7f3eb',
-    label: 'API & SERVICES',
-    sub: 'Node.js · Python',
-  },
-  {
-    delta: 280,
-    accent: '#ff6a45',
-    label: 'AI LAYER',
-    sub: 'Retrieval · Evals · Guardrails',
-  },
-  {
-    delta: 420,
-    accent: '#3ee6c4',
-    label: 'DATA & CLOUD',
-    sub: 'PostgreSQL · Kubernetes',
-  },
-]
-
-function SystemStack() {
-  return (
-    <svg
-      viewBox="0 0 800 640"
-      className="h-auto w-full"
-      fill="none"
-      aria-hidden="true"
-    >
-      {/* Technical guide lines */}
-      <g stroke="#f7f3eb" strokeOpacity="0.08" strokeWidth="1">
-        <path d="M400 18 V622" strokeDasharray="3 6" />
-        <path d="M72 110 H108 M72 250 H108 M72 390 H108 M72 530 H108" />
-        <path d="M52 110 V530" />
-        <path d="M54 110 H72 M54 250 H72 M54 390 H72 M54 530 H72" />
-        <path d="M702 110 H728 M702 250 H728 M702 390 H728 M702 530 H728" />
-        <path d="M728 110 V530" />
-      </g>
-      <g
-        fill="#f7f3eb"
-        fillOpacity="0.32"
-        fontFamily="var(--font-mono)"
-        fontSize="9"
-        letterSpacing="0.12em"
-      >
-        <text x="36" y="113">01</text>
-        <text x="36" y="253">02</text>
-        <text x="36" y="393">03</text>
-        <text x="36" y="533">04</text>
-        <text x="738" y="113">EDGE</text>
-        <text x="738" y="253">CORE</text>
-        <text x="738" y="393">INTEL</text>
-        <text x="738" y="533">STORE</text>
-      </g>
-
-      {/* Node markers between layers */}
-      {[180, 320, 460].map((cy) => (
-        <g key={cy}>
-          <circle cx="400" cy={cy} r="7" fill="#041512" stroke="#3ee6c4" strokeOpacity="0.4" />
-          <circle cx="400" cy={cy} r="2" fill="#3ee6c4" />
-        </g>
-      ))}
-
-      {/* Isometric layers */}
-      {stackSlabs.map((slab, i) => (
-        <g key={slab.label} transform={`translate(0 ${slab.delta})`}>
-          {/* Side faces */}
-          <polygon
-            points="170,110 400,165 400,177 170,122"
-            fill={slab.accent}
-            fillOpacity="0.16"
-            stroke={slab.accent}
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-          <polygon
-            points="400,165 630,110 630,122 400,177"
-            fill={slab.accent}
-            fillOpacity="0.08"
-            stroke={slab.accent}
-            strokeOpacity="0.2"
-            strokeWidth="1"
-          />
-          {/* Top surface */}
-          <polygon
-            points="400,55 630,110 400,165 170,110"
-            fill="#08241d"
-            fillOpacity={i === 2 ? '0.96' : '0.9'}
-            stroke={slab.accent}
-            strokeOpacity={i === 2 ? '0.85' : '0.5'}
-            strokeWidth="1.2"
-          />
-          {/* Inner guide */}
-          <polygon
-            points="400,72 574,110 400,148 226,110"
-            fill="none"
-            stroke={slab.accent}
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
-          {/* Corner ticks */}
-          <path
-            d="M400 55 V63 M630 110 H622 M400 165 V157 M170 110 H178"
-            stroke={slab.accent}
-            strokeOpacity="0.65"
-            strokeWidth="1.2"
-          />
-          {/* Labels */}
-          <text
-            x="400"
-            y="112"
-            textAnchor="middle"
-            fill={slab.accent}
-            fontFamily="var(--font-mono)"
-            fontSize="11"
-            letterSpacing="0.14em"
-          >
-            {slab.label}
-          </text>
-          <text
-            x="400"
-            y="128"
-            textAnchor="middle"
-            fill="#f7f3eb"
-            fillOpacity="0.5"
-            fontFamily="var(--font-mono)"
-            fontSize="8.5"
-            letterSpacing="0.06em"
-          >
-            {slab.sub}
-          </text>
-        </g>
-      ))}
-
-      {/* Accent pulse node on top layer */}
-      <circle cx="400" cy="55" r="3.5" fill="#f4c95d" />
-      <circle cx="400" cy="55" r="9" stroke="#f4c95d" strokeOpacity="0.35" />
-    </svg>
-  )
-}
-
-function DeployPanel() {
-  return (
-    <div className="pointer-events-auto hidden w-[290px] rounded-[8px] border border-[#f7f3eb]/12 bg-[#041512]/70 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.35)] backdrop-blur-md lg:block">
-      <div className="flex items-center justify-between border-b border-[#f7f3eb]/10 pb-2.5">
-        <span className="mono-label text-[9px] text-[#f7f3eb]/40">deploy.log</span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-          <span className="mono-label text-[9px] text-signal/85">live</span>
-        </span>
-      </div>
-      <div className="mt-3 space-y-2 font-mono text-[10.5px] leading-relaxed">
-        <p className="text-[#f7f3eb]/65">
-          <span className="text-ember">$</span> taiqon deploy --env production
-        </p>
-        <p className="text-[#f7f3eb]/50">
-          <span className="text-signal">✓</span> architecture verified
-        </p>
-        <p className="text-[#f7f3eb]/50">
-          <span className="text-signal">✓</span> 184 checks passed
-        </p>
-        <p className="text-[#f7f3eb]/50">
-          <span className="text-signal">●</span> ready · me-central-1
-        </p>
-      </div>
-    </div>
-  )
-}
 
 export function ParallaxComponent() {
   const parallaxRef = useRef<HTMLDivElement>(null)
@@ -210,10 +36,10 @@ export function ParallaxComponent() {
       })
 
       const layers = [
-        { layer: '1', yPercent: 70 },
-        { layer: '2', yPercent: 55 },
-        { layer: '3', yPercent: 40 },
-        { layer: '4', yPercent: 10 },
+        { layer: '1', yPercent: 32 },
+        { layer: '2', yPercent: 24 },
+        { layer: '3', yPercent: 14 },
+        { layer: '4', yPercent: 4 },
       ]
 
       layers.forEach((layerObj, idx) => {
@@ -228,7 +54,6 @@ export function ParallaxComponent() {
       })
     }
 
-    // Refresh once fonts settle without hijacking native scrolling
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh())
     }
@@ -243,140 +68,149 @@ export function ParallaxComponent() {
   return (
     <div className="parallax relative" ref={parallaxRef}>
       <section
-        className="parallax__header relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-[#041512] text-[#f7f3eb]"
+        className="parallax__header grain relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[#050807] text-[#f4efe4]"
         aria-labelledby="hero-title"
       >
         <div data-parallax-layers className="parallax__layers absolute inset-0">
-          {/* Layer 1 — deep tech backdrop */}
+          {/* Layer 1 — monochrome skyline + cinematic vignette */}
           <div
             data-parallax-layer="1"
             className="parallax__layer-bg absolute inset-0 z-[1] will-change-transform"
           >
+            <Image
+              src="/dubai-skyline.png"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-bottom opacity-70"
+              style={{ filter: 'grayscale(1) contrast(1.3) brightness(0.6)' }}
+            />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(55% 65% at 84% 18%, rgba(255,106,69,0.16) 0%, rgba(4,21,18,0) 62%), radial-gradient(55% 65% at 6% 96%, rgba(62,230,196,0.18) 0%, rgba(4,21,18,0) 65%), #041512',
+                  'linear-gradient(180deg, rgba(4,7,6,0.78) 0%, rgba(4,7,6,0.28) 38%, rgba(4,7,6,0.58) 72%, #050807 100%)',
               }}
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
-                backgroundImage:
-                  'linear-gradient(to right, rgba(247,243,235,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(247,243,235,0.05) 1px, transparent 1px)',
-                backgroundSize: '72px 72px',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 90% 80% at 50% 45%, black 20%, transparent 100%)',
-                maskImage:
-                  'radial-gradient(ellipse 90% 80% at 50% 45%, black 20%, transparent 100%)',
+                background:
+                  'linear-gradient(90deg, rgba(4,7,6,0.96) 0%, rgba(4,7,6,0.82) 34%, rgba(4,7,6,0.28) 68%, rgba(4,7,6,0.18) 100%)',
               }}
             />
-            {/* Blueprint diagonal guides */}
-            <svg
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full opacity-40"
-              preserveAspectRatio="none"
-              viewBox="0 0 1440 900"
-              fill="none"
-            >
-              <path d="M-80 740 L760 0" stroke="#3ee6c4" strokeOpacity="0.12" />
-              <path d="M1220 900 L1520 600" stroke="#f4c95d" strokeOpacity="0.16" />
-              <path d="M980 0 L1440 460" stroke="#f7f3eb" strokeOpacity="0.07" strokeDasharray="4 8" />
-            </svg>
           </div>
 
-          {/* Layer 2 — isometric system stack */}
+          {/* Layer 2 — restrained ambient light */}
           <div
             data-parallax-layer="2"
             className="parallax__layer-art pointer-events-none absolute inset-0 z-[2] will-change-transform"
             aria-hidden="true"
           >
-            <div className="absolute right-[-42%] top-[7%] w-[clamp(430px,120vw,600px)] opacity-25 sm:right-[-20%] sm:opacity-40 lg:right-[-2%] lg:top-[12%] lg:w-[clamp(480px,47vw,760px)] lg:opacity-95 xl:right-[1%]">
-              <SystemStack />
-            </div>
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(42% 52% at 74% 32%, rgba(62,230,196,0.14) 0%, rgba(5,8,7,0) 66%), radial-gradient(36% 44% at 10% 82%, rgba(244,201,93,0.11) 0%, rgba(5,8,7,0) 70%)',
+              }}
+            />
+            <div className="absolute left-1/2 top-[20%] hidden h-[540px] w-[540px] -translate-x-1/2 rounded-full border border-white/[0.045] lg:block" />
+            <div className="absolute left-1/2 top-[28%] hidden h-[360px] w-[360px] -translate-x-1/2 rounded-full border border-white/[0.035] lg:block" />
+            <div
+              className="absolute inset-x-0 bottom-[18%] h-px opacity-50"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 0%, rgba(244,201,93,0.28) 28%, rgba(62,230,196,0.22) 72%, transparent 100%)',
+              }}
+            />
           </div>
 
           {/* Layer 3 — statement */}
           <div
             data-parallax-layer="3"
-            className="parallax__layer-title pointer-events-none absolute inset-0 z-[3] flex flex-col justify-start px-5 pt-[calc(var(--header-h)+3.25rem)] will-change-transform sm:px-8 sm:pt-[calc(var(--header-h)+3.75rem)] md:px-10 lg:justify-center lg:px-[4vw] lg:pb-[clamp(110px,19vh,190px)] lg:pt-[calc(var(--header-h)+10px)]"
+            className="parallax__layer-title pointer-events-none absolute inset-0 z-[3] flex flex-col justify-start px-6 pt-[calc(var(--header-h)+3.25rem)] will-change-transform sm:px-8 sm:pt-[calc(var(--header-h)+4rem)] md:px-10 lg:justify-center lg:px-[6vw] lg:pb-[120px] lg:pt-[calc(var(--header-h)+8px)] xl:px-[7vw]"
           >
-            <div className="max-w-[760px]">
-              <p className="mono-label text-[10px] text-ember sm:text-[11px]">
-                AI · Product · Cloud · Training
-              </p>
+            <div className="max-w-5xl">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
+                <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
+                  TAIQON — Engineering Studio · Dubai &amp; Kerala
+                </span>
+              </div>
+
               <h1
                 id="hero-title"
-                className="mt-4 font-display font-semibold uppercase leading-[0.82] tracking-[-0.05em] text-[#f7f3eb] text-[clamp(2.25rem,8.4vw,8.8rem)]"
-                style={{ textShadow: '0 8px 50px rgba(4,21,18,0.55)' }}
+                className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(2.2rem,9vw,4rem)] md:mt-7 lg:text-[clamp(4rem,7.2vw,7.4rem)]"
               >
-                Software
+                Hard problems.
                 <br />
-                that holds
-                <br />
-                <span className="font-serif text-[1.08em] font-normal normal-case italic leading-[0.8] tracking-[-0.02em] text-signal">
-                  up.
+                <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
+                  Calm software.
                 </span>
               </h1>
+
+              <p
+                className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
+                style={{ textShadow: '0 2px 20px rgba(5,8,7,0.5)' }}
+              >
+                We design, build and run AI systems, digital products and cloud platforms for
+                organisations that need them to work in the real world — and train the teams who
+                operate them.
+              </p>
+
+              <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">
+                <Link
+                  href="/contact"
+                  className="btn w-full rounded-full bg-[#f4efe4] px-7 text-[#0b1210] hover:bg-[#e6d2a8] sm:w-auto"
+                >
+                  Start a project
+                  <ArrowUpRight size={16} strokeWidth={1.75} />
+                </Link>
+                <Link
+                  href="#what-we-do"
+                  className="btn btn-outline-light w-full rounded-full px-7 sm:w-auto"
+                >
+                  Explore what we do
+                  <ArrowDown size={16} strokeWidth={1.75} />
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Layer 4 — meta rail + CTAs + foreground */}
+          {/* Layer 4 — facts rail */}
           <div
             data-parallax-layer="4"
-            className="parallax__layer-content pointer-events-none absolute inset-0 z-[4] flex flex-col justify-end px-5 pb-6 will-change-transform sm:px-8 md:px-10 lg:px-[4vw] lg:pb-8"
+            className="parallax__layer-content pointer-events-none absolute inset-x-0 bottom-0 z-[4] px-6 pb-6 will-change-transform sm:px-8 md:px-10 lg:px-[6vw] lg:pb-8 xl:px-[7vw]"
           >
-            <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-8">
-              <div className="pointer-events-auto md:col-span-7">
-                <p className="max-w-[46ch] text-[14px] leading-[1.65] text-[#f7f3eb]/75 md:text-[16px]">
-                  An engineering studio in Dubai and Kerala. We design, build and run AI systems,
-                  digital products and cloud platforms — and train the teams who operate them.
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <Link href="/contact" className="btn btn-light w-full sm:w-auto">
-                    Start a project
-                    <ArrowUpRight size={16} strokeWidth={1.75} />
-                  </Link>
-                  <Link href="#what-we-do" className="btn btn-outline-light w-full sm:w-auto">
-                    Explore what we do
-                    <ArrowDown size={16} strokeWidth={1.75} />
-                  </Link>
-                </div>
-                <p className="mono-label mt-5 text-[9px] text-[#f7f3eb]/45 md:hidden">
-                  50+ systems · 30+ clients · 98% satisfaction
-                </p>
-              </div>
-
-              <div className="pointer-events-auto hidden md:col-span-5 md:flex md:flex-col md:items-end md:justify-end md:gap-4 lg:gap-5">
-                <DeployPanel />
-                <div className="flex flex-col items-end gap-2">
-                  {facts.map((f) => (
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#f4efe4]/15 pt-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {facts.map((f) => (
+                  <span
+                    key={f.label}
+                    className="inline-flex items-center gap-2 text-[12px] text-[#f4efe4]/50"
+                  >
                     <span
-                      key={f.label}
-                      className="inline-flex items-center gap-2.5 text-[12px] text-[#f7f3eb]/55"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: f.dot }}
-                        aria-hidden="true"
-                      />
-                      {f.label}
-                    </span>
-                  ))}
-                </div>
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: f.dot }}
+                      aria-hidden="true"
+                    />
+                    {f.label}
+                  </span>
+                ))}
               </div>
+              <a
+                href="#what-we-do"
+                className="mono-label inline-flex items-center gap-2 text-[10px] text-[#f4efe4]/40 transition-colors hover:text-[#f4efe4]/80"
+              >
+                Scroll to explore
+                <ArrowDown size={13} strokeWidth={1.5} />
+              </a>
             </div>
           </div>
         </div>
-
-        {/* Bottom fade into next section */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28"
-          style={{ background: 'linear-gradient(180deg, rgba(4,21,18,0) 0%, #041512 100%)' }}
-        />
       </section>
     </div>
   )
