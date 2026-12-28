@@ -44,7 +44,7 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <div className="rounded-[6px] border border-line bg-mist p-8 md:p-10">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-teal/40 bg-white text-teal-dark">
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-teal/40 bg-cream text-teal-dark">
           <Check size={17} strokeWidth={1.75} />
         </span>
         <h3 className="display-md mt-6 text-ink">Your email client should now be open.</h3>
@@ -124,7 +124,7 @@ export default function ContactForm() {
             name="service"
             value={form.service}
             onChange={(e) => update('service', e.target.value)}
-            className="field appearance-none bg-white"
+            className="field appearance-none bg-cream"
           >
             <option value="">Select a service</option>
             {capabilities.map((c) => (
@@ -146,7 +146,7 @@ export default function ContactForm() {
           name="budget"
           value={form.budget}
           onChange={(e) => update('budget', e.target.value)}
-          className="field appearance-none bg-white"
+          className="field appearance-none bg-cream"
         >
           <option value="">Select a range</option>
           {budgets.map((b) => (

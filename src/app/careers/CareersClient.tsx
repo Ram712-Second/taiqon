@@ -127,7 +127,7 @@ export default function CareersClient() {
                 {jobListings.map((job) => (
                   <div
                     key={job.id}
-                    className="bg-white rounded-2xl shadow-md overflow-hidden border border-[#2c8cac]/10"
+                    className="bg-cream rounded-2xl shadow-md overflow-hidden border border-[#2c8cac]/10"
                   >
                     {/* ── JOB HEADER (clickable) ── */}
                     <button
@@ -207,7 +207,7 @@ export default function CareersClient() {
                           </h4>
 
                           {submitted ? (
-                            <div className="flex items-center gap-3 bg-white border border-[#2c8cac]/30 text-[#1a6f8a] p-5 rounded-xl">
+                            <div className="flex items-center gap-3 bg-cream border border-[#2c8cac]/30 text-[#1a6f8a] p-5 rounded-xl">
                               <CheckCircle className="w-6 h-6 text-[#2c8cac] flex-shrink-0" />
                               <div>
                                 <p className="font-bold">Application Submitted!</p>
@@ -221,7 +221,7 @@ export default function CareersClient() {
                                   type="text"
                                   placeholder="Full Name *"
                                   required
-                                  className="px-4 py-3 bg-white border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
+                                  className="px-4 py-3 bg-cream border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
                                   value={formData.name}
                                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                 />
@@ -229,7 +229,7 @@ export default function CareersClient() {
                                   type="email"
                                   placeholder="Email Address *"
                                   required
-                                  className="px-4 py-3 bg-white border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
+                                  className="px-4 py-3 bg-cream border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
                                   value={formData.email}
                                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                 />
@@ -239,14 +239,14 @@ export default function CareersClient() {
                                 <input
                                   type="tel"
                                   placeholder="Phone Number"
-                                  className="px-4 py-3 bg-white border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm"
+                                  className="px-4 py-3 bg-cream border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm"
                                   value={formData.phone}
                                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                 />
                                 <input
                                   type="url"
                                   placeholder="LinkedIn Profile URL"
-                                  className="px-4 py-3 bg-white border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
+                                  className="px-4 py-3 bg-cream border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm"
                                   value={formData.linkedin}
                                   onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
                                 />
@@ -256,7 +256,7 @@ export default function CareersClient() {
                                 placeholder="Cover Letter — tell us why you're a great fit *"
                                 required
                                 rows={5}
-                                className="w-full px-4 py-3 bg-white border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm resize-none"
+                                className="w-full px-4 py-3 bg-cream border border-[#2c8cac]/25 rounded-xl text-[#1a6f8a] placeholder-[#2c8cac]/50 focus:outline-none focus:ring-2 focus:ring-[#2c8cac] focus:border-transparent text-sm resize-none"
                                 value={formData.coverLetter}
                                 onChange={(e) => setFormData({ ...formData, coverLetter: e.target.value })}
                               />

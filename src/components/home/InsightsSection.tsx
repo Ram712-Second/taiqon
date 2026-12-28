@@ -23,7 +23,7 @@ function formatDate(iso: string) {
 
 export default function InsightsSection({ posts }: { posts: InsightPost[] }) {
   return (
-    <section className="section-pad border-b border-line bg-white">
+    <section className="section-pad border-b border-line bg-cream">
       <Container>
         <SectionHeader
           index="05"

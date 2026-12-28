@@ -5,7 +5,7 @@ import { principles } from '@/content/site'
 
 export default function Principles() {
   return (
-    <section className="section-pad border-b border-line bg-white">
+    <section className="section-pad border-b border-line bg-paper">
       <Container>
         <SectionHeader
           index="03"

@@ -126,7 +126,7 @@ export default async function BlogPage({
         }
       />
 
-      <section className="border-b border-line bg-white">
+      <section className="border-b border-line bg-cream">
         <Container>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
             <Link
@@ -156,7 +156,7 @@ export default async function BlogPage({
         </Container>
       </section>
 
-      <section className="section-pad border-b border-line bg-white">
+      <section className="section-pad border-b border-line bg-cream">
         <Container>
           {!featured ? (
             <div className="border-t border-line pt-10">

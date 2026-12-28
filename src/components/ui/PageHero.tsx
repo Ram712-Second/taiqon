@@ -12,10 +12,10 @@ type PageHeroProps = {
 export default function PageHero({ index, label, title, intro, meta }: PageHeroProps) {
   return (
     <section
-      className="relative overflow-hidden border-b border-white/10 pt-[calc(var(--header-h)+4rem)] pb-16 text-white md:pt-[calc(var(--header-h)+6rem)] md:pb-24"
+      className="relative overflow-hidden border-b border-[#f7f3eb]/10 pt-[calc(var(--header-h)+4rem)] pb-16 text-[#f7f3eb] md:pt-[calc(var(--header-h)+6rem)] md:pb-24"
       style={{
         background:
-          'radial-gradient(65% 85% at 82% 18%, rgba(44,140,172,0.28) 0%, rgba(6,24,42,0) 62%), #06182a',
+          'radial-gradient(55% 80% at 88% 8%, rgba(255,106,69,0.18) 0%, rgba(4,21,18,0) 62%), radial-gradient(55% 75% at 72% 85%, rgba(62,230,196,0.12) 0%, rgba(4,21,18,0) 66%), #041512',
       }}
     >
       {/* Blueprint grid */}
@@ -24,7 +24,7 @@ export default function PageHero({ index, label, title, intro, meta }: PageHeroP
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(247,243,235,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(247,243,235,0.05) 1px, transparent 1px)',
           backgroundSize: '76px 76px',
           WebkitMaskImage:
             'radial-gradient(ellipse 85% 80% at 55% 35%, black 25%, transparent 100%)',
@@ -34,28 +34,28 @@ export default function PageHero({ index, label, title, intro, meta }: PageHeroP
 
       <Container className="relative z-10">
         <div className="flex items-center gap-3">
-          <span className="mono-label text-signal">{index}</span>
-          <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-          <span className="mono-label text-white/45">{label}</span>
+          <span className="mono-label text-ember">{index}</span>
+          <span className="h-px w-8 bg-[#f7f3eb]/20" aria-hidden="true" />
+          <span className="mono-label text-[#f7f3eb]/45">{label}</span>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <h1 className="display-xl max-w-5xl text-white lg:col-span-8 [&_.text-teal-dark]:text-signal">
+          <h1 className="display-xl max-w-5xl text-[#f7f3eb] lg:col-span-8 [&_.text-teal-dark]:font-serif [&_.text-teal-dark]:font-normal [&_.text-teal-dark]:italic [&_.text-teal-dark]:tracking-[-0.01em] [&_.text-teal-dark]:text-signal">
             {title}
           </h1>
           {intro && (
-            <div className="max-w-xl text-[16.5px] leading-[1.7] text-white/65 lg:col-span-4 lg:self-end">
+            <div className="max-w-xl text-[16.5px] leading-[1.7] text-[#f7f3eb]/65 lg:col-span-4 lg:self-end">
               {intro}
             </div>
           )}
         </div>
 
         {meta && meta.length > 0 && (
-          <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-white/10 bg-white/10 md:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[#f7f3eb]/10 bg-[#f7f3eb]/10 md:grid-cols-4">
             {meta.map((m) => (
-              <div key={m.label} className="bg-[#0a2136] px-5 py-4">
-                <dt className="mono-label text-white/40">{m.label}</dt>
-                <dd className="mt-2 font-display text-lg font-medium text-white">{m.value}</dd>
+              <div key={m.label} className="bg-[#071f19] px-5 py-4">
+                <dt className="mono-label text-[#f7f3eb]/40">{m.label}</dt>
+                <dd className="mt-2 font-display text-lg font-medium text-[#f7f3eb]">{m.value}</dd>
               </div>
             ))}
           </dl>

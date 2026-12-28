@@ -4,7 +4,7 @@ import { metrics } from '@/content/site'
 
 export default function ProofBand() {
   return (
-    <section className="border-b border-line bg-white py-12 md:py-16">
+    <section className="border-b border-line bg-cream py-12 md:py-16">
       <Container>
         <Reveal>
           <div className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">

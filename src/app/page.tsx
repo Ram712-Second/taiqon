@@ -6,7 +6,7 @@ import ScrollProgress from '@/components/ui/ScrollProgress'
 import Hero from '@/components/home/Hero'
 import ProofBand from '@/components/home/ProofBand'
 import PositioningSection from '@/components/home/PositioningSection'
-import ProcessSticky from '@/components/home/ProcessSticky'
+import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
 import StackGrid from '@/components/home/StackGrid'
 import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
@@ -133,7 +133,7 @@ async function LatestInsights() {
 
 function InsightsFallback() {
   return (
-    <section className="section-pad border-b border-line bg-white" aria-hidden="true">
+    <section className="section-pad border-b border-line bg-cream" aria-hidden="true">
       <div className="mx-auto w-full max-w-[1320px] px-5 md:px-8 lg:px-12">
         <div className="h-3 w-28 bg-line" />
         <div className="mt-8 h-10 w-2/3 max-w-xl bg-line/70" />
@@ -159,7 +159,7 @@ export default function Home() {
       <Hero />
       <ProofBand />
       <PositioningSection />
-      <ProcessSticky />
+      <StoryProcess />
       <Principles />
       <StackGrid />
       <Suspense fallback={<InsightsFallback />}>

@@ -50,7 +50,7 @@ export default function RegisterForm({ initialProgramme }: { initialProgramme?: 
   if (submitted) {
     return (
       <div className="p-8 md:p-10">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-teal/40 bg-white text-teal-dark">
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-teal/40 bg-cream text-teal-dark">
           <Check size={17} strokeWidth={1.75} />
         </span>
         <h3 className="display-md mt-6 text-ink">Registration request ready to send.</h3>

@@ -52,7 +52,7 @@ export default function TrainingPage() {
       />
 
       {/* Programme index */}
-      <section className="border-b border-line bg-white">
+      <section className="border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {programmes.map((p, i) => (
@@ -81,7 +81,7 @@ export default function TrainingPage() {
           key={p.slug}
           id={p.slug}
           className={`section-pad scroll-mt-16 border-b border-line ${
-            i % 2 === 1 ? 'bg-mist' : 'bg-white'
+            i % 2 === 1 ? 'bg-mist' : 'bg-cream'
           }`}
         >
           <Container>
@@ -99,15 +99,15 @@ export default function TrainingPage() {
                   </p>
 
                   <dl className="mt-8 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-line bg-line">
-                    <div className="bg-white px-4 py-3.5">
+                    <div className="bg-cream px-4 py-3.5">
                       <dt className="mono-label text-ink-mute">Duration</dt>
                       <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.duration}</dd>
                     </div>
-                    <div className="bg-white px-4 py-3.5">
+                    <div className="bg-cream px-4 py-3.5">
                       <dt className="mono-label text-ink-mute">Level</dt>
                       <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.level}</dd>
                     </div>
-                    <div className="col-span-2 bg-white px-4 py-3.5">
+                    <div className="col-span-2 bg-cream px-4 py-3.5">
                       <dt className="mono-label text-ink-mute">Format</dt>
                       <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.mode}</dd>
                     </div>

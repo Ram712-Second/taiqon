@@ -6,7 +6,7 @@ import { site } from '@/content/site'
 
 export default function CtaBand() {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-white">
+    <section className="paper-grid relative overflow-hidden border-b border-line">
       <Container className="py-20 md:py-28">
         <div className="flex items-center gap-3">
           <span className="mono-label text-teal-dark">Next step</span>
@@ -47,7 +47,7 @@ export default function CtaBand() {
               className="group inline-flex items-center gap-3 text-[14px] font-medium text-ink transition-colors hover:text-teal-dark"
             >
               Start a conversation
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
                 <ArrowUpRight size={18} strokeWidth={1.5} />
               </span>
             </Link>

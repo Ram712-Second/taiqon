@@ -54,7 +54,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] transition-[background-color,border-color] duration-300 ${solid
-            ? 'border-b border-line bg-white/95 backdrop-blur-md'
+            ? 'border-b border-line bg-[#fcf9f2]/95 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
           }`}
       >
@@ -103,7 +103,7 @@ export default function Navbar() {
 
                   {servicesOpen && (
                     <div className="absolute left-1/2 top-full w-[520px] -translate-x-1/2 pt-2">
-                      <div className="overflow-hidden rounded-[6px] border border-line bg-white shadow-[0_18px_50px_rgba(10,37,64,0.10)]">
+                      <div className="overflow-hidden rounded-[6px] border border-line bg-cream shadow-[0_18px_50px_rgba(10,37,64,0.10)]">
                         {capabilities.map((c) => (
                           <Link
                             key={c.slug}

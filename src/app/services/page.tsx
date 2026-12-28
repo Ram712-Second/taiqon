@@ -59,7 +59,7 @@ export default function ServicesPage() {
       />
 
       {/* Service index */}
-      <section className="border-b border-line bg-white">
+      <section className="border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {serviceDetails.map((c, i) => (
@@ -85,7 +85,7 @@ export default function ServicesPage() {
           key={c.slug}
           id={c.slug}
           className={`section-pad scroll-mt-16 border-b border-line ${
-            i % 2 === 1 ? 'bg-mist' : 'bg-white'
+            i % 2 === 1 ? 'bg-mist' : 'bg-cream'
           }`}
         >
           <Container>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
       ))}
 
       {/* Engagement models */}
-      <section className="section-pad border-b border-line bg-white">
+      <section className="section-pad border-b border-line bg-cream">
         <Container>
           <SectionHeader
             index="02"
@@ -218,7 +218,7 @@ export default function ServicesPage() {
           />
           <ol className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((s) => (
-              <li key={s.number} className="bg-white p-6">
+              <li key={s.number} className="bg-cream p-6">
                 <span className="mono-label text-teal-dark">{s.number}</span>
                 <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.025em] text-ink">
                   {s.title}

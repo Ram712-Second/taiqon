@@ -77,7 +77,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="section-pad border-b border-line bg-white">
+      <section className="section-pad border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
@@ -156,7 +156,7 @@ export default function AboutPage() {
           />
 
           <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-line bg-line md:grid-cols-2">
-            <div className="bg-white p-7 md:p-9">
+            <div className="bg-cream p-7 md:p-9">
               <p className="mono-label text-teal-dark">Headquarters</p>
               <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
                 Dubai, UAE
@@ -166,7 +166,7 @@ export default function AboutPage() {
               </p>
               <p className="mono-label mt-8 text-ink-mute">GST · GMT+4</p>
             </div>
-            <div className="bg-white p-7 md:p-9">
+            <div className="bg-cream p-7 md:p-9">
               <p className="mono-label text-teal-dark">Delivery studio</p>
               <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
                 Kerala, India

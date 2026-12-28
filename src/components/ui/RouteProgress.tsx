@@ -75,7 +75,7 @@ export default function RouteProgress() {
       }`}
     >
       <div
-        className="h-full bg-signal shadow-[0_0_10px_rgba(79,202,228,0.65)] transition-[width] duration-300 ease-out"
+        className="h-full bg-signal shadow-[0_0_10px_rgba(62,230,196,0.65)] transition-[width] duration-300 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

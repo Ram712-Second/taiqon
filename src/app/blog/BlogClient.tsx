@@ -70,7 +70,7 @@ function PostCard({ post }: { post: BlogPostSummary }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+      className="group bg-cream rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       <BlogImage src={post.image} category={post.category} className="h-40" />
 
@@ -152,7 +152,7 @@ export default function BlogClient({ posts }: { posts: BlogPostSummary[] }) {
                     className={`rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide uppercase transition-all duration-200 ${
                       filter === f
                         ? 'border-teal bg-teal text-white shadow-sm'
-                        : 'border-[#2c8cac]/25 bg-white text-teal-dark hover:border-teal hover:text-teal'
+                        : 'border-[#2c8cac]/25 bg-cream text-teal-dark hover:border-teal hover:text-teal'
                     }`}
                   >
                     {f}
@@ -173,7 +173,7 @@ export default function BlogClient({ posts }: { posts: BlogPostSummary[] }) {
 
                   <Link
                     href={`/blog/${featured.slug}`}
-                    className="group grid md:grid-cols-2 bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                    className="group grid md:grid-cols-2 bg-cream rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
                   >
                     <BlogImage
                       src={featured.image}

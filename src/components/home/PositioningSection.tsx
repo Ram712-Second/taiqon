@@ -32,7 +32,7 @@ const practices = [
 
 export default function PositioningSection() {
   return (
-    <section id="what-we-do" className="relative scroll-mt-20 overflow-hidden border-b border-line bg-[#f7f8f5] py-20 md:py-28">
+    <section id="what-we-do" className="relative scroll-mt-20 overflow-hidden border-b border-line bg-paper py-20 md:py-28">
       <Container className="relative">
         <div
           aria-hidden="true"
@@ -56,7 +56,10 @@ export default function PositioningSection() {
               <h2 className="font-display font-semibold leading-[0.98] tracking-[-0.04em] text-ink text-[clamp(2.6rem,6.4vw,5.6rem)] lg:col-span-8">
                 We make complex
                 <br />
-                systems <span className="text-teal-dark">work</span>
+                systems{' '}
+                <span className="font-serif text-[1.06em] font-normal italic tracking-[-0.015em] text-teal-dark">
+                  work
+                </span>
                 <br />
                 in the real world.
               </h2>

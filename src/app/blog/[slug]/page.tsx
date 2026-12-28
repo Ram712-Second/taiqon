@@ -114,7 +114,7 @@ export default async function BlogPost({
         </header>
 
         {post.imageUrl && (
-          <div className="border-b border-line bg-white py-8">
+          <div className="border-b border-line bg-cream py-8">
             <Container>
               <img
                 src={post.imageUrl}
@@ -125,7 +125,7 @@ export default async function BlogPost({
           </div>
         )}
 
-        <div className="bg-white py-14 md:py-20">
+        <div className="bg-cream py-14 md:py-20">
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <aside className="hidden lg:col-span-3 lg:block">

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <Container>
           <div className="max-w-4xl">
             <div className="prose-editorial">

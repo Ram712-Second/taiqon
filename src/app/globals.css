@@ -1,36 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette */
-  --color-teal: #2c8cac;
-  --color-teal-dark: #1a6f8a;
-  --color-teal-deeper: #0d5470;
-  --color-teal-light: #e8f6fb;
-  --color-teal-mid: #b3dded;
-  --color-cyan: #4fcae4;
-  --color-navy: #0a2540;
-  --color-grey-bg: #f5f8fa;
-  --color-grey-light: #eef2f5;
-  --color-border-color: #dde6ed;
-  --color-text-dark: #0a2540;
-  --color-text-mid: #3d5a6b;
-  --color-text-light: #7a92a3;
-  --color-text-muted: #5a7385;
+  /* Brand palette — forest / bone / electric aqua / ember */
+  --color-teal: #0f9d8c;
+  --color-teal-dark: #0a6b61;
+  --color-teal-deeper: #074c45;
+  --color-teal-light: #dcf3ed;
+  --color-teal-mid: #a9e2d7;
+  --color-cyan: #3ee6c4;
+  --color-navy: #071b16;
+  --color-grey-bg: #f4f0e6;
+  --color-grey-light: #ece5d8;
+  --color-border-color: #ddd4c4;
+  --color-text-dark: #0e1f1a;
+  --color-text-mid: #3d524b;
+  --color-text-light: #6b7d75;
+  --color-text-muted: #566a62;
 
   /* Semantic tokens */
-  --color-ink: #0a2540;
-  --color-ink-soft: #3d5a6b;
-  --color-ink-mute: #7a92a3;
-  --color-paper: #ffffff;
-  --color-mist: #f5f8fa;
-  --color-line: #dde6ed;
-  --color-signal: #4fcae4;
+  --color-ink: #0e1f1a;
+  --color-ink-soft: #3d524b;
+  --color-ink-mute: #657a72;
+  --color-paper: #f7f3eb;
+  --color-mist: #efe9dd;
+  --color-cream: #fcf9f2;
+  --color-line: #ddd4c4;
+  --color-signal: #3ee6c4;
+  --color-ember: #ff6a45;
+  --color-gold: #f4c95d;
+  --color-forest: #08241d;
+  --color-forest-deep: #041512;
 
   /* Typography */
   --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
   --font-body: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -182,12 +188,13 @@
   }
 
   .btn-light {
-    background: #ffffff;
+    background: var(--color-paper);
     color: var(--color-ink);
   }
 
   .btn-light:hover {
-    background: var(--color-signal);
+    background: var(--color-ember);
+    color: var(--color-ink);
   }
 
   .btn-outline-light {
@@ -229,7 +236,7 @@
 
   .field {
     width: 100%;
-    background: #ffffff;
+    background: #fcf9f2;
     border: 1px solid var(--color-line);
     border-radius: 4px;
     padding: 0.8rem 0.9rem;

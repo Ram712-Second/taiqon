@@ -72,7 +72,7 @@ export default function ContactPage() {
         }
       />
 
-      <section className="section-pad border-b border-line bg-white">
+      <section className="section-pad border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">

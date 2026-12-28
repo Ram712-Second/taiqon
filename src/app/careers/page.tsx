@@ -49,7 +49,7 @@ export default function CareersPage() {
         ]}
       />
 
-      <section className="section-pad border-b border-line bg-white">
+      <section className="section-pad border-b border-line bg-cream">
         <Container>
           <SectionHeader
             index="01"
@@ -130,7 +130,7 @@ export default function CareersPage() {
               ['03', 'Practical session', 'A focused, time-boxed exercise based on real work.'],
               ['04', 'Offer', 'Meet the team and receive a written offer with clear terms.'],
             ].map(([n, title, body]) => (
-              <li key={n} className="bg-white p-6">
+              <li key={n} className="bg-cream p-6">
                 <span className="mono-label text-teal-dark">{n}</span>
                 <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.025em] text-ink">
                   {title}
