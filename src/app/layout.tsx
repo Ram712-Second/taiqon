@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import RouteProgress from '@/components/ui/RouteProgress'
 import './globals.css'
 
@@ -29,6 +29,13 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -87,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${archivo.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
         <RouteProgress />

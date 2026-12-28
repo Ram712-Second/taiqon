@@ -1,39 +1,39 @@
 import Container from '@/components/Container'
-import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
 import { principles } from '@/content/site'
 
 export default function Principles() {
   return (
-    <section className="section-pad border-b border-line bg-paper">
+    <section className="border-b border-line bg-paper py-24 md:py-32">
       <Container>
-        <SectionHeader
-          index="03"
-          label="Operating principles"
-          title={
-            <>
-              How we hold
-              <br />
-              ourselves to the work.
-            </>
-          }
-          intro={
-            <p>
-              These are not values on a wall. They are the commitments we make at kickoff
-              and are held to at every review.
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="flex items-center justify-center gap-3">
+              <span className="mono-label text-ember">03</span>
+              <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
+              <span className="mono-label text-ink-mute">Operating principles</span>
+            </div>
+            <h2 className="mt-7 font-display font-semibold leading-[1.02] tracking-[-0.045em] text-ink text-[clamp(2.3rem,5vw,4rem)]">
+              How we hold ourselves to the work.
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-[16px] leading-[1.75] text-ink-soft">
+              These are not values on a wall. They are the commitments we make at kickoff and
+              are held to at every review.
             </p>
-          }
-        />
+          </div>
+        </Reveal>
 
-        <div className="mt-14 border-t border-ink/20 md:mt-20">
+        <div className="mt-16 grid grid-cols-1 gap-x-12 gap-y-0 md:mt-20 md:grid-cols-2">
           {principles.map((p, i) => (
             <Reveal key={p.number} delay={i * 0.05} y={12}>
-              <div className="grid grid-cols-1 gap-4 border-b border-line py-8 md:grid-cols-12 md:gap-8 md:py-9">
-                <span className="mono-label pt-1 text-teal-dark md:col-span-1">{p.number}</span>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink md:col-span-4 md:text-[1.75rem]">
-                  {p.title}
-                </h3>
-                <p className="max-w-xl text-[15.5px] leading-[1.7] text-ink-soft md:col-span-7">
+              <div className="border-t border-ink/15 py-8 md:py-10">
+                <div className="flex items-baseline gap-4">
+                  <span className="mono-label text-teal-dark">{p.number}</span>
+                  <h3 className="font-display text-[1.55rem] font-semibold tracking-[-0.025em] text-ink">
+                    {p.title}
+                  </h3>
+                </div>
+                <p className="mt-4 max-w-lg pl-[36px] text-[15px] leading-[1.75] text-ink-soft">
                   {p.body}
                 </p>
               </div>

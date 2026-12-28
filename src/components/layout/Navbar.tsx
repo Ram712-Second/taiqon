@@ -54,7 +54,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] transition-[background-color,border-color] duration-300 ${solid
-            ? 'border-b border-line bg-[#fcf9f2]/95 backdrop-blur-md'
+            ? 'border-b border-line bg-[#fcf6ec]/95 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
           }`}
       >

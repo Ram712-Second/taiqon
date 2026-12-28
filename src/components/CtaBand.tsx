@@ -6,51 +6,64 @@ import { site } from '@/content/site'
 
 export default function CtaBand() {
   return (
-    <section className="paper-grid relative overflow-hidden border-b border-line">
-      <Container className="py-20 md:py-28">
-        <div className="flex items-center gap-3">
-          <span className="mono-label text-teal-dark">Next step</span>
-          <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
-          <span className="mono-label text-ink-mute">From blueprint to production</span>
-        </div>
-
+    <section className="border-b border-line bg-cream py-16 md:py-24">
+      <Container>
         <Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-            <h2 className="font-display font-semibold leading-[0.95] tracking-[-0.045em] text-ink text-[clamp(2.85rem,7.4vw,6.6rem)] lg:col-span-8">
-              Let&apos;s build something
-              <br />
-              <span className="text-teal-dark">that runs.</span>
-            </h2>
+          <div
+            className="relative overflow-hidden rounded-[32px] px-6 py-20 text-center text-[#fcf6ec] md:px-12 md:py-28"
+            style={{
+              background:
+                'radial-gradient(55% 70% at 82% 8%, rgba(255,106,69,0.24) 0%, rgba(16,31,25,0) 62%), radial-gradient(55% 70% at 12% 100%, rgba(62,230,196,0.16) 0%, rgba(16,31,25,0) 65%), #101f19',
+            }}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-60"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(252,246,236,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(252,246,236,0.05) 1px, transparent 1px)',
+                backgroundSize: '72px 72px',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 80% 80% at 50% 45%, black 15%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(ellipse 80% 80% at 50% 45%, black 15%, transparent 100%)',
+              }}
+            />
 
-            <div className="flex flex-col justify-end lg:col-span-4">
-              <p className="max-w-sm text-[16px] leading-[1.7] text-ink-soft">
-                Tell us what you are trying to build or fix. We will reply within one
-                business day with next steps, not a sales deck.
+            <div className="relative z-10">
+              <div className="flex items-center justify-center gap-3">
+                <span className="mono-label text-[#f4c95d]">Next step</span>
+                <span className="h-px w-8 bg-[#fcf6ec]/25" aria-hidden="true" />
+                <span className="mono-label text-[#fcf6ec]/50">
+                  From blueprint to production
+                </span>
+              </div>
+
+              <h2 className="mx-auto mt-7 max-w-4xl font-display font-semibold leading-[0.96] tracking-[-0.045em] text-[clamp(2.7rem,6.6vw,5.8rem)]">
+                Let&apos;s build something
+                <br />
+                that <span className="text-[#f4c95d]">runs.</span>
+              </h2>
+
+              <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.7] text-[#fcf6ec]/70">
+                Tell us what you are trying to build or fix. We will reply within one business
+                day with next steps, not a sales deck.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link href="/contact" className="btn btn-primary">
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                <Link href="/contact" className="btn btn-light rounded-full px-7">
                   Start a project
                   <ArrowUpRight size={16} strokeWidth={1.75} />
                 </Link>
-                <a href={`mailto:${site.email}`} className="link-arrow text-[13.5px]">
+                <a href={`mailto:${site.email}`} className="btn btn-outline-light rounded-full px-7">
                   {site.email}
                 </a>
               </div>
-            </div>
-          </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-            <span className="mono-label text-ink-mute">Dubai · Kerala · Remote</span>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3 text-[14px] font-medium text-ink transition-colors hover:text-teal-dark"
-            >
-              Start a conversation
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
-                <ArrowUpRight size={18} strokeWidth={1.5} />
-              </span>
-            </Link>
+              <p className="mono-label mt-10 text-[10px] text-[#fcf6ec]/35">
+                Dubai · Kerala · Remote
+              </p>
+            </div>
           </div>
         </Reveal>
       </Container>

@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from '@studio-freight/lenis'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
 const facts = [
@@ -199,8 +198,6 @@ export function ParallaxComponent() {
 
     const triggerElement = parallaxRef.current?.querySelector<HTMLElement>('[data-parallax-layers]')
     let tl: gsap.core.Timeline | null = null
-    let lenis: Lenis | null = null
-    let onTick: ((time: number) => void) | null = null
 
     if (triggerElement) {
       tl = gsap.timeline({
@@ -231,21 +228,15 @@ export function ParallaxComponent() {
       })
     }
 
-    lenis = new Lenis()
-    lenis.on('scroll', ScrollTrigger.update)
-    onTick = (time: number) => {
-      lenis?.raf(time * 1000)
+    // Refresh once fonts settle without hijacking native scrolling
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh())
     }
-    gsap.ticker.add(onTick)
-    gsap.ticker.lagSmoothing(0)
 
     return () => {
       tl?.scrollTrigger?.kill()
       tl?.kill()
       if (triggerElement) gsap.killTweensOf(triggerElement)
-      if (onTick) gsap.ticker.remove(onTick)
-      gsap.ticker.lagSmoothing(500, 33)
-      lenis?.destroy()
     }
   }, [])
 

@@ -29,12 +29,12 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
   <section
     data-flow-section
     aria-label={ariaLabel}
-    className={cx('relative min-h-screen w-full overflow-hidden', className)}
+    className={cx('sticky top-0 min-h-[100svh] w-full overflow-hidden', className)}
   >
     <div
       data-flow-inner
       className={cx(
-        'flow-art-container relative flex min-h-screen w-full flex-col justify-between gap-5 px-[4vw] pt-[calc(var(--header-h)+clamp(1.75rem,4vw,2.75rem))] pb-[clamp(1.75rem,4vw,2.75rem)] sm:gap-6',
+        'flow-art-container relative flex min-h-[100svh] w-full flex-col justify-between gap-5 px-[4vw] pt-[calc(var(--header-h)+clamp(1.75rem,4vw,2.75rem))] pb-[clamp(1.75rem,4vw,2.75rem)] sm:gap-6',
         'will-change-transform',
       )}
       style={{ transformOrigin: 'bottom left', ...style }}
@@ -88,30 +88,19 @@ const FlowArt: React.FC<FlowArtProps> = ({
         if (!inner) return
 
         if (i > 0) {
-          gsap.set(inner, { rotation: 30, transformOrigin: 'bottom left' })
+          gsap.set(inner, { rotation: 16, yPercent: 5, transformOrigin: 'bottom left' })
           const tween = gsap.to(inner, {
             rotation: 0,
+            yPercent: 0,
             ease: 'none',
             scrollTrigger: {
               trigger: section,
               start: 'top bottom',
-              end: 'top 25%',
+              end: 'top 30%',
               scrub: true,
             },
           })
           if (tween.scrollTrigger) triggers.push(tween.scrollTrigger)
-        }
-
-        if (i < sections.length - 1) {
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: section,
-              start: 'bottom bottom',
-              end: 'bottom top',
-              pin: true,
-              pinSpacing: false,
-            }),
-          )
         }
       })
 

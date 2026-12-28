@@ -1,49 +1,40 @@
 import Container from '@/components/Container'
-import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
 import { stackGroups } from '@/content/site'
 
 export default function StackGrid() {
   return (
-    <section className="section-pad border-b border-line bg-mist">
+    <section className="border-b border-line bg-mist py-24 md:py-32">
       <Container>
-        <SectionHeader
-          index="04"
-          label="Stack"
-          title={
-            <>
-              Tools we know
-              <br />
-              in production.
-            </>
-          }
-          intro={
-            <p>
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="flex items-center justify-center gap-3">
+              <span className="mono-label text-ember">04</span>
+              <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
+              <span className="mono-label text-ink-mute">Stack</span>
+            </div>
+            <h2 className="mt-7 font-display font-semibold leading-[1.02] tracking-[-0.045em] text-ink text-[clamp(2.3rem,5vw,4rem)]">
+              Tools we know in production.
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-[16px] leading-[1.75] text-ink-soft">
               We are deliberate about technology choices. These are the tools our team uses
               daily, chosen for maintainability and the availability of talent in your market.
             </p>
-          }
-        />
+          </div>
+        </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {stackGroups.map((group, i) => (
             <Reveal key={group.label} delay={i * 0.05}>
-              <div className="border-t border-ink/20 pt-5">
+              <div className="h-full rounded-[22px] border border-ink/[0.06] bg-cream p-6 md:p-7">
                 <p className="mono-label text-teal-dark">{group.label}</p>
-                <ul className="mt-5">
-                  {group.items.map((item, idx) => (
+                <ul className="mt-6 space-y-2.5">
+                  {group.items.map((item) => (
                     <li
                       key={item}
-                      className={`flex items-center justify-between py-3 ${
-                        idx !== group.items.length - 1 ? 'border-b border-line' : ''
-                      }`}
+                      className="rounded-full border border-ink/10 bg-white/45 px-4 py-2.5 text-center font-display text-[15px] font-medium tracking-[-0.01em] text-ink"
                     >
-                      <span className="font-display text-[1.2rem] font-medium tracking-[-0.02em] text-ink">
-                        {item}
-                      </span>
-                      <span className="font-mono text-[10px] text-ink-mute/70">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
+                      {item}
                     </li>
                   ))}
                 </ul>

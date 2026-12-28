@@ -18,13 +18,13 @@
   --color-text-muted: #566a62;
 
   /* Semantic tokens */
-  --color-ink: #0e1f1a;
-  --color-ink-soft: #3d524b;
-  --color-ink-mute: #657a72;
-  --color-paper: #f7f3eb;
-  --color-mist: #efe9dd;
-  --color-cream: #fcf9f2;
-  --color-line: #ddd4c4;
+  --color-ink: #1b211b;
+  --color-ink-soft: #4a554d;
+  --color-ink-mute: #6f7a70;
+  --color-paper: #f7f1e7;
+  --color-mist: #f0e8d9;
+  --color-cream: #fcf6ec;
+  --color-line: #e2d9c9;
   --color-signal: #3ee6c4;
   --color-ember: #ff6a45;
   --color-gold: #f4c95d;
@@ -32,7 +32,7 @@
   --color-forest-deep: #041512;
 
   /* Typography */
-  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter-tight), var(--font-inter), sans-serif;
   --font-body: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-inter-tight), var(--font-inter), sans-serif;

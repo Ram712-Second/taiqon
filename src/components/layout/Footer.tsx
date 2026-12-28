@@ -14,22 +14,22 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="grain relative overflow-hidden bg-navy text-white">
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <footer className="relative overflow-hidden bg-cream text-ink">
+      <Container>
+        <div className="grid grid-cols-1 gap-12 border-b border-line py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="lg:col-span-4">
-            <p className="mono-label text-signal">TAIQON</p>
-            <p className="mt-5 max-w-sm font-display text-2xl leading-[1.3] tracking-[-0.02em] text-white">
+            <p className="mono-label text-teal-dark">TAIQON</p>
+            <p className="mt-5 max-w-sm font-display text-[1.85rem] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
               From blueprint to production. Software, AI and cloud systems built to work.
             </p>
-            <div className="mt-8 space-y-1.5 text-[14px] text-white/65">
+            <div className="mt-8 space-y-1.5 text-[14px] text-ink-soft">
               <p>
-                <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
+                <a href={`mailto:${site.email}`} className="transition-colors hover:text-ink">
                   {site.email}
                 </a>
               </p>
               <p>
-                <a href={site.phoneHref} className="transition-colors hover:text-white">
+                <a href={site.phoneHref} className="transition-colors hover:text-ink">
                   {site.phone}
                 </a>
               </p>
@@ -39,13 +39,13 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h4 className="mono-label text-white/40">Services</h4>
+              <h4 className="mono-label text-ink-mute">Services</h4>
               <ul className="mt-5 space-y-3">
                 {capabilities.map((c) => (
                   <li key={c.slug}>
                     <Link
                       href={c.href}
-                      className="text-[14px] text-white/70 transition-colors hover:text-white"
+                      className="text-[14px] text-ink-soft transition-colors hover:text-ink"
                     >
                       {c.title}
                     </Link>
@@ -55,13 +55,13 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4 className="mono-label text-white/40">Company</h4>
+              <h4 className="mono-label text-ink-mute">Company</h4>
               <ul className="mt-5 space-y-3">
                 {companyLinks.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-[14px] text-white/70 transition-colors hover:text-white"
+                      className="text-[14px] text-ink-soft transition-colors hover:text-ink"
                     >
                       {l.label}
                     </Link>
@@ -71,13 +71,13 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="mono-label text-white/40">Programmes</h4>
+              <h4 className="mono-label text-ink-mute">Programmes</h4>
               <ul className="mt-5 space-y-3">
                 {programmes.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={`/training#${p.slug}`}
-                      className="text-[14px] text-white/70 transition-colors hover:text-white"
+                      className="text-[14px] text-ink-soft transition-colors hover:text-ink"
                     >
                       {p.title}
                     </Link>
@@ -85,7 +85,7 @@ export default function Footer() {
                 ))}
               </ul>
 
-              <h4 className="mono-label mt-8 text-white/40">Follow</h4>
+              <h4 className="mono-label mt-8 text-ink-mute">Follow</h4>
               <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                 {site.socials.map((s) => (
                   <li key={s.label}>
@@ -93,7 +93,7 @@ export default function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[13px] text-white/60 transition-colors hover:text-white"
+                      className="text-[13px] text-ink-mute transition-colors hover:text-ink"
                     >
                       {s.label}
                     </a>
@@ -104,22 +104,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-6 text-[12px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 py-6 text-[12px] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} TAIQON. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/privacy" className="transition-colors hover:text-white/80">
+            <Link href="/privacy" className="transition-colors hover:text-ink">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-white/80">
+            <Link href="/terms" className="transition-colors hover:text-ink">
               Terms of Service
             </Link>
-            <span className="mono-label text-white/35">Dubai · Kerala</span>
+            <span className="mono-label text-ink-mute/70">Dubai · Kerala</span>
           </div>
         </div>
       </Container>
 
-      <div aria-hidden="true" className="relative z-10 select-none overflow-hidden">
-        <p className="translate-y-[0.14em] whitespace-nowrap text-center font-display text-[23vw] font-semibold leading-[0.72] tracking-[-0.055em] text-white/[0.055]">
+      <div aria-hidden="true" className="relative select-none overflow-hidden">
+        <p className="translate-y-[0.14em] whitespace-nowrap text-center font-display text-[23vw] font-semibold leading-[0.72] tracking-[-0.055em] text-ink/[0.055]">
           TAIQON
         </p>
       </div>

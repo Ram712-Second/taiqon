@@ -7,32 +7,32 @@ const storySteps = [
   {
     ...processSteps[0],
     big: ['Start with', 'the problem.'],
-    background: '#ff6a45',
-    color: '#0e1f1a',
+    background: '#fcf6ec',
+    color: '#1b211b',
   },
   {
     ...processSteps[1],
     big: ['Design the', 'whole system.'],
-    background: '#041512',
-    color: '#f7f3eb',
+    background: '#101f19',
+    color: '#fcf6ec',
   },
   {
     ...processSteps[2],
     big: ['Ship working', 'software.'],
-    background: '#f7f3eb',
-    color: '#0e1f1a',
+    background: '#efe6d8',
+    color: '#1b211b',
   },
   {
     ...processSteps[3],
     big: ['Launch with', 'confidence.'],
-    background: '#3ee6c4',
-    color: '#0e1f1a',
+    background: '#e8b64d',
+    color: '#1b211b',
   },
   {
     ...processSteps[4],
     big: ['Keep it', 'running.'],
-    background: '#f4c95d',
-    color: '#0e1f1a',
+    background: '#101f19',
+    color: '#fcf6ec',
   },
 ]
 
@@ -47,43 +47,43 @@ export default function StoryProcess() {
             style={{ backgroundColor: step.background, color: step.color }}
           >
             <div className="flex items-center justify-between gap-4">
-              <p className="mono-label text-[10px] opacity-70 sm:text-[11px]">
+              <p className="mono-label text-[10px] opacity-65 sm:text-[11px]">
                 02 — How we work
               </p>
-              <p className="mono-label text-[10px] opacity-50 sm:text-[11px]">
+              <p className="mono-label text-[10px] opacity-45 sm:text-[11px]">
                 Stage {step.number} / 0{storySteps.length}
               </p>
             </div>
 
-            <hr className="border-0 border-t border-current opacity-20" />
+            <hr className="border-0 border-t border-current opacity-15" />
 
             <div>
-              <p className="mono-label mb-4 text-[10px] opacity-60 sm:text-[11px]">
+              <p className="mono-label mb-4 text-[10px] opacity-55 sm:text-[11px]">
                 {step.title}
               </p>
-              <h2 className="font-display font-semibold uppercase leading-[0.84] tracking-[-0.045em] text-[clamp(2.2rem,10.5vw,10.5rem)]">
+              <h2 className="font-display font-semibold leading-[0.92] tracking-[-0.045em] text-[clamp(2.6rem,9.4vw,9.4rem)]">
                 {step.big[0]}
                 <br />
                 {step.big[1]}
               </h2>
             </div>
 
-            <hr className="border-0 border-t border-current opacity-20" />
+            <hr className="border-0 border-t border-current opacity-15" />
 
-            <p className="max-w-[46ch] text-[clamp(1.05rem,2vw,1.8rem)] leading-[1.35] tracking-[-0.01em] opacity-90">
+            <p className="max-w-[44ch] text-[clamp(1.05rem,1.9vw,1.7rem)] leading-[1.4] tracking-[-0.015em] opacity-85">
               {step.summary}
             </p>
 
-            <hr className="border-0 border-t border-current opacity-20" />
+            <hr className="border-0 border-t border-current opacity-15" />
 
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-wrap gap-x-10 gap-y-4">
                 {step.deliverables.map((d, idx) => (
                   <div key={d} className="min-w-[150px] max-w-[240px] flex-1">
-                    <p className="mono-label mb-2 text-[9px] opacity-55">
+                    <p className="mono-label mb-2 text-[9px] opacity-50">
                       0{idx + 1} / Deliverable
                     </p>
-                    <p className="text-[clamp(0.95rem,1.25vw,1.1rem)] leading-relaxed opacity-85">
+                    <p className="text-[clamp(0.95rem,1.2vw,1.1rem)] leading-relaxed opacity-85">
                       {d}
                     </p>
                   </div>
@@ -93,10 +93,10 @@ export default function StoryProcess() {
               {i === storySteps.length - 1 && (
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2.5 border-b border-current/40 pb-1.5 text-[clamp(1rem,1.4vw,1.2rem)] font-medium transition-opacity hover:opacity-70"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-current/40 px-6 py-3 text-[14px] font-medium transition-colors hover:bg-current/10"
                 >
                   Start a project
-                  <ArrowUpRight size={18} strokeWidth={1.75} />
+                  <ArrowUpRight size={16} strokeWidth={1.75} />
                 </Link>
               )}
             </div>
