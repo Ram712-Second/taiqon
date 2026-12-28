@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  category  String
+  author    String   @default("TAIQON Team")
+  content   String
+  imageUrl  String?
+  // Extra fields below the requested core set — required so the blog listing
+  // keeps rendering identically (featured card, excerpts, read time, emoji/gradient art)
+  excerpt   String
+  readTime  String   @default("5 min read")
+  featured  Boolean  @default(false)
+  icon      String   @default("📝")
+  gradient  String   @default("from-[#1a6f8a] to-[#2c8cac]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

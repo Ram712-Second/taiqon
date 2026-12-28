@@ -1,0 +1,135 @@
+import type { Metadata } from 'next'
+import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import Container from '@/components/Container'
+import PageHero from '@/components/ui/PageHero'
+import ContactForm from './ContactForm'
+import { site } from '@/content/site'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Talk to TAIQON about software, AI systems, cloud platforms or training. Based in Dubai, UAE with a delivery studio in Kerala.',
+  alternates: { canonical: 'https://taiqontech.com/contact' },
+  openGraph: {
+    title: 'Contact TAIQON',
+    description: 'Start a project or ask a question. We reply within one business day.',
+    url: 'https://taiqontech.com/contact',
+  },
+}
+
+const channels = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: site.email,
+    href: `mailto:${site.email}`,
+    note: 'Best for project briefs and documents',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: site.phone,
+    href: site.phoneHref,
+    note: 'Sun–Thu, 09:00–18:00 GST',
+  },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: 'Message the team',
+    href: site.whatsapp,
+    note: 'Quick questions and introductions',
+  },
+  {
+    icon: MapPin,
+    label: 'Offices',
+    value: 'Dubai, UAE · Kerala, India',
+    href: undefined,
+    note: 'Meetings by appointment',
+  },
+]
+
+export default function ContactPage() {
+  return (
+    <main>
+      <Navbar />
+      <PageHero
+        index="05"
+        label="Contact"
+        title={
+          <>
+            Tell us what you
+            <br />
+            are <span className="text-teal-dark">building.</span>
+          </>
+        }
+        intro={
+          <p>
+            Share the problem, the constraints and any deadlines. A senior engineer reads
+            every enquiry and replies within one business day.
+          </p>
+        }
+      />
+
+      <section className="section-pad border-b border-line bg-white">
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="mono-label text-teal-dark">Direct channels</p>
+              <div className="mt-5 border-t border-ink/20">
+                {channels.map(({ icon: Icon, label, value, href, note }) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[40px_1fr] gap-4 border-b border-line py-5"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-line bg-mist text-teal-dark">
+                      <Icon size={16} strokeWidth={1.5} />
+                    </span>
+                    <div>
+                      <p className="mono-label text-ink-mute">{label}</p>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith('http') ? '_blank' : undefined}
+                          rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          className="mt-1 block text-[15px] font-medium text-ink transition-colors hover:text-teal-dark"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <p className="mt-1 text-[15px] font-medium text-ink">{value}</p>
+                      )}
+                      <p className="mt-1 text-[12.5px] text-ink-mute">{note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 rounded-[4px] border border-line bg-mist p-5">
+                <p className="mono-label text-ink-mute">What happens next</p>
+                <ol className="mt-3 space-y-2 text-[13.5px] leading-[1.65] text-ink-soft">
+                  <li>1. We reply within one business day to clarify scope.</li>
+                  <li>2. A 30-minute call to align on goals and constraints.</li>
+                  <li>3. A written proposal with scope, timeline and cost.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-[6px] border border-line bg-mist p-6 md:p-8">
+                <p className="mono-label text-ink-mute">Project enquiry</p>
+                <h2 className="display-md mt-3 text-ink">Start the conversation</h2>
+                <div className="mt-7">
+                  <ContactForm />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <Footer />
+    </main>
+  )
+}
