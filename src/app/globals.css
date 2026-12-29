@@ -54,7 +54,6 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 10px);
     overflow-x: clip;
     width: 100%;
     -webkit-text-size-adjust: 100%;
@@ -547,6 +546,12 @@ html {
 
 ::-webkit-scrollbar-corner {
   background: #f2ebde;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* ── Reduced motion ────────────────────────────────────────────── */

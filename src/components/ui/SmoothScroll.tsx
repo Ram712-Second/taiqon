@@ -30,7 +30,8 @@ export default function SmoothScroll() {
       syncTouch: false,
       autoRaf: false,
       respectReducedMotion: true,
-      anchors: { offset: -84, duration: 0.95 },
+      // Sections already carry scroll-mt-* for the fixed header — no extra offset
+      anchors: { duration: 0.95 },
     })
     lenisRef.current = lenis
 
