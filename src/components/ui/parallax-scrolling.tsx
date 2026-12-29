@@ -203,7 +203,7 @@ export function ParallaxComponent() {
               </div>
               <a
                 href="#what-we-do"
-                className="mono-label inline-flex items-center gap-2 text-[10px] text-[#f4efe4]/40 transition-colors hover:text-[#f4efe4]/80"
+                className="mono-label hidden items-center gap-2 text-[10px] text-[#f4efe4]/40 transition-colors hover:text-[#f4efe4]/80 sm:inline-flex"
               >
                 Scroll to explore
                 <ArrowDown size={13} strokeWidth={1.5} />
