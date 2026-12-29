@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import RouteProgress from '@/components/ui/RouteProgress'
+import SmoothScroll from '@/components/ui/SmoothScroll'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({
@@ -86,6 +87,7 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
+        <SmoothScroll />
         <RouteProgress />
         {children}
       </body>

@@ -97,7 +97,7 @@ const FlowArt: React.FC<FlowArtProps> = ({
               trigger: section,
               start: 'top bottom',
               end: 'top 30%',
-              scrub: true,
+              scrub: 0.5,
             },
           })
           if (tween.scrollTrigger) triggers.push(tween.scrollTrigger)

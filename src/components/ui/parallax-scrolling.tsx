@@ -39,7 +39,7 @@ export function ParallaxComponent() {
           trigger: triggerElement,
           start: '0% 0%',
           end: '100% 0%',
-          scrub: 0,
+          scrub: 0.5,
         },
       })
 

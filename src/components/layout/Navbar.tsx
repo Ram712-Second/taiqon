@@ -83,8 +83,10 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    window.dispatchEvent(new Event(open ? 'lenis:stop' : 'lenis:start'))
     return () => {
       document.body.style.overflow = ''
+      window.dispatchEvent(new Event('lenis:start'))
     }
   }, [open])
 
