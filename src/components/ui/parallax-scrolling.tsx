@@ -76,8 +76,11 @@ export function ParallaxComponent() {
   return (
     <div className="parallax relative" ref={parallaxRef}>
       <section
-        className="parallax__header grain relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[#050807] text-[#f4efe4]"
+        className="parallax__header grain relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[#07130f] text-[#f4efe4]"
         aria-labelledby="hero-title"
+        style={{
+          background: 'linear-gradient(180deg, #07130f 0%, #0b211b 52%, #06120f 100%)',
+        }}
       >
         <div data-parallax-layers className="parallax__layers absolute inset-0">
           {/* Layer 1 — monochrome skyline + cinematic vignette */}
@@ -85,21 +88,23 @@ export function ParallaxComponent() {
             data-parallax-layer="1"
             className="parallax__layer-bg absolute inset-0 z-[1] will-change-transform"
           >
+            {/* Teal-duotone skyline — keeps the city silhouette readable against the oasis ink base */}
+            <div aria-hidden="true" className="absolute inset-0 bg-[#0d2a23]" />
             <Image
               src="/dubai-skyline.png"
               alt=""
               fill
               priority
               sizes="100vw"
-              className="object-cover object-bottom opacity-70"
-              style={{ filter: 'grayscale(1) contrast(1.3) brightness(0.6)' }}
+              className="object-cover object-bottom opacity-80 mix-blend-luminosity"
+              style={{ filter: 'grayscale(1) contrast(1.32) brightness(0.72)' }}
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(4,7,6,0.78) 0%, rgba(4,7,6,0.28) 38%, rgba(4,7,6,0.58) 72%, #050807 100%)',
+                  'linear-gradient(180deg, rgba(6,19,15,0.84) 0%, rgba(8,30,23,0.3) 36%, rgba(7,25,20,0.55) 72%, #06120f 100%)',
               }}
             />
             <div
@@ -107,7 +112,7 @@ export function ParallaxComponent() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(4,7,6,0.96) 0%, rgba(4,7,6,0.84) 34%, rgba(4,7,6,0.42) 66%, rgba(4,7,6,0.55) 100%)',
+                  'linear-gradient(90deg, rgba(5,14,11,0.96) 0%, rgba(6,20,15,0.86) 34%, rgba(7,24,18,0.34) 66%, rgba(6,19,15,0.48) 100%)',
               }}
             />
           </div>
@@ -122,7 +127,7 @@ export function ParallaxComponent() {
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(42% 52% at 74% 32%, rgba(62,230,196,0.14) 0%, rgba(5,8,7,0) 66%), radial-gradient(36% 44% at 10% 82%, rgba(244,201,93,0.11) 0%, rgba(5,8,7,0) 70%)',
+                  'radial-gradient(42% 52% at 74% 32%, rgba(62,230,196,0.17) 0%, rgba(7,19,15,0) 68%), radial-gradient(36% 44% at 10% 82%, rgba(244,201,93,0.12) 0%, rgba(7,19,15,0) 70%)',
               }}
             />
             <div className="absolute left-1/2 top-[20%] hidden h-[540px] w-[540px] -translate-x-1/2 rounded-full border border-white/[0.045] lg:block" />
@@ -163,7 +168,7 @@ export function ParallaxComponent() {
 
                 <p
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
-                  style={{ textShadow: '0 2px 20px rgba(5,8,7,0.5)' }}
+                  style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
                   We design, build and run AI systems, digital products and cloud platforms for
                   organisations that need them to work in the real world — and train the teams
