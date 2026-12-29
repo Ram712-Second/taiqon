@@ -1,19 +1,12 @@
 import type { Metadata } from 'next'
-import { Archivo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import RouteProgress from '@/components/ui/RouteProgress'
 import './globals.css'
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains-mono',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-instrument-sans',
   display: 'swap',
 })
 
@@ -25,10 +18,10 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
-const archivo = Archivo({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-archivo',
+  weight: ['400', '500'],
+  variable: '--font-ibm-plex-mono',
   display: 'swap',
 })
 
@@ -90,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${archivo.variable}`}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
         <RouteProgress />

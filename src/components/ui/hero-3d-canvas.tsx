@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
@@ -9,34 +9,34 @@ const LAYERS = [
   {
     n: '01',
     label: 'INTERFACE',
-    tech: 'Web apps · Portals',
+    tech: 'Web apps Â· Portals',
     accent: '#f4c95d',
     emissive: 0x6b4b14,
   },
   {
     n: '02',
     label: 'API & SERVICES',
-    tech: 'Backend · Integrations',
+    tech: 'Backend Â· Integrations',
     accent: '#e8dcc3',
     emissive: 0x4a463c,
   },
   {
     n: '03',
     label: 'AI LAYER',
-    tech: 'Copilots · Agents',
+    tech: 'Copilots Â· Agents',
     accent: '#ff6a45',
     emissive: 0x6e2a17,
   },
   {
     n: '04',
     label: 'DATA & CLOUD',
-    tech: 'Pipelines · Platforms',
+    tech: 'Pipelines Â· Platforms',
     accent: '#3ee6c4',
     emissive: 0x0c5c52,
   },
 ]
 
-// Label canvas aspect ≈ plate face aspect (4 : 1)
+// Label canvas aspect â‰ˆ plate face aspect (4 : 1)
 const LABEL_W = 1024
 const LABEL_H = 252
 
@@ -96,7 +96,7 @@ function drawLayerCanvas(
   ctx.fillText(`${layer.n} / ${layer.label}`, 84, 73)
   ctx.restore()
 
-  // Main service line — auto-fit so long names stay inside the frame
+  // Main service line â€” auto-fit so long names stay inside the frame
   ctx.fillStyle = 'rgba(248, 244, 235, 0.98)'
   const maxW = W - 84 - 96
   let fontSize = 76
@@ -191,9 +191,9 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
     const rootStyle = getComputedStyle(document.documentElement)
     const fonts = {
       mono:
-        rootStyle.getPropertyValue('--font-jetbrains-mono').trim() ||
+        rootStyle.getPropertyValue('--font-ibm-plex-mono').trim() ||
         'ui-monospace, SFMono-Regular, monospace',
-      display: rootStyle.getPropertyValue('--font-archivo').trim() || 'sans-serif',
+      display: rootStyle.getPropertyValue('--font-instrument-sans').trim() || 'sans-serif',
     }
 
     const scene = new THREE.Scene()
@@ -253,7 +253,7 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
       const baseY = (1.5 - i) * SPACING
       group.position.y = baseY
       group.userData.baseY = baseY
-      // Tilt each slab back so its face points at the viewer — labels stay readable at rest
+      // Tilt each slab back so its face points at the viewer â€” labels stay readable at rest
       group.rotation.x = FACING_TILT
       stackGroup.add(group)
       layerGroups.push(group)
