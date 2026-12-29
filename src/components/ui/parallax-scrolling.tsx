@@ -6,6 +6,14 @@ import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import ChaosCalmCanvas from '@/components/ui/chaos-calm-canvas'
+
+const capabilityLinks = [
+  { n: '01', label: 'AI & Product', href: '/services#ai-engineering' },
+  { n: '02', label: 'Cloud & Data', href: '/services#cloud-data' },
+  { n: '03', label: 'Training', href: '/training' },
+  { n: '04', label: 'Growth', href: '/services#digital-growth' },
+]
 
 const facts = [
   { label: '50+ systems delivered', dot: '#ff6a45' },
@@ -178,78 +186,35 @@ export function ParallaxComponent() {
                     <ArrowDown size={16} strokeWidth={1.75} />
                   </Link>
                 </div>
+
+                <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 lg:hidden">
+                  {capabilityLinks.map((item) => (
+                    <Link
+                      key={item.n}
+                      href={item.href}
+                      className="mono-label flex items-center gap-1.5 text-[9px] text-[#f4efe4]/40 transition-colors hover:text-[#e6d2a8]"
+                    >
+                      <span className="text-[#f4c95d]/70">{item.n}</span>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
-              {/* Right side — editorial capability index */}
+              {/* Right side — interactive Hard → Calm system canvas */}
               <div className="pointer-events-auto hidden lg:col-span-5 lg:block">
-                <div className="border-l border-[#f4efe4]/15 pl-6 xl:pl-8">
-                  <div className="flex items-center justify-between gap-4 border-b border-[#f4efe4]/20 pb-3.5">
-                    <span className="mono-label text-[10px] text-[#f4c95d]">
-                      Studio index
-                    </span>
-                    <span className="mono-label text-[10px] text-[#f4efe4]/35">
-                      04 disciplines
-                    </span>
-                  </div>
-
-                  <div>
-                    {[
-                      {
-                        n: '01',
-                        title: 'AI & Product Engineering',
-                        sub: 'LLM apps · Evaluation · Full-stack delivery',
-                        href: '/services#ai-engineering',
-                      },
-                      {
-                        n: '02',
-                        title: 'Cloud & Data Platforms',
-                        sub: 'Infrastructure · Pipelines · Kubernetes',
-                        href: '/services#cloud-data',
-                      },
-                      {
-                        n: '03',
-                        title: 'Technology Training',
-                        sub: 'Live cohorts · Corporate upskilling',
-                        href: '/training',
-                      },
-                      {
-                        n: '04',
-                        title: 'Digital Growth',
-                        sub: 'Technical SEO · Performance · CRO',
-                        href: '/services#digital-growth',
-                      },
-                    ].map((item) => (
-                      <Link
-                        key={item.n}
-                        href={item.href}
-                        className="group flex items-center gap-4 border-b border-[#f4efe4]/10 py-4 transition-colors"
-                      >
-                        <span className="mono-label text-[9px] text-[#f4efe4]/35 transition-colors group-hover:text-[#e6d2a8]">
-                          {item.n}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span
-                            className="block font-display text-[1.25rem] font-medium leading-tight tracking-[-0.02em] text-[#f4efe4]/90 transition-colors group-hover:text-[#e6d2a8] xl:text-[1.4rem]"
-                            style={{ textShadow: '0 2px 18px rgba(5,8,7,0.6)' }}
-                          >
-                            {item.title}
-                          </span>
-                          <span className="mono-label mt-1 block text-[8.5px] text-[#f4efe4]/35">
-                            {item.sub}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          size={15}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-[#f4efe4]/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#e6d2a8]"
-                        />
-                      </Link>
-                    ))}
-                  </div>
-
-                  <p className="mono-label mt-5 text-[9px] text-[#f4efe4]/30">
-                    Dubai · Kerala · Remote — 25.20°N 55.27°E
-                  </p>
+                <ChaosCalmCanvas />
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 pl-1">
+                  {capabilityLinks.map((item) => (
+                    <Link
+                      key={item.n}
+                      href={item.href}
+                      className="mono-label flex items-center gap-1.5 text-[9px] text-[#f4efe4]/40 transition-colors hover:text-[#e6d2a8]"
+                    >
+                      <span className="text-[#f4c95d]/70">{item.n}</span>
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
