@@ -36,10 +36,16 @@ const LAYERS = [
   },
 ]
 
-const PLATE_W = 3.72
-const PLATE_D = 1.34
+// Label canvas aspect ≈ plate face aspect (4 : 1)
+const LABEL_W = 1024
+const LABEL_H = 252
+
+const PLATE_W = 4.6
+const PLATE_D = 1.215
 const PLATE_H = 0.15
-const SPACING = 0.94
+const SPACING = 1.42
+// Each slab is tipped back to face the viewer so labels read at rest
+const FACING_TILT = 1.08
 
 function drawLayerCanvas(
   canvas: HTMLCanvasElement,
@@ -52,8 +58,8 @@ function drawLayerCanvas(
   const H = canvas.height
   ctx.clearRect(0, 0, W, H)
 
-  const pad = 18
-  const r = 44
+  const pad = 12
+  const r = 30
 
   // Rounded luminous border
   ctx.save()
@@ -78,40 +84,40 @@ function drawLayerCanvas(
 
   // Left accent tick
   ctx.fillStyle = layer.accent
-  ctx.fillRect(72, 80, 4, 86)
+  ctx.fillRect(64, 50, 3, 28)
 
   // Small label
   ctx.save()
   ctx.fillStyle = layer.accent
-  ctx.font = `500 27px ${fonts.mono}`
+  ctx.font = `500 23px ${fonts.mono}`
   if ('letterSpacing' in ctx) {
-    ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '4px'
+    ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '3.5px'
   }
-  ctx.fillText(`${layer.n} / ${layer.label}`, 96, 106)
+  ctx.fillText(`${layer.n} / ${layer.label}`, 84, 73)
   ctx.restore()
 
-  // Main technology line — auto-fit so long names stay inside the frame
+  // Main service line — auto-fit so long names stay inside the frame
   ctx.fillStyle = 'rgba(248, 244, 235, 0.98)'
-  const maxW = W - 94 - 112
-  let fontSize = 68
+  const maxW = W - 84 - 96
+  let fontSize = 76
   ctx.font = `600 ${fontSize}px ${fonts.display}`
   while (ctx.measureText(layer.tech).width > maxW && fontSize > 38) {
     fontSize -= 2
     ctx.font = `600 ${fontSize}px ${fonts.display}`
   }
-  ctx.fillText(layer.tech, 94, 208)
+  ctx.fillText(layer.tech, 82, 164)
 
   // Right side metadata
   ctx.save()
   ctx.textAlign = 'right'
   ctx.fillStyle = 'rgba(244, 239, 228, 0.33)'
-  ctx.font = `500 22px ${fonts.mono}`
+  ctx.font = `500 19px ${fonts.mono}`
   if ('letterSpacing' in ctx) {
-    ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '3px'
+    ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2.5px'
   }
-  ctx.fillText('PRODUCTION STACK', W - 76, 102)
+  ctx.fillText('PRODUCTION STACK', W - 64, 70)
   ctx.fillStyle = 'rgba(244, 239, 228, 0.24)'
-  ctx.fillText('TAIQON / 2026', W - 76, H - 54)
+  ctx.fillText('TAIQON / 2026', W - 64, H - 38)
   ctx.restore()
 }
 
@@ -120,8 +126,8 @@ function createDust() {
   const positions = new Float32Array(count * 3)
   for (let i = 0; i < count; i++) {
     const a = (i * 137.508) % 360
-    const r = 2.35 + ((i * 37) % 100) / 55
-    const y = (((i * 53) % 200) / 100 - 1) * 2.35
+    const r = 2.9 + ((i * 37) % 100) / 42
+    const y = (((i * 53) % 200) / 100 - 1) * 2.9
     positions[i * 3] = Math.cos((a * Math.PI) / 180) * r
     positions[i * 3 + 1] = y
     positions[i * 3 + 2] = Math.sin((a * Math.PI) / 180) * r
@@ -191,8 +197,8 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
     }
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
-    camera.position.set(0, 0, 8.0)
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
+    camera.position.set(0, 0, 11.2)
 
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04)
@@ -207,12 +213,12 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
     rim.position.set(3.4, 3.2, -4)
     scene.add(rim)
 
-    const tealLight = new THREE.PointLight(0x3ee6c4, 22, 14, 2)
-    tealLight.position.set(3.4, -1.6, 3.2)
+    const tealLight = new THREE.PointLight(0x3ee6c4, 26, 16, 2)
+    tealLight.position.set(3.2, -2.2, 3.6)
     scene.add(tealLight)
 
-    const emberLight = new THREE.PointLight(0xff6a45, 14, 12, 2)
-    emberLight.position.set(-3.8, -1.8, 2.2)
+    const emberLight = new THREE.PointLight(0xff6a45, 16, 14, 2)
+    emberLight.position.set(-3.6, -0.4, 3.2)
     scene.add(emberLight)
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.22))
@@ -223,42 +229,21 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
     const stackGroup = new THREE.Group()
     scene.add(stackGroup)
 
-    const baseRotX = 0.47
-    const baseRotY = -0.34
+    const baseRotX = 0.06
+    const baseRotY = -0.2
     stackGroup.rotation.order = 'YXZ'
     stackGroup.rotation.x = baseRotX
     stackGroup.rotation.y = baseRotY
-
-    // Vertical guide spine behind layers
-    const spineGeo = new THREE.CylinderGeometry(0.008, 0.008, SPACING * 3 + 0.55, 8)
-    const spineMat = new THREE.MeshBasicMaterial({
-      color: 0x3ee6c4,
-      transparent: true,
-      opacity: 0.35,
-    })
-    const spine = new THREE.Mesh(spineGeo, spineMat)
-    stackGroup.add(spine)
-    disposables.push(spineGeo, spineMat)
-
-    // Node dots in gaps between layers
-    for (let i = 0; i < 3; i++) {
-      const dotGeo = new THREE.SphereGeometry(0.032, 16, 16)
-      const dotMat = new THREE.MeshBasicMaterial({ color: 0x3ee6c4, transparent: true, opacity: 0.85 })
-      const dot = new THREE.Mesh(dotGeo, dotMat)
-      dot.position.y = SPACING * (1 - i) - SPACING / 2
-      stackGroup.add(dot)
-      disposables.push(dotGeo, dotMat)
-    }
 
     const layerGroups: THREE.Group[] = []
     const layerHitMeshes: THREE.Mesh[] = []
     const layerPlanes: THREE.Mesh[] = []
     const layerTextures: Array<{ canvas: HTMLCanvasElement; texture: THREE.CanvasTexture }> = []
 
-    const plateGeo = new RoundedBoxGeometry(PLATE_W, PLATE_H, PLATE_D, 7, 0.075)
+    const plateGeo = new RoundedBoxGeometry(PLATE_W, PLATE_H, PLATE_D, 7, 0.07)
     disposables.push(plateGeo)
 
-    const planeGeo = new THREE.PlaneGeometry(PLATE_W - 0.12, PLATE_D - 0.1)
+    const planeGeo = new THREE.PlaneGeometry(PLATE_W - 0.14, PLATE_D - 0.12)
     disposables.push(planeGeo)
 
     const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8)
@@ -268,6 +253,8 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
       const baseY = (1.5 - i) * SPACING
       group.position.y = baseY
       group.userData.baseY = baseY
+      // Tilt each slab back so its face points at the viewer — labels stay readable at rest
+      group.rotation.x = FACING_TILT
       stackGroup.add(group)
       layerGroups.push(group)
 
@@ -290,8 +277,8 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
 
       // Label/border texture plane floating just above slab
       const canvas = document.createElement('canvas')
-      canvas.width = 1024
-      canvas.height = 380
+      canvas.width = LABEL_W
+      canvas.height = LABEL_H
       drawLayerCanvas(canvas, layer, fonts)
 
       const texture = new THREE.CanvasTexture(canvas)
@@ -314,14 +301,14 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
       disposables.push(texture, labelMat)
 
       // Thin edge accent strip
-      const stripGeo = new THREE.BoxGeometry(0.035, 0.03, PLATE_D - 0.2)
+      const stripGeo = new THREE.BoxGeometry(0.03, 0.025, PLATE_D - 0.18)
       const stripMat = new THREE.MeshBasicMaterial({
         color: layer.accent,
         transparent: true,
         opacity: 0.9,
       })
       const strip = new THREE.Mesh(stripGeo, stripMat)
-      strip.position.set(-PLATE_W / 2 + 0.04, PLATE_H / 2 + 0.01, 0)
+      strip.position.set(-PLATE_W / 2 + 0.03, PLATE_H / 2 + 0.008, 0)
       group.add(strip)
       disposables.push(stripGeo, stripMat)
     })
@@ -340,7 +327,7 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
     const dustGeo = createDust()
     const dustMat = new THREE.PointsMaterial({
       color: 0xe8dcc3,
-      size: 0.022,
+      size: 0.034,
       transparent: true,
       opacity: 0.45,
       depthWrite: false,
@@ -406,11 +393,11 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
       pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.07
 
       // Stack leans toward cursor
-      stackGroup.rotation.y = baseRotY + pointerCurrent.x * 0.34
-      stackGroup.rotation.x = baseRotX - pointerCurrent.y * 0.13
-      stackGroup.rotation.z = Math.sin(t * 0.35) * 0.015
-      stackGroup.position.x = pointerCurrent.x * 0.1
-      stackGroup.position.y = Math.sin(t * 0.85) * 0.05 - pointerCurrent.y * 0.06
+      stackGroup.rotation.y = baseRotY + pointerCurrent.x * 0.3
+      stackGroup.rotation.x = baseRotX - pointerCurrent.y * 0.11
+      stackGroup.rotation.z = Math.sin(t * 0.35) * 0.012
+      stackGroup.position.x = pointerCurrent.x * 0.14
+      stackGroup.position.y = Math.sin(t * 0.85) * 0.045 - pointerCurrent.y * 0.06
 
       // Hover detection on slabs
       scene.updateMatrixWorld(true)
