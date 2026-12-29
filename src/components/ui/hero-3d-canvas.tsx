@@ -9,28 +9,28 @@ const LAYERS = [
   {
     n: '01',
     label: 'INTERFACE',
-    tech: 'Web apps Â· Portals',
+    tech: 'Web apps · Portals',
     accent: '#f4c95d',
     emissive: 0x6b4b14,
   },
   {
     n: '02',
     label: 'API & SERVICES',
-    tech: 'Backend Â· Integrations',
+    tech: 'Backend · Integrations',
     accent: '#e8dcc3',
     emissive: 0x4a463c,
   },
   {
     n: '03',
     label: 'AI LAYER',
-    tech: 'Copilots Â· Agents',
+    tech: 'Copilots · Agents',
     accent: '#ff6a45',
     emissive: 0x6e2a17,
   },
   {
     n: '04',
     label: 'DATA & CLOUD',
-    tech: 'Pipelines Â· Platforms',
+    tech: 'Pipelines · Platforms',
     accent: '#3ee6c4',
     emissive: 0x0c5c52,
   },
@@ -96,7 +96,7 @@ function drawLayerCanvas(
   ctx.fillText(`${layer.n} / ${layer.label}`, 84, 73)
   ctx.restore()
 
-  // Main service line â€” auto-fit so long names stay inside the frame
+  // Main service line — auto-fit so long names stay inside the frame
   ctx.fillStyle = 'rgba(248, 244, 235, 0.98)'
   const maxW = W - 84 - 96
   let fontSize = 76
@@ -253,7 +253,7 @@ export default function Hero3DCanvas({ onReady, onFail }: Hero3DCanvasProps) {
       const baseY = (1.5 - i) * SPACING
       group.position.y = baseY
       group.userData.baseY = baseY
-      // Tilt each slab back so its face points at the viewer â€” labels stay readable at rest
+      // Tilt each slab back so its face points at the viewer — labels stay readable at rest
       group.rotation.x = FACING_TILT
       stackGroup.add(group)
       layerGroups.push(group)

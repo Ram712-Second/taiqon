@@ -218,7 +218,7 @@ export function ParallaxComponent() {
                     }}
                   />
                   <img
-                    src="/hero-stack-poster.webp"
+                    src="/hero-stack-poster-2.webp"
                     alt=""
                     draggable={false}
                     className="absolute inset-0 h-full w-full select-none object-contain"

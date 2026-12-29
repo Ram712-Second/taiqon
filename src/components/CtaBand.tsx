@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
@@ -12,6 +13,29 @@ export default function CtaBand() {
         background: 'linear-gradient(180deg, #07130f 0%, #0b211b 52%, #06120f 100%)',
       }}
     >
+      {/* Skyline echo — mirrors the hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%]"
+      >
+        <div className="absolute inset-0 bg-[#0d2a23]" />
+        <Image
+          src="/dubai-skyline.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-bottom opacity-[0.22] mix-blend-luminosity"
+          style={{ filter: 'grayscale(1) contrast(1.32) brightness(0.76)' }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #07130f 0%, rgba(9,28,22,0.62) 46%, rgba(6,18,15,0.42) 100%)',
+          }}
+        />
+      </div>
+
       {/* Ambient light — bookends the hero */}
       <div
         aria-hidden="true"

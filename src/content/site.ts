@@ -39,7 +39,7 @@ export const capabilities: Capability[] = [
     slug: 'ai-engineering',
     number: '01',
     title: 'AI Engineering',
-    short: 'LLM applications, retrieval, agents and evaluation â€” built for production.',
+    short: 'LLM applications, retrieval, agents and evaluation — built for production.',
     description:
       'We build AI systems where the output has to be right, traceable and affordable to run. That means retrieval over your own data, evaluation before launch, guardrails, observability and a clear fallback path when a model is unavailable.',
     deliverables: [
