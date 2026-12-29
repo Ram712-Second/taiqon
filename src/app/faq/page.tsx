@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
 import PageHero from '@/components/ui/PageHero'
 import FaqAccordion from './FaqAccordion'
-import { site } from '@/content/site'
+import { faqs, site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -20,9 +20,25 @@ export const metadata: Metadata = {
   },
 }
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.flatMap((group) =>
+    group.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    }))
+  ),
+}
+
 export default function FAQPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="08"

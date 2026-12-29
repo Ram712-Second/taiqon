@@ -91,7 +91,7 @@ export function ParallaxComponent() {
             {/* Teal-duotone skyline — keeps the city silhouette readable against the oasis ink base */}
             <div aria-hidden="true" className="absolute inset-0 bg-[#0d2a23]" />
             <Image
-              src="/dubai-skyline.png"
+              src="/dubai-skyline.webp"
               alt=""
               fill
               priority
@@ -203,6 +203,26 @@ export function ParallaxComponent() {
                       {item.label}
                     </Link>
                   ))}
+                </div>
+
+                {/* Mobile — static system stack so phones get the signature visual without WebGL */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none relative mx-auto mt-5 aspect-square w-[168px] sm:w-[220px] lg:hidden [@media(max-height:720px)]:hidden"
+                >
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'radial-gradient(56% 56% at 50% 46%, rgba(62,230,196,0.18) 0%, rgba(7,19,15,0) 72%), radial-gradient(40% 40% at 74% 20%, rgba(244,201,93,0.12) 0%, rgba(7,19,15,0) 74%)',
+                    }}
+                  />
+                  <img
+                    src="/hero-stack-poster.webp"
+                    alt=""
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full select-none object-contain"
+                  />
                 </div>
               </div>
 

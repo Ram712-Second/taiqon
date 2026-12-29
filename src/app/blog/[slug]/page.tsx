@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -57,6 +57,42 @@ export default async function BlogPost({
   const { slug } = await params
   const post = await prisma.post.findUnique({ where: { slug } })
 
+  // Related posts — same category first, then the most recent others
+  type RelatedPost = {
+    slug: string
+    title: string
+    excerpt: string
+    category: string
+    readTime: string
+    createdAt: Date
+  }
+  let related: RelatedPost[] = []
+  if (post) {
+    try {
+      const others = await prisma.post.findMany({
+        where: { slug: { not: slug } },
+        orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
+        take: 6,
+        select: {
+          slug: true,
+          title: true,
+          excerpt: true,
+          category: true,
+          readTime: true,
+          createdAt: true,
+        },
+      })
+      related = [...others]
+        .sort(
+          (a, b) =>
+            Number(b.category === post.category) - Number(a.category === post.category)
+        )
+        .slice(0, 3)
+    } catch {
+      related = []
+    }
+  }
+
   if (!post) {
     return (
       <main>
@@ -79,8 +115,30 @@ export default async function BlogPost({
     )
   }
 
+  const postJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.createdAt.toISOString(),
+    dateModified: post.updatedAt.toISOString(),
+    articleSection: post.category,
+    author: { '@type': 'Organization', name: post.author || 'TAIQON', url: 'https://taiqontech.com' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'TAIQON',
+      logo: { '@type': 'ImageObject', url: 'https://taiqontech.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://taiqontech.com/blog/${post.slug}` },
+    image: [`https://taiqontech.com/blog/${post.slug}/opengraph-image`],
+  }
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
+      />
       <Navbar />
 
       <article>
@@ -159,6 +217,57 @@ export default async function BlogPost({
           </Container>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section className="border-t border-line bg-mist py-16 md:py-20">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="mono-label text-teal-dark">Keep reading</p>
+                <h2 className="display-md mt-3 text-ink">More from the engineering floor.</h2>
+              </div>
+              <Link href="/blog" className="link-arrow">
+                All insights
+                <ArrowRight size={15} strokeWidth={1.75} />
+              </Link>
+            </div>
+
+            <div
+              className={`mt-10 grid grid-cols-1 gap-6 ${
+                related.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+              }`}
+            >
+              {related.map((r) => (
+                <article
+                  key={r.slug}
+                  className="group flex h-full flex-col rounded-[20px] border border-ink/[0.06] bg-cream p-6 transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="mono-label text-teal-dark">{r.category}</span>
+                    <span className="mono-label text-ink-mute">{r.readTime}</span>
+                  </div>
+                  <h3 className="mt-5 font-display text-[1.3rem] font-semibold leading-[1.2] tracking-[-0.025em] text-ink transition-colors group-hover:text-teal-dark">
+                    <Link href={`/blog/${r.slug}`}>{r.title}</Link>
+                  </h3>
+                  <p className="mt-3 line-clamp-3 flex-1 text-[14px] leading-[1.7] text-ink-soft">
+                    {r.excerpt}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+                    <span className="mono-label text-ink-mute">{formatDate(r.createdAt)}</span>
+                    <Link
+                      href={`/blog/${r.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink transition-colors group-hover:text-teal-dark"
+                    >
+                      Read
+                      <ArrowUpRight size={14} strokeWidth={1.75} />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       <CtaBand />
       <Footer />

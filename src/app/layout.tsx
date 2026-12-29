@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Archivo, Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import RouteProgress from '@/components/ui/RouteProgress'
 import './globals.css'
 
@@ -7,13 +7,6 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
   variable: '--font-inter',
-  display: 'swap',
-})
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter-tight',
   display: 'swap',
 })
 
@@ -67,7 +60,7 @@ export const metadata: Metadata = {
       'We design, build and operate software, AI systems and cloud platforms for organisations that need them to work in production.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'TAIQON — Software, AI & Product Engineering',
@@ -78,11 +71,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'TAIQON — Software, AI & Product Engineering in Dubai',
     description: 'Software, AI systems, cloud platforms and technology training from Dubai.',
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
     creator: '@taiqon',
   },
   alternates: {
     canonical: 'https://taiqontech.com',
+    types: {
+      'application/rss+xml': 'https://taiqontech.com/rss.xml',
+    },
   },
 }
 
@@ -94,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${archivo.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${archivo.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
         <RouteProgress />

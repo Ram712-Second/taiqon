@@ -7,6 +7,7 @@ import Hero from '@/components/home/Hero'
 import PositioningSection from '@/components/home/PositioningSection'
 import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
+import SelectedOutcomes from '@/components/home/SelectedOutcomes'
 import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
 import CtaBand from '@/components/CtaBand'
 import { prisma } from '@/lib/prisma'
@@ -158,6 +159,7 @@ export default function Home() {
       <PositioningSection />
       <StoryProcess />
       <Principles />
+      <SelectedOutcomes />
       <Suspense fallback={<InsightsFallback />}>
         <LatestInsights />
       </Suspense>

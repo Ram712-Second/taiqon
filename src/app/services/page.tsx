@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -29,9 +29,50 @@ const serviceDetails = capabilities
   )
   .map((c, i) => ({ ...c, number: String(i + 1).padStart(2, '0') }))
 
+const relatedReading: Record<string, { label: string; href: string }> = {
+  'ai-engineering': {
+    label: 'Read: AI & Technology notes',
+    href: '/blog?category=AI%20%26%20Technology',
+  },
+  'product-engineering': {
+    label: 'Read: Development notes',
+    href: '/blog?category=Development',
+  },
+  'cloud-data': { label: 'Read: engineering notes', href: '/blog' },
+  'digital-growth': { label: 'Read: engineering notes', href: '/blog' },
+}
+
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'TAIQON Services',
+  itemListElement: serviceDetails.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: c.title,
+      description: c.short,
+      serviceType: c.title,
+      url: `https://taiqontech.com/services#${c.slug}`,
+      provider: {
+        '@type': 'Organization',
+        name: 'TAIQON',
+        '@id': 'https://taiqontech.com/#organization',
+        url: 'https://taiqontech.com',
+      },
+      areaServed: ['AE', 'SA', 'IN', 'GB'],
+    },
+  })),
+}
+
 export default function ServicesPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="01"
@@ -105,6 +146,10 @@ export default function ServicesPage() {
                   <dl className="mt-8 max-w-md border-t border-line pt-5">
                     <dt className="mono-label text-ink-mute">Typical timeline</dt>
                     <dd className="mt-1.5 text-[14.5px] font-medium text-ink">{c.timeline}</dd>
+                    <dt className="mono-label mt-5 text-ink-mute">Typical first step</dt>
+                    <dd className="mt-1.5 text-[14.5px] font-medium text-ink">
+                      Two-week discovery sprint — fixed scope, fixed fee
+                    </dd>
                   </dl>
 
                   <div className="mt-5 flex max-w-md flex-wrap gap-x-3 gap-y-1.5">
@@ -115,11 +160,20 @@ export default function ServicesPage() {
                     ))}
                   </div>
 
-                  <div className="mt-8">
+                  <div className="mt-8 flex flex-col items-start gap-4">
                     <Link href="/contact" className="link-arrow">
                       Discuss this service
                       <ArrowUpRight size={15} strokeWidth={1.75} />
                     </Link>
+                    {relatedReading[c.slug] && (
+                      <Link
+                        href={relatedReading[c.slug].href}
+                        className="link-arrow text-[13.5px] text-ink-soft"
+                      >
+                        {relatedReading[c.slug].label}
+                        <ArrowRight size={14} strokeWidth={1.75} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

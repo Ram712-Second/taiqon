@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -16,11 +16,16 @@ const links = [
   { label: 'Contact', href: '/contact' },
 ]
 
+// Top-level Training has its own nav item, so keep it out of the Services menu
+const servicesMenu = capabilities.filter((c) => c.slug !== 'training')
+
 export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const servicesRef = useRef<HTMLDivElement>(null)
+  const servicesCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -33,6 +38,48 @@ export default function Navbar() {
     setOpen(false)
     setServicesOpen(false)
   }, [pathname])
+
+  // Hover intent: small delay before closing so diagonal pointer travel doesn't dismiss the menu
+  const openServices = () => {
+    if (servicesCloseTimer.current) {
+      clearTimeout(servicesCloseTimer.current)
+      servicesCloseTimer.current = null
+    }
+    setServicesOpen(true)
+  }
+
+  const scheduleCloseServices = () => {
+    if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current)
+    servicesCloseTimer.current = setTimeout(() => setServicesOpen(false), 150)
+  }
+
+  useEffect(() => {
+    if (!servicesOpen) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      // Focus stays on the trigger link, so closing doesn't re-fire its onFocus handler
+      if (e.key === 'Escape') setServicesOpen(false)
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+        setServicesOpen(false)
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [servicesOpen])
+
+  useEffect(
+    () => () => {
+      if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current)
+    },
+    []
+  )
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -77,9 +124,15 @@ export default function Navbar() {
               link.hasMenu ? (
                 <div
                   key={link.href}
+                  ref={servicesRef}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={openServices}
+                  onMouseLeave={scheduleCloseServices}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setServicesOpen(false)
+                    }
+                  }}
                 >
                   <Link
                     href={link.href}
@@ -93,7 +146,15 @@ export default function Navbar() {
                           : 'text-ink-soft hover:text-ink'
                     }`}
                     aria-expanded={servicesOpen}
-                    onFocus={() => setServicesOpen(true)}
+                    aria-haspopup="true"
+                    aria-controls="services-menu"
+                    onFocus={openServices}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault()
+                        openServices()
+                      }
+                    }}
                   >
                     {link.label}
                     <ChevronDown
@@ -103,32 +164,77 @@ export default function Navbar() {
                     />
                   </Link>
 
-                  {servicesOpen && (
-                    <div className="absolute left-1/2 top-full w-[520px] -translate-x-1/2 pt-2">
-                      <div className="overflow-hidden rounded-[6px] border border-line bg-cream shadow-[0_18px_50px_rgba(10,37,64,0.10)]">
-                        {capabilities.map((c) => (
-                          <Link
-                            key={c.slug}
-                            href={c.href}
-                            className="group grid grid-cols-[36px_1fr_auto] items-start gap-3 border-b border-line/70 px-5 py-4 last:border-b-0 transition-colors hover:bg-mist"
+                  <div
+                    id="services-menu"
+                    aria-hidden={!servicesOpen}
+                    className={`absolute left-0 top-full w-[340px] pt-2 transition-all duration-200 ease-out ${
+                      servicesOpen
+                        ? 'visible translate-y-0 opacity-100'
+                        : 'invisible -translate-y-1 opacity-0'
+                    } ${servicesOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
+                  >
+                    <div
+                      className={`rounded-[20px] border p-2 backdrop-blur-xl ${
+                        dark
+                          ? 'border-white/10 bg-[#081713]/90 shadow-[0_28px_70px_rgba(2,10,8,0.6)]'
+                          : 'border-line bg-cream shadow-[0_24px_60px_rgba(10,37,64,0.12)]'
+                      }`}
+                    >
+                      {servicesMenu.map((c, i) => (
+                        <Link
+                          key={c.slug}
+                          href={c.href}
+                          tabIndex={servicesOpen ? 0 : -1}
+                          onClick={() => setServicesOpen(false)}
+                          className={`group flex items-center gap-3 rounded-[12px] px-3.5 py-2.5 transition-colors ${
+                            dark ? 'hover:bg-white/[0.06]' : 'hover:bg-mist'
+                          }`}
+                        >
+                          <span
+                            className={`mono-label text-[10px] ${
+                              dark ? 'text-[#3ee6c4]/80' : 'text-teal-dark'
+                            }`}
                           >
-                            <span className="mono-label pt-1 text-teal-dark">{c.number}</span>
-                            <span>
-                              <span className="block text-[15px] font-medium text-ink">{c.title}</span>
-                              <span className="mt-0.5 block text-[13px] leading-relaxed text-ink-mute">
-                                {c.short}
-                              </span>
-                            </span>
-                            <ArrowUpRight
-                              size={16}
-                              strokeWidth={1.5}
-                              className="mt-1 text-ink-mute transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-dark"
-                            />
-                          </Link>
-                        ))}
-                      </div>
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <span
+                            className={`text-[14px] font-medium ${
+                              dark ? 'text-[#f4efe4]' : 'text-ink'
+                            }`}
+                          >
+                            {c.title}
+                          </span>
+                          <ArrowUpRight
+                            size={15}
+                            strokeWidth={1.6}
+                            className={`ml-auto -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 ${
+                              dark ? 'text-[#3ee6c4]' : 'text-teal-dark'
+                            }`}
+                          />
+                        </Link>
+                      ))}
+
+                      <div className={`mx-2 my-1.5 h-px ${dark ? 'bg-white/10' : 'bg-line'}`} />
+
+                      <Link
+                        href="/services"
+                        tabIndex={servicesOpen ? 0 : -1}
+                        onClick={() => setServicesOpen(false)}
+                        className={`group flex items-center justify-between rounded-[12px] px-3.5 py-2.5 transition-colors ${
+                          dark
+                            ? 'text-[#f4efe4]/70 hover:bg-white/[0.06] hover:text-[#f4efe4]'
+                            : 'text-ink-soft hover:bg-mist hover:text-ink'
+                        }`}
+                      >
+                        <span className="mono-label text-[10px]">All services &amp; capabilities</span>
+                        <ArrowUpRight
+                          size={14}
+                          strokeWidth={1.6}
+                          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </Link>
                     </div>
-                  )}
+                  </div>
                 </div>
               ) : (
                 <Link

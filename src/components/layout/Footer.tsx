@@ -99,6 +99,14 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/rss.xml"
+                    className="text-[13px] text-ink-mute transition-colors hover:text-ink"
+                  >
+                    RSS
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
