@@ -71,7 +71,7 @@ export default function Hero3DCore() {
 
       {/* Instant poster: pre-rendered first frame, visible on the very first paint */}
       <img
-        src="/hero-stack-poster.webp"
+        src="/hero-stack-poster-2.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
