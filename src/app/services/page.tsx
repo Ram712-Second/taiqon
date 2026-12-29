@@ -201,8 +201,9 @@ export default function ServicesPage() {
                 <Reveal delay={0.08} className="mt-8">
                   <p className="mono-label text-ink-mute">How it runs in practice</p>
                   <p className="mt-3 max-w-2xl text-[15px] leading-[1.7] text-ink-soft">
-                    {c.short} Every engagement is led by a senior engineer, uses two-week
-                    reviews and ends with documentation and a handover session for your team.
+                    {c.short} Every engagement is led by a senior engineer, runs on regular
+                    review checkpoints and ends with documentation and a handover session for your
+                    team.
                   </p>
                 </Reveal>
               </div>

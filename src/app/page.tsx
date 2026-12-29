@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TAIQON — Software, AI & Product Engineering in Dubai',
     description:
-      '50+ projects delivered. 30+ enterprise clients. Software, AI, cloud and training from Dubai.',
+      'Software, AI systems, cloud platforms and technology training from Dubai and Kerala.',
     url: 'https://taiqontech.com',
     siteName: 'TAIQON',
     locale: 'en_AE',

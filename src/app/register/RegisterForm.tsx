@@ -127,7 +127,7 @@ export default function RegisterForm({ initialProgramme }: { initialProgramme?: 
             <option value="">Select a programme</option>
             {programmes.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.title} · {p.duration}
+                {p.title}
               </option>
             ))}
           </select>

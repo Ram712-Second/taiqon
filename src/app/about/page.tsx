@@ -9,7 +9,6 @@ import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
 import Principles from '@/components/home/Principles'
 import CtaBand from '@/components/CtaBand'
-import { site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -97,9 +96,9 @@ export default function AboutPage() {
                   senior engineers, clear scope, visible progress and handover you can verify.
                 </p>
                 <p className="mt-4 max-w-md text-[15px] leading-[1.75] text-ink-soft">
-                  Today we work across four disciplines — software and AI engineering, cloud
-                  and data platforms, technology training and digital growth — with a team
-                  spanning Dubai and Kerala.
+                  Today we work across software and AI engineering, cloud and data platforms,
+                  technology training and digital growth — with a team spanning Dubai and
+                  Kerala.
                 </p>
                 <div className="mt-8">
                   <Link href="/careers" className="link-arrow">

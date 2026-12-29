@@ -110,7 +110,7 @@ export default function ContactPage() {
                 <p className="mono-label text-ink-mute">What happens next</p>
                 <ol className="mt-3 space-y-2 text-[13.5px] leading-[1.65] text-ink-soft">
                   <li>1. We reply within one business day to clarify scope.</li>
-                  <li>2. A 30-minute call to align on goals and constraints.</li>
+                  <li>2. A short call to align on goals and constraints.</li>
                   <li>3. A written proposal with scope, timeline and cost.</li>
                 </ol>
               </div>

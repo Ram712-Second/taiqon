@@ -138,7 +138,7 @@ export const processSteps = [
   {
     number: '03',
     title: 'Build',
-    summary: 'Two-week sprints with working software at every review. No black-box development.',
+    summary: 'Short sprints with working software at every review. No black-box development.',
     deliverables: ['Sprint demos', 'Automated tests', 'Staging environment'],
   },
   {
@@ -322,7 +322,7 @@ export const jobs = [
     description:
       'Design and ship production LLM applications: retrieval pipelines, evaluation harnesses and reliable agent workflows.',
     requirements: [
-      '4+ years building production software in Python or TypeScript',
+      'Proven experience building production software in Python or TypeScript',
       'Hands-on experience with LLM APIs, embeddings and vector search',
       'Comfort designing evaluation and monitoring for non-deterministic systems',
       'Clear written communication and ownership of delivery',
@@ -342,7 +342,7 @@ export const jobs = [
     description:
       'Build customer-facing products with Next.js, TypeScript, Node.js and PostgreSQL from design to production.',
     requirements: [
-      '3+ years with React and TypeScript',
+      'Strong experience with React and TypeScript',
       'Strong understanding of relational databases and API design',
       'Experience with automated testing and CI/CD',
       'Eye for detail in interface implementation',
@@ -350,7 +350,7 @@ export const jobs = [
     responsibilities: [
       'Own features end to end across front end and API',
       'Contribute to architecture and code review',
-      'Work in two-week sprints with direct client demos',
+      'Work in short delivery sprints with direct client demos',
       'Improve platform reliability and developer experience',
     ],
   },
@@ -362,7 +362,7 @@ export const jobs = [
     description:
       'Teach and mentor cohort programmes in AI, cloud or full-stack development, and help shape the curriculum.',
     requirements: [
-      '3+ years of hands-on industry experience',
+      'Hands-on industry experience building or shipping software',
       'Confidence running live technical sessions and code reviews',
       'Ability to break down complex topics for working professionals',
       'Experience designing labs or capstone projects',
@@ -382,7 +382,7 @@ export const faqs = [
     items: [
       {
         q: 'How do projects usually start?',
-        a: 'Most engagements begin with a two-week discovery sprint. You get a technical audit, system blueprint and costed delivery plan, whether or not you continue with us.',
+        a: 'Most engagements begin with a short discovery sprint. You get a technical audit, system blueprint and costed delivery plan, whether or not you continue with us.',
       },
       {
         q: 'How are projects priced?',
@@ -390,7 +390,7 @@ export const faqs = [
       },
       {
         q: 'How quickly can you start?',
-        a: 'Discovery typically starts within one to two weeks of a signed agreement. Product builds usually begin two weeks after discovery completes.',
+        a: 'Discovery typically starts soon after a signed agreement. Product builds begin once discovery completes.',
       },
       {
         q: 'Do we own the code and infrastructure?',
