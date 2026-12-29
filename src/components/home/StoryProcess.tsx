@@ -93,7 +93,7 @@ export default function StoryProcess() {
               {i === storySteps.length - 1 && (
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-current/40 px-6 py-3 text-[14px] font-medium transition-colors hover:bg-current/10"
+                  className="inline-flex items-center gap-2.5 rounded-[4px] border border-current/40 px-6 py-3 text-[14px] font-medium transition-colors hover:bg-current/10"
                 >
                   Start a project
                   <ArrowUpRight size={16} strokeWidth={1.75} />

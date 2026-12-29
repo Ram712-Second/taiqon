@@ -175,7 +175,7 @@
   }
 
   .btn-outline {
-    border-color: rgba(10, 37, 64, 0.2);
+    border-color: rgba(27, 33, 27, 0.22);
     color: var(--color-ink);
     background: transparent;
   }
@@ -216,7 +216,7 @@
     color: var(--color-ink);
     text-decoration: none;
     padding-bottom: 3px;
-    border-bottom: 1px solid rgba(10, 37, 64, 0.25);
+    border-bottom: 1px solid rgba(27, 33, 27, 0.25);
     transition: border-color 0.2s ease, color 0.2s ease;
   }
 
@@ -246,12 +246,12 @@
   }
 
   .field::placeholder {
-    color: #93a7b5;
+    color: #9aa39a;
   }
 
   .field:focus {
     border-color: var(--color-teal);
-    box-shadow: 0 0 0 3px rgba(44, 140, 172, 0.12);
+    box-shadow: 0 0 0 3px rgba(15, 157, 140, 0.14);
   }
 }
 
@@ -259,8 +259,8 @@
 .paper-grid {
   background-color: var(--color-paper);
   background-image:
-    linear-gradient(to right, rgba(10, 37, 64, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 37, 64, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(27, 33, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 33, 27, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -276,7 +276,7 @@
 
 /* ── Editorial prose (blog body & legal) ───────────────────────── */
 .prose-editorial {
-  color: #26465a;
+  color: #3d4840;
   font-size: 1.0625rem;
   line-height: 1.78;
 }

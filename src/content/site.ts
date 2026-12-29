@@ -1,4 +1,4 @@
-export const site = {
+﻿export const site = {
   name: 'TAIQON',
   email: 'info@taiqontech.com',
   phone: '+971 56 761 7499',
@@ -23,13 +23,6 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const metrics = [
-  { value: '50+', label: 'Projects delivered', note: 'Across UAE, KSA, UK and India' },
-  { value: '30+', label: 'Enterprise clients', note: 'Long-term delivery partnerships' },
-  { value: '98%', label: 'Client satisfaction', note: 'Based on post-project reviews' },
-  { value: '1,000+', label: 'People trained', note: 'Individuals and corporate teams' },
-]
-
 export type Capability = {
   slug: string
   number: string
@@ -38,7 +31,6 @@ export type Capability = {
   description: string
   deliverables: string[]
   stack: string[]
-  timeline: string
   href: string
 }
 
@@ -47,7 +39,7 @@ export const capabilities: Capability[] = [
     slug: 'ai-engineering',
     number: '01',
     title: 'AI Engineering',
-    short: 'LLM applications, retrieval, agents and evaluation — built for production.',
+    short: 'LLM applications, retrieval, agents and evaluation â€” built for production.',
     description:
       'We build AI systems where the output has to be right, traceable and affordable to run. That means retrieval over your own data, evaluation before launch, guardrails, observability and a clear fallback path when a model is unavailable.',
     deliverables: [
@@ -58,7 +50,6 @@ export const capabilities: Capability[] = [
       'Model routing, caching and cost controls',
     ],
     stack: ['Python', 'TypeScript', 'OpenAI', 'Anthropic', 'pgvector', 'LangChain'],
-    timeline: '4–10 weeks to first production release',
     href: '/services#ai-engineering',
   },
   {
@@ -76,7 +67,6 @@ export const capabilities: Capability[] = [
       'CI/CD, automated testing and observability',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma'],
-    timeline: '6–14 weeks to launch, then iterative releases',
     href: '/services#product-engineering',
   },
   {
@@ -94,7 +84,6 @@ export const capabilities: Capability[] = [
       'Security reviews and cloud cost optimisation',
     ],
     stack: ['AWS', 'Azure', 'GCP', 'Kubernetes', 'Docker', 'Terraform'],
-    timeline: '3–8 weeks for foundation, ongoing managed improvement',
     href: '/services#cloud-data',
   },
   {
@@ -112,7 +101,6 @@ export const capabilities: Capability[] = [
       'Online and on-site delivery across UAE and India',
     ],
     stack: ['AI & ML', 'Full-Stack', 'Cloud & DevOps', 'Data Science'],
-    timeline: '8–16 week cohorts, rolling intakes',
     href: '/training',
   },
   {
@@ -130,7 +118,6 @@ export const capabilities: Capability[] = [
       'Brand positioning and launch campaigns',
     ],
     stack: ['Technical SEO', 'GA4', 'Search Console', 'Paid Social', 'CRO'],
-    timeline: 'Monthly engagements, first results in 6–12 weeks',
     href: '/services#digital-growth',
   },
 ]
@@ -191,95 +178,25 @@ export const principles = [
   },
 ]
 
-export type CaseStudy = {
-  slug: string
-  title: string
-  sector: string
-  year: string
-  summary: string
-  problem: string
-  approach: string
-  stack: string[]
-  outcomes: { value: string; label: string }[]
-  visual: 'copilot' | 'operations' | 'platform'
-}
-
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: 'support-copilot',
-    title: 'Support copilot for a regional service desk',
-    sector: 'Customer operations · UAE',
-    year: '2025',
-    summary: 'A cited support copilot that cut average resolution time by 41% in six weeks.',
-    problem:
-      'Support agents were searching across policy PDFs, old tickets and three disconnected portals to answer routine questions. New joiners took months to reach full speed.',
-    approach:
-      'We built a permission-aware retrieval pipeline over the knowledge base, an evaluation set scored by team leads, and a lightweight assistant embedded in the ticketing tool with source citations on every answer.',
-    stack: ['Next.js', 'Python', 'OpenAI', 'pgvector', 'PostgreSQL', 'Azure'],
-    outcomes: [
-      { value: '41%', label: 'Faster average resolution' },
-      { value: '92%', label: 'Answer citation accuracy' },
-      { value: '6 wks', label: 'Pilot to production' },
-    ],
-    visual: 'copilot',
-  },
-  {
-    slug: 'field-operations-platform',
-    title: 'Field operations platform for a logistics operator',
-    sector: 'Logistics · UAE & KSA',
-    year: '2025',
-    summary: 'A real-time operations platform that removed 38% of manual dispatch data entry.',
-    problem:
-      'Dispatch ran on shared spreadsheets and WhatsApp. Managers had no live view of job status, and daily reporting was assembled by hand every evening.',
-    approach:
-      'We modelled the dispatch workflow, built a mobile-first operator app and a web control tower, and integrated directly with the existing ERP instead of replacing it.',
-    stack: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'AWS', 'Docker'],
-    outcomes: [
-      { value: '38%', label: 'Less manual data entry' },
-      { value: '2.4 hrs', label: 'Saved per dispatcher daily' },
-      { value: '99.9%', label: 'Platform uptime since launch' },
-    ],
-    visual: 'operations',
-  },
-  {
-    slug: 'cohort-learning-platform',
-    title: 'Cohort learning platform for a training provider',
-    sector: 'Education · India & GCC',
-    year: '2024',
-    summary: 'A single learning platform serving 1,000+ learners across four programmes.',
-    problem:
-      'Programme operations were split across forms, spreadsheets and messaging groups. Trainers had no single view of learner progress and completion data was unreliable.',
-    approach:
-      'We shipped an admissions pipeline, a cohort workspace with submissions and feedback, and a reporting layer for placement outcomes. Built to run on a small team with low maintenance overhead.',
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Vercel'],
-    outcomes: [
-      { value: '1,000+', label: 'Learners served' },
-      { value: '4', label: 'Programmes unified' },
-      { value: '70%', label: 'Less admin time per cohort' },
-    ],
-    visual: 'platform',
-  },
-]
-
 export const engagements = [
   {
     number: 'A',
     title: 'Discovery sprint',
-    duration: '2 weeks',
+    duration: 'Fixed scope',
     body: 'A fixed-scope assessment: architecture, constraints, risks and a roadmap you can hand to any team.',
     includes: ['Technical audit', 'System blueprint', 'Costed delivery plan'],
   },
   {
     number: 'B',
     title: 'Product build',
-    duration: '6–14 weeks',
-    body: 'A dedicated squad takes the product from blueprint to production with two-week demos.',
+    duration: 'Project-based',
+    body: 'A dedicated squad takes the product from blueprint to production with regular demos.',
     includes: ['Design and engineering', 'QA and release pipeline', 'Team handover'],
   },
   {
     number: 'C',
     title: 'Embedded team',
-    duration: 'Monthly',
+    duration: 'Ongoing retainer',
     body: 'Engineers join your existing team and take ownership of a workstream, backlog or platform area.',
     includes: ['Senior engineers', 'Shared sprint cadence', 'Knowledge transfer'],
   },
@@ -288,7 +205,6 @@ export const engagements = [
 export type Programme = {
   slug: string
   title: string
-  duration: string
   level: string
   mode: string
   summary: string
@@ -301,7 +217,6 @@ export const programmes: Programme[] = [
   {
     slug: 'ai-machine-learning',
     title: 'AI & Machine Learning',
-    duration: '12 weeks',
     level: 'All levels',
     mode: 'Online & Dubai / Kerala',
     summary:
@@ -326,7 +241,6 @@ export const programmes: Programme[] = [
   {
     slug: 'full-stack-development',
     title: 'Full-Stack Development',
-    duration: '16 weeks',
     level: 'Intermediate',
     mode: 'Online & Dubai / Kerala',
     summary:
@@ -351,7 +265,6 @@ export const programmes: Programme[] = [
   {
     slug: 'cloud-devops',
     title: 'Cloud Computing & DevOps',
-    duration: '10 weeks',
     level: 'All levels',
     mode: 'Online & Dubai / Kerala',
     summary:
@@ -377,8 +290,7 @@ export const programmes: Programme[] = [
   {
     slug: 'data-science-analytics',
     title: 'Data Science & Analytics',
-    duration: '14 weeks',
-    level: 'Beginner+',
+    level: 'Beginner-friendly',
     mode: 'Online & Dubai / Kerala',
     summary:
       'Analytics that holds up in a business: SQL, Python, statistics, visualisation and predictive modelling.',

@@ -15,7 +15,7 @@ export default function PageHero({ index, label, title, intro, meta }: PageHeroP
       className="relative overflow-hidden border-b border-[#f7f3eb]/10 pt-[calc(var(--header-h)+4rem)] pb-16 text-[#f7f3eb] md:pt-[calc(var(--header-h)+6rem)] md:pb-24"
       style={{
         background:
-          'radial-gradient(55% 80% at 88% 8%, rgba(255,106,69,0.18) 0%, rgba(4,21,18,0) 62%), radial-gradient(55% 75% at 72% 85%, rgba(62,230,196,0.12) 0%, rgba(4,21,18,0) 66%), #041512',
+          'radial-gradient(50% 78% at 88% 6%, rgba(62,230,196,0.15) 0%, rgba(7,19,15,0) 64%), radial-gradient(48% 72% at 10% 96%, rgba(244,201,93,0.11) 0%, rgba(7,19,15,0) 68%), linear-gradient(180deg, #07130f 0%, #0b211b 52%, #06120f 100%)',
       }}
     >
       {/* Blueprint grid */}
@@ -53,7 +53,7 @@ export default function PageHero({ index, label, title, intro, meta }: PageHeroP
         {meta && meta.length > 0 && (
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[#f7f3eb]/10 bg-[#f7f3eb]/10 md:grid-cols-4">
             {meta.map((m) => (
-              <div key={m.label} className="bg-[#071f19] px-5 py-4">
+              <div key={m.label} className="bg-[#081713] px-5 py-4">
                 <dt className="mono-label text-[#f7f3eb]/40">{m.label}</dt>
                 <dd className="mt-2 font-display text-lg font-medium text-[#f7f3eb]">{m.value}</dd>
               </div>

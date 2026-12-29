@@ -16,9 +16,9 @@ const capabilityLinks = [
 ]
 
 const facts = [
-  { label: '50+ systems delivered', dot: '#ff6a45' },
-  { label: '30+ enterprise clients', dot: '#3ee6c4' },
-  { label: '98% satisfaction', dot: '#f4c95d' },
+  { label: 'AI & product engineering', dot: '#ff6a45' },
+  { label: 'Cloud & data platforms', dot: '#3ee6c4' },
+  { label: 'Technology training', dot: '#f4c95d' },
 ]
 
 export function ParallaxComponent() {
@@ -178,14 +178,14 @@ export function ParallaxComponent() {
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">
                   <Link
                     href="/contact"
-                    className="btn w-full rounded-full bg-[#f4efe4] px-7 text-[#0b1210] hover:bg-[#e6d2a8] sm:w-auto"
+                    className="btn h-12 w-full bg-[#f4efe4] px-7 text-[14.5px] text-[#0b1210] hover:bg-[#e6d2a8] sm:w-auto"
                   >
                     Start a project
                     <ArrowUpRight size={16} strokeWidth={1.75} />
                   </Link>
                   <Link
                     href="#what-we-do"
-                    className="btn btn-outline-light w-full rounded-full px-7 sm:w-auto"
+                    className="btn btn-outline-light h-12 w-full px-7 text-[14.5px] sm:w-auto"
                   >
                     Explore what we do
                     <ArrowDown size={16} strokeWidth={1.75} />

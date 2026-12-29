@@ -6,63 +6,76 @@ import { site } from '@/content/site'
 
 export default function CtaBand() {
   return (
-    <section className="border-b border-line bg-cream py-16 md:py-24">
-      <Container>
+    <section
+      className="relative overflow-hidden text-[#f4efe4]"
+      style={{
+        background: 'linear-gradient(180deg, #07130f 0%, #0b211b 52%, #06120f 100%)',
+      }}
+    >
+      {/* Ambient light — bookends the hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(46% 62% at 86% 18%, rgba(62,230,196,0.16) 0%, rgba(7,19,15,0) 68%), radial-gradient(40% 56% at 6% 92%, rgba(244,201,93,0.12) 0%, rgba(7,19,15,0) 70%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(244,239,228,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,239,228,0.045) 1px, transparent 1px)',
+          backgroundSize: '76px 76px',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 80% 90% at 60% 40%, black 10%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 80% 90% at 60% 40%, black 10%, transparent 100%)',
+        }}
+      />
+
+      <Container className="relative z-10 py-20 md:py-28">
         <Reveal>
-          <div
-            className="relative overflow-hidden rounded-[32px] px-6 py-20 text-center text-[#fcf6ec] md:px-12 md:py-28"
-            style={{
-              background:
-                'radial-gradient(55% 70% at 82% 8%, rgba(255,106,69,0.24) 0%, rgba(16,31,25,0) 62%), radial-gradient(55% 70% at 12% 100%, rgba(62,230,196,0.16) 0%, rgba(16,31,25,0) 65%), #101f19',
-            }}
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-60"
-              style={{
-                backgroundImage:
-                  'linear-gradient(to right, rgba(252,246,236,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(252,246,236,0.05) 1px, transparent 1px)',
-                backgroundSize: '72px 72px',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 80% 80% at 50% 45%, black 15%, transparent 100%)',
-                maskImage:
-                  'radial-gradient(ellipse 80% 80% at 50% 45%, black 15%, transparent 100%)',
-              }}
-            />
+          <div className="border-t border-[#f4efe4]/15 pt-5">
+            <div className="flex items-center gap-3">
+              <span className="mono-label text-[#f4c95d]">Next step</span>
+              <span className="h-px w-8 bg-[#f4efe4]/25" aria-hidden="true" />
+              <span className="mono-label text-[#f4efe4]/45">From blueprint to production</span>
+            </div>
 
-            <div className="relative z-10">
-              <div className="flex items-center justify-center gap-3">
-                <span className="mono-label text-[#f4c95d]">Next step</span>
-                <span className="h-px w-8 bg-[#fcf6ec]/25" aria-hidden="true" />
-                <span className="mono-label text-[#fcf6ec]/50">
-                  From blueprint to production
-                </span>
-              </div>
-
-              <h2 className="mx-auto mt-7 max-w-4xl font-display font-semibold leading-[0.96] tracking-[-0.045em] text-[clamp(2.7rem,6.6vw,5.8rem)]">
+            <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              <h2 className="font-display font-semibold leading-[0.92] tracking-[-0.045em] text-[#f4efe4] text-[clamp(2.8rem,6.8vw,6rem)] lg:col-span-8">
                 Let&apos;s build something
                 <br />
-                that <span className="text-[#f4c95d]">runs.</span>
+                that{' '}
+                <span className="font-serif font-normal italic tracking-[-0.01em] text-[#e6d2a8]">
+                  runs.
+                </span>
               </h2>
 
-              <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.7] text-[#fcf6ec]/70">
-                Tell us what you are trying to build or fix. We will reply within one business
-                day with next steps, not a sales deck.
-              </p>
+              <div className="flex flex-col justify-end lg:col-span-4 lg:pb-1">
+                <p className="max-w-sm text-[16px] leading-[1.7] text-[#f4efe4]/70">
+                  Tell us what you are trying to build or fix. We reply within one business day
+                  with clear next steps.
+                </p>
 
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-                <Link href="/contact" className="btn btn-light rounded-full px-7">
-                  Start a project
-                  <ArrowUpRight size={16} strokeWidth={1.75} />
-                </Link>
-                <a href={`mailto:${site.email}`} className="btn btn-outline-light rounded-full px-7">
-                  {site.email}
-                </a>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="btn bg-[#f4efe4] px-6 text-[#0b1210] hover:bg-[#e6d2a8]"
+                  >
+                    Start a project
+                    <ArrowUpRight size={16} strokeWidth={1.75} />
+                  </Link>
+                  <a href={`mailto:${site.email}`} className="btn btn-outline-light px-6">
+                    {site.email}
+                  </a>
+                </div>
+
+                <p className="mono-label mt-8 text-[10px] text-[#f4efe4]/35">
+                  Dubai · Kerala · Remote
+                </p>
               </div>
-
-              <p className="mono-label mt-10 text-[10px] text-[#fcf6ec]/35">
-                Dubai · Kerala · Remote
-              </p>
             </div>
           </div>
         </Reveal>

@@ -7,7 +7,6 @@ import Container from '@/components/Container'
 import PageHero from '@/components/ui/PageHero'
 import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
-import ProofBand from '@/components/home/ProofBand'
 import Principles from '@/components/home/Principles'
 import CtaBand from '@/components/CtaBand'
 import { site } from '@/content/site'
@@ -69,7 +68,7 @@ export default function AboutPage() {
           </p>
         }
         meta={[
-          { label: 'Founded', value: String(site.founded) },
+          { label: 'Model', value: 'Senior engineers, direct' },
           { label: 'Headquarters', value: 'Dubai, UAE' },
           { label: 'Delivery studio', value: 'Kerala, India' },
           { label: 'Focus', value: 'Software · AI · Cloud · Training' },
@@ -135,8 +134,6 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-
-      <ProofBand />
 
       <Principles />
 

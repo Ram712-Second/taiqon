@@ -44,10 +44,10 @@ export default function TrainingPage() {
           </p>
         }
         meta={[
-          { label: 'Learners trained', value: '1,000+' },
-          { label: 'Programmes', value: '4 cohort tracks' },
-          { label: 'Format', value: '8–16 weeks · live' },
+          { label: 'Programmes', value: 'AI · Full-stack · Cloud · Data' },
+          { label: 'Format', value: 'Live cohorts · online or on-site' },
           { label: 'Locations', value: 'Online · Dubai · Kerala' },
+          { label: 'For teams', value: 'Private corporate cohorts' },
         ]}
       />
 
@@ -67,9 +67,7 @@ export default function TrainingPage() {
                 <span className="text-[14px] font-medium text-ink transition-colors group-hover:text-teal-dark">
                   {p.title}
                 </span>
-                <span className="mono-label text-[10px] text-ink-mute">
-                  {p.duration} · {p.level}
-                </span>
+                <span className="mono-label text-[10px] text-ink-mute">{p.level}</span>
               </a>
             ))}
           </div>
@@ -100,14 +98,10 @@ export default function TrainingPage() {
 
                   <dl className="mt-8 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-line bg-line">
                     <div className="bg-cream px-4 py-3.5">
-                      <dt className="mono-label text-ink-mute">Duration</dt>
-                      <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.duration}</dd>
-                    </div>
-                    <div className="bg-cream px-4 py-3.5">
                       <dt className="mono-label text-ink-mute">Level</dt>
                       <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.level}</dd>
                     </div>
-                    <div className="col-span-2 bg-cream px-4 py-3.5">
+                    <div className="bg-cream px-4 py-3.5">
                       <dt className="mono-label text-ink-mute">Format</dt>
                       <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.mode}</dd>
                     </div>
@@ -206,8 +200,8 @@ export default function TrainingPage() {
 
             <div className="lg:col-span-5">
               <p className="max-w-md text-[15px] leading-[1.7] text-white/65">
-                Cohorts typically run 8 to 12 weeks for teams of 12–40. Send us your team
-                size and objectives and we will outline a programme.
+                Cohorts are scheduled around your team&apos;s calendar, for groups of any size.
+                Share your objectives and we will outline a programme.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link href="/contact" className="btn btn-light">

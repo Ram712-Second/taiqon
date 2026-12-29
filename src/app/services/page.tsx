@@ -92,9 +92,9 @@ export default function ServicesPage() {
           </p>
         }
         meta={[
-          { label: 'Disciplines', value: '4 core + training' },
+          { label: 'Disciplines', value: 'AI, product, cloud & growth' },
           { label: 'Delivery', value: 'Dubai · Kerala · Remote' },
-          { label: 'First step', value: '2-week discovery sprint' },
+          { label: 'First step', value: 'Discovery sprint' },
           { label: 'Engagement', value: 'Fixed-scope or embedded' },
         ]}
       />
@@ -144,11 +144,10 @@ export default function ServicesPage() {
                   </p>
 
                   <dl className="mt-8 max-w-md border-t border-line pt-5">
-                    <dt className="mono-label text-ink-mute">Typical timeline</dt>
-                    <dd className="mt-1.5 text-[14.5px] font-medium text-ink">{c.timeline}</dd>
-                    <dt className="mono-label mt-5 text-ink-mute">Typical first step</dt>
+                    <dt className="mono-label text-ink-mute">How it starts</dt>
                     <dd className="mt-1.5 text-[14.5px] font-medium text-ink">
-                      Two-week discovery sprint — fixed scope, fixed fee
+                      A fixed-scope discovery sprint, then iterative delivery with review
+                      checkpoints
                     </dd>
                   </dl>
 
