@@ -4,11 +4,9 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import Hero from '@/components/home/Hero'
-import ProofBand from '@/components/home/ProofBand'
 import PositioningSection from '@/components/home/PositioningSection'
 import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
-import StackGrid from '@/components/home/StackGrid'
 import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
 import CtaBand from '@/components/CtaBand'
 import { prisma } from '@/lib/prisma'
@@ -157,11 +155,9 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <ProofBand />
       <PositioningSection />
       <StoryProcess />
       <Principles />
-      <StackGrid />
       <Suspense fallback={<InsightsFallback />}>
         <LatestInsights />
       </Suspense>

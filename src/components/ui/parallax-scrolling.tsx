@@ -6,7 +6,7 @@ import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import ChaosCalmCanvas from '@/components/ui/chaos-calm-canvas'
+import Hero3DCore from '@/components/ui/hero-3d-core'
 
 const capabilityLinks = [
   { n: '01', label: 'AI & Product', href: '/services#ai-engineering' },
@@ -203,7 +203,7 @@ export function ParallaxComponent() {
 
               {/* Right side — interactive Hard → Calm system canvas */}
               <div className="pointer-events-auto hidden lg:col-span-5 lg:block">
-                <ChaosCalmCanvas />
+                <Hero3DCore />
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 pl-1">
                   {capabilityLinks.map((item) => (
                     <Link

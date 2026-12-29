@@ -34,7 +34,7 @@ export default function InsightsSection({ posts }: { posts: InsightPost[] }) {
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <div className="flex items-center justify-center gap-3">
-              <span className="mono-label text-ember">05</span>
+              <span className="mono-label text-ember">04</span>
               <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
               <span className="mono-label text-ink-mute">Insights</span>
             </div>

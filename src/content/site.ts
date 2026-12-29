@@ -191,13 +191,6 @@ export const principles = [
   },
 ]
 
-export const stackGroups = [
-  { label: 'Front end', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-  { label: 'Back end', items: ['Node.js', 'Python', 'PostgreSQL', 'Prisma', 'REST', 'GraphQL'] },
-  { label: 'AI & data', items: ['OpenAI', 'Anthropic', 'LangChain', 'pgvector', 'Pandas'] },
-  { label: 'Cloud & ops', items: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'Vercel'] },
-]
-
 export type CaseStudy = {
   slug: string
   title: string
