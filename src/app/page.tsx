@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import Hero from '@/components/home/Hero'
-import PositioningSection from '@/components/home/PositioningSection'
+import ServicesTabs from '@/components/home/ServicesTabs'
 import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
 import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
@@ -155,7 +155,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <PositioningSection />
+      <ServicesTabs />
       <StoryProcess />
       <Principles />
       <Suspense fallback={<InsightsFallback />}>

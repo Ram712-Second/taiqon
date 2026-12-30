@@ -544,6 +544,16 @@ html {
   background-clip: padding-box;
 }
 
+/* ── Services photo carousel progress line ────────────────────── */
+@keyframes services-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 ::-webkit-scrollbar-corner {
   background: #f2ebde;
 }
