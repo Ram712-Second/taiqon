@@ -319,6 +319,33 @@ const tabs: ServiceTab[] = [
       { title: 'CI/CD & testing', motif: 'pipeline' },
       { title: 'Code you own', motif: 'code' },
     ],
+    photos: [
+      {
+        src: '/services/saas-1.jpg',
+        title: 'Product discovery',
+        alt: 'Team planning strategy on a whiteboard with sticky notes',
+      },
+      {
+        src: '/services/saas-2.jpg',
+        title: 'CI/CD & testing',
+        alt: 'Close-up of programming code on a computer screen',
+      },
+      {
+        src: '/services/saas-3.jpg',
+        title: 'Code you own',
+        alt: 'Computer screen displaying programming code in a dark environment',
+      },
+      {
+        src: '/services/saas-4.jpg',
+        title: 'SaaS platforms',
+        alt: 'Business professional analysing trends on a laptop dashboard',
+      },
+      {
+        src: '/services/saas-5.jpg',
+        title: 'Internal tools',
+        alt: 'Team collaborating on laptops in a modern office',
+      },
+    ],
   },
   {
     id: 'ai-solutions',
@@ -335,6 +362,33 @@ const tabs: ServiceTab[] = [
       { title: 'AI assistants', motif: 'chat' },
       { title: 'Task automation', motif: 'gears' },
       { title: 'Accuracy testing', motif: 'checklist' },
+    ],
+    photos: [
+      {
+        src: '/services/ai-1.jpg',
+        title: 'AI assistants',
+        alt: 'Smartphone displaying an AI chatbot app beside a book on AI technology',
+      },
+      {
+        src: '/services/ai-2.jpg',
+        title: 'Task automation',
+        alt: 'Robotic hand reaching into a digital network',
+      },
+      {
+        src: '/services/ai-3.jpg',
+        title: 'Accuracy testing',
+        alt: 'Person analysing data and charts on a laptop',
+      },
+      {
+        src: '/services/ai-4.jpg',
+        title: 'LLM applications',
+        alt: 'Colourful programming code on a computer screen',
+      },
+      {
+        src: '/services/ai-5.jpg',
+        title: 'Workflow automation',
+        alt: 'Detailed view of code and file structure in a development environment',
+      },
     ],
   },
   {
@@ -353,6 +407,33 @@ const tabs: ServiceTab[] = [
       { title: 'Infrastructure as code', motif: 'terminal' },
       { title: 'Security & cost reviews', motif: 'shield' },
     ],
+    photos: [
+      {
+        src: '/services/cloud-1.jpg',
+        title: 'Cloud architecture',
+        alt: 'Data center corridor with server racks',
+      },
+      {
+        src: '/services/cloud-2.jpg',
+        title: 'Infrastructure as code',
+        alt: 'Detailed close-up of programming code on a monitor',
+      },
+      {
+        src: '/services/cloud-3.jpg',
+        title: 'Security & cost reviews',
+        alt: 'Close-up of a padlock on a metal surface',
+      },
+      {
+        src: '/services/cloud-4.jpg',
+        title: 'Data pipelines',
+        alt: 'IT technician managing systems in a server room',
+      },
+      {
+        src: '/services/cloud-5.jpg',
+        title: 'Release pipelines',
+        alt: 'Programming code on a computer screen during a release',
+      },
+    ],
   },
   {
     id: 'digital-marketing',
@@ -369,6 +450,33 @@ const tabs: ServiceTab[] = [
       { title: 'Technical SEO', motif: 'search' },
       { title: 'Paid acquisition', motif: 'target' },
       { title: 'Conversion tracking', motif: 'funnel' },
+    ],
+    photos: [
+      {
+        src: '/services/dm-1.jpg',
+        title: 'Technical SEO',
+        alt: 'Detailed view of programming code on a computer screen',
+      },
+      {
+        src: '/services/dm-2.jpg',
+        title: 'Paid acquisition',
+        alt: 'Business professional analysing performance data on a laptop',
+      },
+      {
+        src: '/services/dm-3.jpg',
+        title: 'Conversion tracking',
+        alt: 'Laptop displaying a data analytics graph in an office',
+      },
+      {
+        src: '/services/dm-4.jpg',
+        title: 'Analytics & attribution',
+        alt: 'Team analysing market trends and graphs on a laptop',
+      },
+      {
+        src: '/services/dm-5.jpg',
+        title: 'Content strategy',
+        alt: 'Laptop showing graphs beside printed documents and reports',
+      },
     ],
   },
   {
@@ -387,6 +495,33 @@ const tabs: ServiceTab[] = [
       { title: 'Live cohorts', motif: 'people' },
       { title: 'Corporate upskilling', motif: 'upskill' },
       { title: 'Online & on-site', motif: 'globe' },
+    ],
+    photos: [
+      {
+        src: '/services/tr-1.jpg',
+        title: 'Live cohorts',
+        alt: 'Group of people with laptops engaged in a workshop meeting',
+      },
+      {
+        src: '/services/tr-2.jpg',
+        title: 'Corporate upskilling',
+        alt: 'Group of professionals collaborating on laptops in a modern office',
+      },
+      {
+        src: '/services/tr-3.jpg',
+        title: 'Online & on-site',
+        alt: 'Two people working on laptops at an office desk',
+      },
+      {
+        src: '/services/tr-4.jpg',
+        title: 'Instructor-led sessions',
+        alt: 'Presenter engaging an attentive audience during a workshop',
+      },
+      {
+        src: '/services/tr-5.jpg',
+        title: 'Capstone reviews',
+        alt: 'Diverse group of adults in a workshop session',
+      },
     ],
   },
 ]

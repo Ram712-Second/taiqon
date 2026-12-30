@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     title: 'Contact TAIQON',
     description: 'Start a project or ask a question. We reply within 8 working hours.',
     url: 'https://taiqontech.com/contact',
+    images: [ogImage],
   },
 }
 

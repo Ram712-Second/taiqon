@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import { Suspense } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     description:
       'Software, AI systems, cloud platforms and technology training from Dubai and Kerala.',
     url: 'https://taiqontech.com',
+    images: [ogImage],
     siteName: 'TAIQON',
     locale: 'en_AE',
     type: 'website',

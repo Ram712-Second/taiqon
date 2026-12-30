@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy | TAIQON',
     description: 'How TAIQON collects, uses, and safeguards your personal data. Your privacy matters to us.',
     url: 'https://taiqontech.com/privacy',
+    images: [ogImage],
   },
 }
 
@@ -40,7 +42,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">1. Introduction</h2>
                 <p className="text-text-muted">
-                  TAIQON ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+                  TAIQON (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
                 </p>
               </section>
 
@@ -137,7 +139,7 @@ export default function PrivacyPage() {
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">9. Children's Privacy</h2>
+                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">9. Children&apos;s Privacy</h2>
                 <p className="text-text-muted">
                   Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children under 18.
                 </p>
@@ -146,7 +148,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">10. Changes to This Privacy Policy</h2>
                 <p className="text-text-muted">
-                  We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                  We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                 </p>
               </section>
 

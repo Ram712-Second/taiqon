@@ -76,6 +76,15 @@ export const metadata: Metadata = {
   },
 }
 
+/* Shared OG/Twitter preview image — imported by every static page so
+   page-level openGraph overrides don't drop the site image. */
+export const ogImage = {
+  url: '/og-image.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'TAIQON — Software, AI & Product Engineering',
+}
+
 export default function RootLayout({
   children,
 }: {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     description:
       'Live cohort programmes in AI, Full-Stack, Cloud and Data Science. Corporate cohorts available.',
     url: 'https://taiqontech.com/training',
+    images: [ogImage],
   },
 }
 

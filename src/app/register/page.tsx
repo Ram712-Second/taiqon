@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     title: 'Register for Training | TAIQON',
     description: 'Reserve a place in the next live cohort.',
     url: 'https://taiqontech.com/register',
+    images: [ogImage],
   },
 }
 

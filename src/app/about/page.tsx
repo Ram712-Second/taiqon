@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     description:
       'A Dubai-based engineering team delivering software, AI systems, cloud platforms and technology training.',
     url: 'https://taiqontech.com/about',
+    images: [ogImage],
   },
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     title: 'Terms of Service | TAIQON',
     description: 'Terms and conditions governing the use of TAIQON services including AI development, product development, and technology training.',
     url: 'https://taiqontech.com/terms',
+    images: [ogImage],
   },
 }
 
@@ -40,7 +42,7 @@ export default function TermsPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">1. Agreement to Terms</h2>
                 <p className="text-text-muted">
-                  By accessing or using TAIQON's website and services, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access our services.
+                  By accessing or using TAIQON&apos;s website and services, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access our services.
                 </p>
               </section>
 

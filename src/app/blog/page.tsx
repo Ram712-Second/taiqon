@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     title: 'Insights | TAIQON',
     description: 'Notes from the engineering floor: AI, product engineering and training.',
     url: 'https://taiqontech.com/blog',
+    images: [ogImage],
   },
 }
 
