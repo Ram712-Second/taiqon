@@ -9,7 +9,7 @@ const LAYERS = [
   {
     n: '01',
     label: 'INTERFACE',
-    tech: 'Web apps  ·  Portals',
+    tech: 'Websites  ·  Web & mobile apps',
     accent: '#f4c95d',
     emissive: 0x6b4b14,
   },
@@ -23,7 +23,7 @@ const LAYERS = [
   {
     n: '03',
     label: 'AI LAYER',
-    tech: 'Copilots  ·  Agents',
+    tech: 'Assistants  ·  Automation',
     accent: '#ff6a45',
     emissive: 0x6e2a17,
   },

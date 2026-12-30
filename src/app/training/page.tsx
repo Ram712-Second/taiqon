@@ -39,8 +39,18 @@ export default function TrainingPage() {
         }
         intro={
           <p>
-            Live cohort programmes taught by engineers who ship software. Weekly code
-            review, a production-style capstone and career support — online or on-site.
+            Live cohort programmes taught by engineers who ship software, delivered
+            through{' '}
+            <a
+              href="https://taiqonacademy.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-colors hover:text-[#e6d2a8]"
+            >
+              Taiqon Academy
+            </a>
+            . Weekly code review, a production-style capstone and career support —
+            online or on-site.
           </p>
         }
         meta={[

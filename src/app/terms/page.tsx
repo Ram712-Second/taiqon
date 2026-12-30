@@ -47,7 +47,7 @@ export default function TermsPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">2. Services Description</h2>
                 <p className="text-text-muted">
-                  TAIQON provides AI-powered software development, product development, and technology training services. We reserve the right to modify, suspend, or discontinue any aspect of our services at any time.
+                  TAIQON provides websites, web and mobile applications, SaaS platforms, AI engineering, cloud and data platforms, AI-powered digital marketing, and technology training delivered through Taiqon Academy. We reserve the right to modify, suspend, or discontinue any aspect of our services at any time.
                 </p>
               </section>
 
@@ -58,10 +58,9 @@ export default function TermsPage() {
                 </p>
                 <ul className="list-disc pl-6 text-text-muted space-y-2">
                   <li>Provide accurate and complete information</li>
-                  <li>Maintain the security of your account credentials</li>
                   <li>Use our services only for lawful purposes</li>
                   <li>Not interfere with or disrupt our services</li>
-                  <li>Not attempt to gain unauthorized access to our systems</li>
+                  <li>Not attempt to gain unauthorised access to our systems</li>
                 </ul>
               </section>
 

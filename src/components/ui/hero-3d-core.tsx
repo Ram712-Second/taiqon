@@ -56,7 +56,7 @@ export default function Hero3DCore() {
   return (
     <div
       role="img"
-      aria-label="Interactive 3D system stack with four layers: Interface for web apps and portals, API and Services for backend and integrations, AI Layer for copilots and agents, and Data and Cloud for pipelines and platforms — the stack tilts toward your cursor"
+      aria-label="Interactive 3D system stack with four layers: Interface for websites, web apps and mobile apps, API and Services for backend and integrations, AI Layer for assistants and automation, and Data and Cloud for data pipelines and cloud platforms — the stack tilts toward your cursor"
       className="relative mx-auto aspect-square w-full max-w-[540px]"
     >
       {/* Soft ambient glow — no frame, the stack floats directly over the skyline */}

@@ -42,7 +42,7 @@ const timeline = [
   {
     year: 'Today',
     title: 'Two delivery hubs',
-    body: 'Dubai headquarters with a delivery and training studio in Kerala, serving clients across the GCC, UK and India.',
+    body: 'Dubai headquarters with a delivery and training studio in Kerala, serving clients across the UAE.',
   },
 ]
 
@@ -146,7 +146,8 @@ export default function AboutPage() {
             intro={
               <p>
                 Client-facing work is led from Dubai. Engineering and training delivery is
-                supported by our Kerala studio, giving coverage across GCC and APAC time zones.
+                supported by our Kerala studio, giving coverage across UAE and India time
+                zones.
               </p>
             }
           />
@@ -158,7 +159,7 @@ export default function AboutPage() {
                 Dubai, UAE
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
-                Client engagement, product discovery and partner delivery for the GCC region.
+                Client engagement, product discovery and partner delivery for the UAE.
               </p>
               <p className="mono-label mt-8 text-ink-mute">GST · GMT+4</p>
             </div>
@@ -168,8 +169,7 @@ export default function AboutPage() {
                 Kerala, India
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
-                Engineering, cloud operations and training delivery for clients across India,
-                the Middle East and Europe.
+                Engineering, cloud operations and training delivery for clients in the UAE.
               </p>
               <p className="mono-label mt-8 text-ink-mute">IST · GMT+5:30</p>
             </div>

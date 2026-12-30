@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | TAIQON',
   },
   description:
-    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems, cloud platforms and technology training for ambitious organisations.',
+    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems and cloud platforms, and run technology training for ambitious organisations.',
   keywords: [
     'software engineering Dubai',
     'AI development UAE',

@@ -61,7 +61,7 @@ const servicesJsonLd = {
         '@id': 'https://taiqontech.com/#organization',
         url: 'https://taiqontech.com',
       },
-      areaServed: ['AE', 'SA', 'IN', 'GB'],
+      areaServed: ['AE'],
     },
   })),
 }

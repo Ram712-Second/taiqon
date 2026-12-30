@@ -16,7 +16,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'TAIQON — Software, AI & Product Engineering in Dubai',
   description:
-    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems, cloud platforms and technology training for ambitious organisations.',
+    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems and cloud platforms, and run technology training for ambitious organisations.',
   alternates: { canonical: 'https://taiqontech.com' },
   openGraph: {
     title: 'TAIQON — Software, AI & Product Engineering in Dubai',
@@ -46,7 +46,7 @@ const jsonLd = {
         addressLocality: 'Dubai',
         addressCountry: 'AE',
       },
-      areaServed: ['AE', 'IN', 'SA', 'GB'],
+      areaServed: ['AE'],
       sameAs: [
         'https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/',
         'https://twitter.com/taiqon',
@@ -82,7 +82,7 @@ const jsonLd = {
       priceRange: '$$',
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         opens: '09:00',
         closes: '18:00',
       },

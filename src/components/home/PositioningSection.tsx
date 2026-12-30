@@ -7,7 +7,7 @@ const practices = [
   {
     number: '01',
     title: 'AI & Product Engineering',
-    body: 'We design and ship AI-native products and internal systems — from discovery and architecture to production release. Retrieval, evaluation, guardrails and a codebase your team can own.',
+    body: 'We design and ship AI-powered products and internal systems — from discovery and architecture to production release. Retrieval, evaluation, guardrails and a codebase your team can own.',
     capabilities: ['AI engineering', 'Product engineering', 'Next.js', 'Python', 'PostgreSQL'],
     href: '/services#ai-engineering',
     linkLabel: 'Explore AI & product engineering',
@@ -45,18 +45,18 @@ export default function PositioningSection() {
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               <h2 className="font-display font-semibold leading-[0.95] tracking-[-0.045em] text-ink text-[clamp(2.5rem,6vw,5.4rem)] lg:col-span-8">
-                We make complex systems{' '}
-                <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
-                  work
-                </span>{' '}
-                in the real world.
+              We build software and AI systems that{' '}
+              <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
+                work
+              </span>{' '}
+              in the real world.
               </h2>
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  TAIQON is an engineering studio in Dubai and Kerala. We design, build and run
-                  AI systems, digital products and cloud platforms — then train the teams who
-                  operate them.
+                  TAIQON is a software and AI company in Dubai and Kerala. We design, build
+                  and run AI systems, software products and cloud platforms — then train the
+                  teams who operate them.
                 </p>
                 <p className="mono-label text-ink-mute">Dubai · Kerala · Remote</p>
               </div>

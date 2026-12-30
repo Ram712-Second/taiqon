@@ -39,9 +39,9 @@ export const capabilities: Capability[] = [
     slug: 'ai-engineering',
     number: '01',
     title: 'AI Engineering',
-    short: 'LLM applications, retrieval, agents and evaluation — built for production.',
+    short: 'AI assistants and task automation, built on your own data and tested before launch.',
     description:
-      'We build AI systems where the output has to be right, traceable and affordable to run. That means retrieval over your own data, evaluation before launch, guardrails, observability and a clear fallback path when a model is unavailable.',
+      'We build AI systems that give dependable answers: assistants that use your own data, automation of repetitive tasks, and accuracy testing before launch. Each system is monitored for quality and running cost, with a safe fallback when the AI model is unavailable.',
     deliverables: [
       'LLM applications and internal copilots',
       'Retrieval-augmented generation over private data',
@@ -73,11 +73,11 @@ export const capabilities: Capability[] = [
     slug: 'cloud-data',
     number: '03',
     title: 'Cloud & Data Platforms',
-    short: 'Infrastructure, pipelines and analytics foundations that scale without surprises.',
+    short: 'Cloud setup, data pipelines and reporting that scale without surprises.',
     description:
-      'We design and run the platform underneath the product: reproducible cloud infrastructure, reliable data pipelines, sensible access controls and cost visibility. Built with infrastructure as code so environments can be recreated, audited and improved.',
+      'We set up and run the technology behind your product: a secure cloud setup, automated infrastructure, data pipelines that feed your reports, and release pipelines that ship updates safely. Because the setup is automated, it can be recreated, audited and improved — with security reviews and clear cloud costs.',
     deliverables: [
-      'Cloud architecture and landing zones',
+      'Cloud architecture and secure starting environments',
       'Infrastructure as code and environment automation',
       'Data pipelines, warehouses and reporting layers',
       'Containerisation, orchestration and release pipelines',
@@ -151,7 +151,7 @@ export const processSteps = [
     number: '05',
     title: 'Operate',
     summary: 'After go-live we stay accountable for reliability, improvements and handover.',
-    deliverables: ['SLOs and on-call runbooks', 'Monthly improvement plan', 'Team handover'],
+    deliverables: ['Reliability targets and incident response guides', 'Monthly improvement plan', 'Team handover'],
   },
 ]
 

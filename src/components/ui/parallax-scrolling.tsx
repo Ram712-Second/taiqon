@@ -19,6 +19,7 @@ const facts = [
   { label: 'AI & product engineering', dot: '#ff6a45' },
   { label: 'Cloud & data platforms', dot: '#3ee6c4' },
   { label: 'Technology training', dot: '#f4c95d' },
+  { label: 'AI-powered digital marketing', dot: '#e8dcc3' },
 ]
 
 export function ParallaxComponent() {
@@ -170,9 +171,9 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run AI systems, digital products and cloud platforms for
-                  organisations that need them to work in the real world — and train the teams
-                  who operate them.
+                  We design, build and run websites, web and mobile apps, SaaS
+                  platforms, AI systems and cloud platforms for organisations that need
+                  them to work in the real world — and train the teams who operate them.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">
