@@ -158,12 +158,12 @@ export function ParallaxComponent() {
 
                 <h1
                   id="hero-title"
-                  className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(2.2rem,9vw,4rem)] md:mt-7 lg:text-[clamp(4rem,7.2vw,7.4rem)]"
+                  className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(1.75rem,8.8vw,4rem)] md:mt-7 lg:text-[clamp(3.3rem,5vw,6.1rem)]"
                 >
-                  Hard problems.
+                  Software, apps and AI
                   <br />
                   <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
-                    Calm software.
+                    built for your business.
                   </span>
                 </h1>
 
