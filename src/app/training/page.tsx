@@ -218,7 +218,7 @@ export default function TrainingPage() {
                   </div>
 
                   <div className="md:col-span-8">
-                    <ul className="border-t border-ink/12">
+                    <ul>
                       {area.programmes.map((prog, idx) => (
                         <li
                           key={prog.name}
