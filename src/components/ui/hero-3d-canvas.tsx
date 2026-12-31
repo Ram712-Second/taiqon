@@ -5,38 +5,51 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-const LAYERS = [
+type HeroLayer = {
+  n: string
+  label: string
+  tech: string
+  sub?: string
+  accent: string
+  emissive: number
+}
+
+const LAYERS: HeroLayer[] = [
   {
     n: '01',
-    label: 'INTERFACE',
-    tech: 'Web apps  ·  Portals',
+    label: 'BUILD',
+    tech: 'Software Development',
+    sub: 'Web · Mobile · APIs · Cloud',
     accent: '#f4c95d',
     emissive: 0x6b4b14,
   },
   {
     n: '02',
-    label: 'API & SERVICES',
-    tech: 'Backend  ·  Integrations',
+    label: 'PROTECT',
+    tech: 'Cybersecurity',
+    sub: 'Audits · Monitoring · Compliance',
     accent: '#e8dcc3',
     emissive: 0x4a463c,
   },
   {
     n: '03',
-    label: 'AI LAYER',
-    tech: 'Copilots  ·  Agents',
+    label: 'GROW',
+    tech: 'Digital Marketing',
+    sub: 'SEO · AEO · Performance · Social',
     accent: '#ff6a45',
     emissive: 0x6e2a17,
   },
   {
     n: '04',
-    label: 'DATA & CLOUD',
-    tech: 'Pipelines  ·  Platforms',
+    label: 'TEACH',
+    tech: 'Training',
+    sub: 'Taiqon Academy',
     accent: '#3ee6c4',
     emissive: 0x0c5c52,
   },
 ]
 
-// Label canvas aspect â‰ˆ plate face aspect (4 : 1)
+// Label canvas aspect matches the plate face aspect (4 : 1)
 const LABEL_W = 1024
 const LABEL_H = 252
 
@@ -49,7 +62,7 @@ const FACING_TILT = 1.08
 
 function drawLayerCanvas(
   canvas: HTMLCanvasElement,
-  layer: (typeof LAYERS)[number],
+  layer: HeroLayer,
   fonts: { mono: string; display: string }
 ) {
   const ctx = canvas.getContext('2d')
@@ -107,6 +120,18 @@ function drawLayerCanvas(
   }
   ctx.fillText(layer.tech, 82, 164)
 
+  // Optional sub-line (e.g. SEO · AEO under Digital Marketing, Taiqon Academy under Training)
+  if (layer.sub) {
+    ctx.save()
+    ctx.fillStyle = 'rgba(244, 239, 228, 0.68)'
+    ctx.font = `500 21px ${fonts.mono}`
+    if ('letterSpacing' in ctx) {
+      ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2.6px'
+    }
+    ctx.fillText(layer.sub.toUpperCase(), 84, H - 37)
+    ctx.restore()
+  }
+
   // Right side metadata
   ctx.save()
   ctx.textAlign = 'right'
@@ -115,7 +140,7 @@ function drawLayerCanvas(
   if ('letterSpacing' in ctx) {
     ;(ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2.5px'
   }
-  ctx.fillText('PRODUCTION STACK', W - 64, 70)
+  ctx.fillText('CORE SERVICES', W - 64, 70)
   ctx.fillStyle = 'rgba(244, 239, 228, 0.24)'
   ctx.fillText('TAIQON / 2026', W - 64, H - 38)
   ctx.restore()

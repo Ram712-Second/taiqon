@@ -8,17 +8,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Hero3DCore from '@/components/ui/hero-3d-core'
 
-const capabilityLinks = [
-  { n: '01', label: 'AI & Product', href: '/services#ai-engineering' },
-  { n: '02', label: 'Cloud & Data', href: '/services#cloud-data' },
-  { n: '03', label: 'Training', href: '/training' },
-  { n: '04', label: 'Growth', href: '/services#digital-growth' },
-]
-
 const facts = [
-  { label: 'AI & product engineering', dot: '#ff6a45' },
-  { label: 'Cloud & data platforms', dot: '#3ee6c4' },
-  { label: 'Technology training', dot: '#f4c95d' },
+  { label: 'Software development', dot: '#f4c95d' },
+  { label: 'Cybersecurity', dot: '#3ee6c4' },
+  { label: 'Digital marketing & training', dot: '#ff6a45' },
 ]
 
 export function ParallaxComponent() {
@@ -170,9 +163,9 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run AI systems, digital products and cloud platforms for
-                  organisations that need them to work in the real world — and train the teams
-                  who operate them.
+                  We design, build and run software, AI systems, cybersecurity and digital
+                  marketing for organisations that need them to work in the real world — and
+                  train the teams who operate them.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">
@@ -190,19 +183,6 @@ export function ParallaxComponent() {
                     Explore what we do
                     <ArrowDown size={16} strokeWidth={1.75} />
                   </Link>
-                </div>
-
-                <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 lg:hidden">
-                  {capabilityLinks.map((item) => (
-                    <Link
-                      key={item.n}
-                      href={item.href}
-                      className="mono-label flex items-center gap-1.5 text-[9px] text-[#f4efe4]/40 transition-colors hover:text-[#e6d2a8]"
-                    >
-                      <span className="text-[#f4c95d]/70">{item.n}</span>
-                      {item.label}
-                    </Link>
-                  ))}
                 </div>
 
                 {/* Mobile — static system stack so phones get the signature visual without WebGL */}
@@ -226,21 +206,9 @@ export function ParallaxComponent() {
                 </div>
               </div>
 
-              {/* Right side — interactive Hard → Calm system canvas */}
+              {/* Right side — interactive system stack */}
               <div className="pointer-events-auto hidden lg:col-span-5 lg:block">
                 <Hero3DCore />
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 pl-1">
-                  {capabilityLinks.map((item) => (
-                    <Link
-                      key={item.n}
-                      href={item.href}
-                      className="mono-label flex items-center gap-1.5 text-[9px] text-[#f4efe4]/40 transition-colors hover:text-[#e6d2a8]"
-                    >
-                      <span className="text-[#f4c95d]/70">{item.n}</span>
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
