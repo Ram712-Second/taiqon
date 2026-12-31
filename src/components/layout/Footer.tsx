@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
 import { site, capabilities, programmes } from '@/content/site'
 
@@ -20,7 +21,8 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <p className="mono-label text-teal-dark">TAIQON</p>
             <p className="mt-5 max-w-sm font-display text-[1.85rem] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
-              From blueprint to production. Software, AI and cloud systems built to work.
+              From blueprint to production. We build, market and secure the
+              technology — and train the teams who run it.
             </p>
             <div className="mt-8 space-y-1.5 text-[14px] text-ink-soft">
               <p>
@@ -33,7 +35,9 @@ export default function Footer() {
                   {site.phone}
                 </a>
               </p>
-              <p>{site.location}</p>
+              {site.locations.map((l) => (
+                <p key={l}>{l}</p>
+              ))}
             </div>
           </div>
 
@@ -71,8 +75,19 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="mono-label text-ink-mute">Programmes</h4>
+              <h4 className="mono-label text-ink-mute">Taiqon Academy</h4>
               <ul className="mt-5 space-y-3">
+                <li>
+                  <a
+                    href="https://taiqonacademy.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[14px] text-ink-soft transition-colors hover:text-ink"
+                  >
+                    taiqonacademy.com
+                    <ArrowUpRight size={13} strokeWidth={1.75} className="text-ink-mute" />
+                  </a>
+                </li>
                 {programmes.map((p) => (
                   <li key={p.slug}>
                     <Link
