@@ -15,7 +15,22 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-cream text-ink">
-      <Container>
+      {/* Giant wordmark stacked behind the footer content — no extra height */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none"
+      >
+        <p className="translate-y-[0.15em] whitespace-nowrap text-center font-display text-[23vw] font-semibold leading-[1] tracking-[-0.055em] text-ink/[0.045]">
+          TAI
+          <span className="relative inline-block">
+            Q
+            {/* <span className="pointer-events-none absolute left-[48%] top-[60%] h-[7.5%] w-[58%] origin-left rotate-[27deg] rounded-full bg-current" /> */}
+          </span>
+          ON
+        </p>
+      </div>
+
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 gap-12 border-b border-line py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="lg:col-span-4">
             <p className="mono-label text-teal-dark">TAIQON</p>
@@ -112,7 +127,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-6 text-[12px] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-6 pb-2 text-[12px] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} TAIQON. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="transition-colors hover:text-ink">
@@ -125,12 +140,6 @@ export default function Footer() {
           </div>
         </div>
       </Container>
-
-      <div aria-hidden="true" className="relative select-none overflow-hidden">
-        <p className="translate-y-[0.14em] whitespace-nowrap text-center font-display text-[23vw] font-semibold leading-[0.72] tracking-[-0.055em] text-ink/[0.055]">
-          TAIQON
-        </p>
-      </div>
     </footer>
   )
 }
