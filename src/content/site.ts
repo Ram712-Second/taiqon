@@ -5,7 +5,7 @@
   phoneHref: 'tel:+971567617499',
   whatsapp: 'https://wa.me/971567617499',
   location: 'Dubai, UAE',
-  locations: ['Dubai, UAE', 'Trivandrum, Kerala, India'],
+  locations: ['Dubai, UAE', 'Thiruvananthapuram, Kerala, India'],
   offices: [
     {
       label: 'Dubai, UAE (Headquarters)',
@@ -17,7 +17,7 @@
     {
       label: 'India (Branch)',
       org: 'Taiqon Technologies Pvt Ltd',
-      addressLines: ['2nd Floor, Ambalamukku', 'Thiruvananthapuram, Keralam 695003'],
+      addressLines: ['2nd Floor, Ambalamukku', 'Thiruvananthapuram, Kerala 695003'],
       phone: '+91 97469 12881',
       phoneHref: 'tel:+919746912881',
     },
@@ -53,8 +53,42 @@ export type Capability = {
 
 export const capabilities: Capability[] = [
   {
-    slug: 'digital-growth',
+    slug: 'software-development',
     number: '01',
+    title: 'Software Development',
+    short:
+      'Websites, web and mobile apps, SaaS platforms and internal tools — from architecture to production.',
+    description:
+      'From a validated prototype to a multi-tenant platform, we own the full build: architecture, interface, APIs, testing, deployment and handover. You get code you own, documentation your team can use and a release process that does not depend on us.',
+    deliverables: [
+      'Websites, web applications and customer portals',
+      'Mobile apps for iOS and Android',
+      'Product discovery and technical architecture',
+      'APIs, integrations and backend services',
+      'Design systems and accessible front ends',
+      'CI/CD, automated testing and observability',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'React Native', 'Node.js', 'PostgreSQL', 'Prisma'],
+    href: '/services#software-development',
+  },
+  {
+    slug: 'cybersecurity',
+    number: '02',
+    title: 'Cybersecurity (VAPT)',
+    short: 'Vulnerability assessment, penetration testing and web application security.',
+    description:
+      'We test web applications and infrastructure the way attackers do: a scoped vulnerability assessment, hands-on penetration testing and a web application security review. You get findings ranked by real risk and a remediation report your engineers can act on.',
+    deliverables: [
+      'Vulnerability assessment',
+      'Penetration testing',
+      'Web application security',
+    ],
+    stack: ['VAPT', 'OWASP', 'Burp Suite', 'Nmap'],
+    href: '/services#cybersecurity',
+  },
+  {
+    slug: 'digital-growth',
+    number: '03',
     title: 'AI-Powered Digital Marketing',
     short:
       'AI-assisted technical SEO, content and performance marketing that reports on pipeline.',
@@ -69,38 +103,6 @@ export const capabilities: Capability[] = [
     ],
     stack: ['Technical SEO', 'GA4', 'Search Console', 'Paid Social', 'CRO'],
     href: '/services#digital-growth',
-  },
-  {
-    slug: 'web-mobile',
-    number: '02',
-    title: 'Web & Mobile Development',
-    short: 'Websites, web applications and mobile apps from prototype to production.',
-    description:
-      'From a validated prototype to a live product, we own the full build: architecture, interface, APIs, testing, deployment and handover. You get code you own, documentation your team can use and a release process that does not depend on us.',
-    deliverables: [
-      'Websites, web applications and customer portals',
-      'Mobile apps for iOS and Android',
-      'APIs, integrations and backend services',
-      'Design systems and accessible front ends',
-      'CI/CD, automated testing and observability',
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'React Native', 'Node.js', 'PostgreSQL'],
-    href: '/services#web-mobile',
-  },
-  {
-    slug: 'cybersecurity',
-    number: '03',
-    title: 'Cybersecurity (VAPT)',
-    short: 'Vulnerability assessment, penetration testing and web application security.',
-    description:
-      'We test web applications and infrastructure the way attackers do: a scoped vulnerability assessment, hands-on penetration testing and a web application security review. You get findings ranked by real risk and a remediation report your engineers can act on.',
-    deliverables: [
-      'Vulnerability assessment',
-      'Penetration testing',
-      'Web application security',
-    ],
-    stack: ['VAPT', 'OWASP', 'Burp Suite', 'Nmap'],
-    href: '/services#cybersecurity',
   },
   {
     slug: 'ai-engineering',
@@ -120,25 +122,8 @@ export const capabilities: Capability[] = [
     href: '/services#ai-engineering',
   },
   {
-    slug: 'product-engineering',
-    number: '05',
-    title: 'Product & Software Engineering',
-    short: 'Web platforms, SaaS products and internal tools from architecture to operations.',
-    description:
-      'From a validated prototype to a multi-tenant platform, we own the full build: architecture, interface, APIs, testing, deployment and handover. You get code you own, documentation your team can use and a release process that does not depend on us.',
-    deliverables: [
-      'Product discovery and technical architecture',
-      'Web applications, dashboards and customer portals',
-      'APIs, integrations and backend services',
-      'Design systems and accessible front ends',
-      'CI/CD, automated testing and observability',
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma'],
-    href: '/services#product-engineering',
-  },
-  {
     slug: 'cloud-data',
-    number: '06',
+    number: '05',
     title: 'Cloud & Data Platforms',
     short: 'Cloud setup, data pipelines and reporting that scale without surprises.',
     description:
@@ -155,16 +140,16 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'training',
-    number: '07',
-    title: 'Technology Training',
+    number: '06',
+    title: 'Taiqon Academy — Training',
     short:
-      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy, plus private cohorts for teams.',
+      'An AI-powered Digital Marketing programme through Taiqon Academy, plus private cohorts for teams and institutions.',
     description:
-      'Through Taiqon Academy: a 16-week AI-powered Digital Marketing programme — 70% practical, from foundations to campaigns, search visibility, paid media, analytics and automation, ending with a connected marketing system and a professional portfolio. Private cohorts for businesses, schools and colleges.',
+      'Through Taiqon Academy: a practical AI-powered Digital Marketing programme — from foundations to campaigns, search visibility, paid media, analytics and automation, ending with a connected marketing system and a professional portfolio. Private cohorts for businesses, schools and colleges.',
     deliverables: [
-      '16-week AI-Powered Digital Marketing programme',
-      'Seven phases from foundations to automation',
-      'Practical deliverables and a final capstone portfolio',
+      'AI-Powered Digital Marketing programme',
+      'Practical, portfolio-based learning from foundations to automation',
+      'Portfolio deliverables and a final capstone',
       'Private cohorts for businesses, schools and colleges',
       'Online + offline delivery',
     ],
@@ -271,15 +256,15 @@ export const programmes: Programme[] = [
     level: 'Beginner → Intermediate',
     mode: 'Online + Offline',
     summary:
-      'A 16-week practical programme delivered through Taiqon Academy, inside the environment of a real technology company — from marketing fundamentals to campaigns, search visibility, paid media, conversion systems, analytics and AI-powered workflows, ending with a connected marketing system and a professional portfolio.',
+      'A practical programme delivered through Taiqon Academy, inside the environment of a real technology company — from marketing fundamentals to campaigns, search visibility, paid media, conversion systems, analytics and AI-powered workflows, ending with a connected marketing system and a professional portfolio.',
     modules: [
-      'Weeks 1–2 — Digital Marketing Foundations',
-      'Weeks 3–4 — AI for Digital Marketers',
-      'Weeks 5–6 — AI-Powered Content & Creative Marketing',
-      'Weeks 7–8 — Social Media Marketing',
-      'Weeks 9–11 — SEO & AI-Search Visibility',
-      'Weeks 12–14 — Performance Marketing',
-      'Weeks 15–16 — Website, Conversion, Analytics & Automation',
+      'Digital Marketing Foundations',
+      'AI for Digital Marketers',
+      'AI-Powered Content & Creative Marketing',
+      'Social Media Marketing',
+      'SEO & AI-Search Visibility',
+      'Performance Marketing',
+      'Website, Conversion, Analytics & Automation',
     ],
     outcomes: [
       'Digital Marketing Strategy — research, audience insights and campaign planning',
@@ -334,7 +319,7 @@ export const jobs = [
   {
     slug: 'technology-training-specialist',
     title: 'Technology Training Specialist',
-    location: 'Remote / Trivandrum, Kerala',
+    location: 'Remote / Thiruvananthapuram, Kerala',
     type: 'Full-time',
     description:
       'Teach and mentor the Taiqon Academy digital marketing programme, and help shape the curriculum.',
@@ -397,7 +382,7 @@ export const faqs = [
     items: [
       {
         q: 'Is the programme live or recorded?',
-        a: 'The programme is live and practical — 70% hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
+        a: 'The programme is live and practical — mostly hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
       },
       {
         q: 'Is there placement support?',

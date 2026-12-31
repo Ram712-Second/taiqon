@@ -261,7 +261,7 @@ type ServiceTab = {
 const tabs: ServiceTab[] = [
   {
     id: 'digital-marketing',
-    label: 'AI-Powered Marketing',
+    label: 'Digital Marketing',
     text: 'Growth that connects to the product. We fix the technical foundation, use AI to speed up content and campaign workflows, run measured acquisition experiments and report on pipeline rather than vanity metrics.',
     points: [
       'Technical SEO audits and implementation',
@@ -304,20 +304,21 @@ const tabs: ServiceTab[] = [
     ],
   },
   {
-    id: 'web-mobile-apps',
-    label: 'Web & Mobile Development',
-    text: 'Websites, web applications and mobile apps. From a validated prototype to production, we own the full build: architecture, interface, APIs, testing, deployment and handover.',
+    id: 'software-development',
+    label: 'Software Development',
+    text: 'Websites, web and mobile apps, SaaS platforms and internal tools. From a validated prototype to production, we own the full build: architecture, interface, APIs, testing, deployment and handover.',
     points: [
       'Web applications, dashboards and customer portals',
-      'APIs, integrations and backend services',
-      'Design systems and accessible front ends',
+      'Mobile apps for iOS and Android',
+      'SaaS platforms, internal tools and integrations',
+      'Code you own, with documentation your team can use',
     ],
-    href: '/services#web-mobile',
+    href: '/services#software-development',
     accent: '#f4c95d',
     cards: [
       { title: 'Web applications', motif: 'browser' },
-      { title: 'APIs & integrations', motif: 'nodes' },
-      { title: 'Design systems', motif: 'blocks' },
+      { title: 'Mobile apps', motif: 'nodes' },
+      { title: 'SaaS platforms', motif: 'stack' },
     ],
     photos: [
       {
@@ -326,14 +327,9 @@ const tabs: ServiceTab[] = [
         alt: 'Developer typing code on a laptop',
       },
       {
-        src: '/services/web-2.jpg',
-        title: 'APIs & integrations',
-        alt: 'Ethernet cables connected to server ports',
-      },
-      {
-        src: '/services/web-3.jpg',
-        title: 'Design systems',
-        alt: 'Sketchpad with hand-drawn website wireframes beside a smartphone',
+        src: '/services/saas-1.jpg',
+        title: 'Product discovery',
+        alt: 'Team planning strategy on a whiteboard with sticky notes',
       },
       {
         src: '/services/web-4.jpg',
@@ -341,8 +337,13 @@ const tabs: ServiceTab[] = [
         alt: 'Person holding a turned-on smartphone',
       },
       {
+        src: '/services/saas-2.jpg',
+        title: 'CI/CD & testing',
+        alt: 'Close-up of programming code on a computer screen',
+      },
+      {
         src: '/services/web-5.jpg',
-        title: 'Dashboards',
+        title: 'SaaS dashboards',
         alt: 'Laptop displaying analytics charts next to a tablet',
       },
     ],
@@ -392,52 +393,8 @@ const tabs: ServiceTab[] = [
     ],
   },
   {
-    id: 'saas',
-    label: 'SaaS',
-    text: 'Web platforms, SaaS products and internal tools from architecture to operations. From a validated prototype to a multi-tenant platform, we own the full build.',
-    points: [
-      'Product discovery and technical architecture',
-      'CI/CD, automated testing and observability',
-      'Code you own, with documentation your team can use',
-    ],
-    href: '/services#product-engineering',
-    accent: '#3ee6c4',
-    cards: [
-      { title: 'Product discovery', motif: 'flow' },
-      { title: 'CI/CD & testing', motif: 'pipeline' },
-      { title: 'Code you own', motif: 'code' },
-    ],
-    photos: [
-      {
-        src: '/services/saas-1.jpg',
-        title: 'Product discovery',
-        alt: 'Team planning strategy on a whiteboard with sticky notes',
-      },
-      {
-        src: '/services/saas-2.jpg',
-        title: 'CI/CD & testing',
-        alt: 'Close-up of programming code on a computer screen',
-      },
-      {
-        src: '/services/saas-3.jpg',
-        title: 'Code you own',
-        alt: 'Computer screen displaying programming code in a dark environment',
-      },
-      {
-        src: '/services/saas-4.jpg',
-        title: 'SaaS platforms',
-        alt: 'Business professional analysing trends on a laptop dashboard',
-      },
-      {
-        src: '/services/saas-5.jpg',
-        title: 'Internal tools',
-        alt: 'Team collaborating on laptops in a modern office',
-      },
-    ],
-  },
-  {
-    id: 'ai-solutions',
-    label: 'AI Solutions',
+    id: 'ai-engineering',
+    label: 'AI Engineering',
     text: 'We build AI systems that give dependable answers: assistants that use your own data, automation of repetitive tasks, and accuracy testing before launch.',
     points: [
       'LLM applications and internal copilots',
@@ -526,10 +483,10 @@ const tabs: ServiceTab[] = [
   {
     id: 'training',
     label: 'Training',
-    text: 'Through Taiqon Academy: a 16-week AI-powered Digital Marketing programme — 70% practical, portfolio-focused, online + offline, plus private cohorts for teams and institutions.',
+    text: 'Through Taiqon Academy: a practical, portfolio-focused AI-powered Digital Marketing programme — online + offline, plus private cohorts for teams and institutions.',
     points: [
-      '16-week AI-Powered Digital Marketing programme',
-      '70% practical with a portfolio at graduation',
+      'AI-Powered Digital Marketing programme',
+      'Hands-on learning with a portfolio at graduation',
       'Private cohorts for teams and institutions',
     ],
     href: 'https://taiqonacademy.com',
@@ -656,12 +613,12 @@ export default function ServicesTabs() {
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We
-                  design, build and run AI-powered digital marketing, web and mobile
-                  apps, cybersecurity including VAPT, AI systems and cloud platforms —
-                  and train the teams who operate them through Taiqon Academy.
+                  TAIQON is an engineering company in Dubai and Thiruvananthapuram,
+                  Kerala. We design, build and run software, AI-powered digital
+                  marketing, cybersecurity including VAPT and cloud platforms — and
+                  train the teams who operate them through Taiqon Academy.
                 </p>
-                <p className="mono-label text-ink-mute">Dubai · Trivandrum, Kerala · Remote</p>
+                <p className="mono-label text-ink-mute">Dubai · Thiruvananthapuram · Remote</p>
               </div>
             </div>
           </div>
@@ -779,6 +736,12 @@ export default function ServicesTabs() {
                                 src={photo.src}
                                 alt={photo.alt}
                                 className="h-full w-full object-cover"
+                                style={{ filter: 'saturate(0.82) contrast(1.03)' }}
+                              />
+                              {/* Subtle brand tint so stock photos sit with the teal/cream palette */}
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#07130f]/25 via-transparent to-[#0a6b61]/20 mix-blend-multiply"
                               />
                               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent px-4 pb-3.5 pt-14">
                                 <span className="block font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-cream [text-shadow:0_1px_3px_rgba(10,37,64,0.55)]">

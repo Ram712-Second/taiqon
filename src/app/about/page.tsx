@@ -15,15 +15,44 @@ import { processSteps, site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
+    'TAIQON is an engineering company in Dubai and Thiruvananthapuram, Kerala. We build software, AI systems and cloud platforms, run AI-powered digital marketing, test security through VAPT, and train teams through Taiqon Academy.',
   alternates: { canonical: 'https://taiqontech.com/about' },
   openGraph: {
     title: 'About | TAIQON',
     description:
-      'An engineering company in Dubai and Trivandrum, Kerala — building AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, and training teams through Taiqon Academy.',
+      'An engineering company in Dubai and Thiruvananthapuram, Kerala — software development, cybersecurity, AI-powered digital marketing and training through Taiqon Academy.',
     url: 'https://taiqontech.com/about',
     images: [ogImage],
   },
+}
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': 'https://taiqontech.com/about#page',
+      url: 'https://taiqontech.com/about',
+      name: 'About TAIQON',
+      description:
+        'TAIQON is an engineering company in Dubai and Thiruvananthapuram, Kerala, delivering software development, cybersecurity, AI-powered digital marketing and technology training.',
+      mainEntity: {
+        '@type': 'Organization',
+        '@id': 'https://taiqontech.com/#organization',
+        name: 'TAIQON',
+        url: 'https://taiqontech.com',
+        foundingDate: '2023',
+        areaServed: ['AE', 'IN', 'SA', 'GB'],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taiqontech.com/' },
+        { '@type': 'ListItem', position: 2, name: 'About', item: 'https://taiqontech.com/about' },
+      ],
+    },
+  ],
 }
 
 const timeline = [
@@ -52,29 +81,29 @@ const timeline = [
 const services = [
   {
     number: '01',
-    title: 'AI-Powered Digital Marketing',
-    body: 'We fix the technical foundation first, then use AI to speed up content, SEO and campaigns. Reporting is on pipeline and sales, never vanity metrics.',
-    href: '/services#digital-growth',
-    link: 'View digital marketing',
+    title: 'Software Development',
+    body: 'Websites, web and mobile apps, SaaS platforms, AI systems and cloud platforms — from architecture to production. You get code you own, documentation your team can use and a release process that does not depend on us.',
+    href: '/services#software-development',
+    link: 'View software development',
   },
   {
     number: '02',
-    title: 'Web & Mobile Development',
-    body: 'Websites, web applications and mobile apps from prototype to production. You get code you own, documentation your team can use and a release process that does not depend on us.',
-    href: '/services#web-mobile',
-    link: 'View web & mobile',
-  },
-  {
-    number: '03',
     title: 'Cybersecurity (VAPT)',
     body: 'Vulnerability assessment and penetration testing, done the way attackers work. Findings are ranked by real risk and handed over as a remediation report your engineers can act on.',
     href: '/services#cybersecurity',
     link: 'View cybersecurity',
   },
   {
+    number: '03',
+    title: 'AI-Powered Digital Marketing',
+    body: 'We fix the technical foundation first, then use AI to speed up content, SEO and campaigns. Reporting is on pipeline and sales, never vanity metrics.',
+    href: '/services#digital-growth',
+    link: 'View digital marketing',
+  },
+  {
     number: '04',
-    title: 'Training — Taiqon Academy',
-    body: 'The Taiqon Academy flagship: 16 weeks of AI-powered Digital Marketing — 70% practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
+    title: 'Taiqon Academy — Training',
+    body: 'A practical, portfolio-focused AI-powered Digital Marketing programme — online and offline, with private cohorts for teams, schools and colleges.',
     href: '/training',
     link: 'Explore Taiqon Academy',
   },
@@ -106,6 +135,10 @@ const reasons = [
 export default function AboutPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="04"
@@ -123,13 +156,13 @@ export default function AboutPage() {
             delivery partner that writes production code and stays accountable for it.
             Today we build web and mobile apps, run AI-powered digital marketing, test
             security through VAPT, and train your team through Taiqon Academy — from
-            hubs in Dubai, UAE and Trivandrum, Kerala.
+            hubs in Dubai, UAE and Thiruvananthapuram, Kerala.
           </p>
         }
         meta={[
           { label: 'Model', value: 'Senior engineers, direct' },
           { label: 'Headquarters', value: 'Dubai, UAE' },
-          { label: 'Branch', value: 'Trivandrum, Kerala, India' },
+          { label: 'Branch', value: 'Thiruvananthapuram, Kerala, India' },
           { label: 'Focus', value: 'Build · Market · Secure · Train' },
         ]}
       />
@@ -158,7 +191,7 @@ export default function AboutPage() {
                 <p className="mt-4 max-w-md text-[15px] leading-[1.75] text-ink-soft">
                   Today we work across software and AI engineering, cloud and data platforms,
                   technology training and digital growth — with a team spanning Dubai and
-                  Trivandrum, Kerala.
+                  Thiruvananthapuram, Kerala.
                 </p>
                 <div className="mt-8">
                   <Link href="/careers" className="link-arrow">
@@ -310,7 +343,7 @@ export default function AboutPage() {
             intro={
               <p>
                 Client-facing work is led from Dubai. Engineering and training delivery
-                is supported by our Trivandrum, Kerala branch, giving coverage across
+                is supported by our Thiruvananthapuram, Kerala branch, giving coverage across
                 UAE and India time zones.
               </p>
             }
@@ -339,7 +372,7 @@ export default function AboutPage() {
             <div className="bg-cream p-7 md:p-9">
               <p className="mono-label text-teal-dark">Branch</p>
               <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
-                Trivandrum, Kerala, India
+                Thiruvananthapuram, Kerala, India
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
                 Engineering, cloud operations and training delivery for clients in the

@@ -329,7 +329,7 @@ export default function Navbar() {
                 Start a project
                 <ArrowUpRight size={16} strokeWidth={1.75} />
               </Link>
-              <p className="mono-label text-ink-mute">Dubai, UAE · Trivandrum, Kerala, India</p>
+              <p className="mono-label text-ink-mute">Dubai, UAE · Thiruvananthapuram, Kerala, India</p>
             </div>
           </Container>
         </div>

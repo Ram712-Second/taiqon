@@ -14,12 +14,12 @@ import { programmes, site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Training',
   description:
-    'Taiqon Academy delivers a 16-week AI-powered Digital Marketing programme — 70% practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
+    'Taiqon Academy delivers an AI-powered Digital Marketing programme — practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
   alternates: { canonical: 'https://taiqontech.com/training' },
   openGraph: {
-    title: 'Technology Training | TAIQON',
+    title: 'Taiqon Academy — AI-Powered Digital Marketing | TAIQON',
     description:
-      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy — practical, portfolio-focused, online + offline.',
+      'An AI-powered Digital Marketing programme through Taiqon Academy — practical, portfolio-focused, online + offline.',
     url: 'https://taiqontech.com/training',
     images: [ogImage],
   },
@@ -29,7 +29,7 @@ const segments = [
   {
     number: '01',
     title: 'Students',
-    body: 'Ages 17–25, building a career from scratch.',
+    body: 'Students building a career from scratch.',
   },
   {
     number: '02',
@@ -48,9 +48,57 @@ const segments = [
   },
 ]
 
+const courseJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      name: 'AI-Powered Digital Marketing',
+      description:
+        'A practical, portfolio-focused AI-powered Digital Marketing programme delivered through Taiqon Academy — online and offline, with private cohorts for teams and institutions.',
+      provider: {
+        '@type': 'Organization',
+        name: 'Taiqon Academy',
+        sameAs: 'https://taiqonacademy.com',
+        parentOrganization: {
+          '@type': 'Organization',
+          name: 'TAIQON',
+          '@id': 'https://taiqontech.com/#organization',
+        },
+      },
+      url: 'https://taiqontech.com/training',
+      hasCourseInstance: [
+        {
+          '@type': 'CourseInstance',
+          courseMode: 'Blended',
+          courseWorkload: 'Part-time',
+        },
+      ],
+      teaches: [
+        'Digital Marketing Strategy',
+        'AI for Digital Marketers',
+        'SEO & AI-Search Visibility',
+        'Performance Marketing',
+        'Analytics & Automation',
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taiqontech.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Training', item: 'https://taiqontech.com/training' },
+      ],
+    },
+  ],
+}
+
 export default function TrainingPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="03"
@@ -65,9 +113,9 @@ export default function TrainingPage() {
         intro={
           <div>
             <p>
-              Taiqon Academy&apos;s flagship programme: a 16-week practical journey
-              through the environment of a real technology company, where strategy,
-              AI, campaigns and real-world execution come together.
+              Taiqon Academy&apos;s flagship programme: a practical journey through the
+              environment of a real technology company, where strategy, AI, campaigns
+              and real-world execution come together.
             </p>
             <a
               href="https://taiqonacademy.com"
@@ -82,9 +130,9 @@ export default function TrainingPage() {
         }
         meta={[
           { label: 'Programme', value: 'AI-Powered Digital Marketing' },
-          { label: 'Duration', value: '16 weeks · 4 days / week' },
-          { label: 'Format', value: 'Online + Offline' },
-          { label: 'Split', value: '70% practical · ~128 guided hours' },
+          { label: 'Delivery', value: 'Online + Offline' },
+          { label: 'Approach', value: 'Practical · portfolio-based' },
+          { label: 'For', value: 'Individuals, teams & institutions' },
         ]}
       />
 

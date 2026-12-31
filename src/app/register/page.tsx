@@ -12,7 +12,7 @@ import { site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Register',
   description:
-    'Register for the next Taiqon Academy cohort — the 16-week AI-Powered Digital Marketing programme.',
+    'Register for the next Taiqon Academy cohort — the AI-Powered Digital Marketing programme.',
   alternates: { canonical: 'https://taiqontech.com/register' },
   openGraph: {
     title: 'Register for Training | TAIQON',
@@ -50,7 +50,7 @@ export default async function RegisterPage({
         }
         meta={[
           { label: 'Cohort size', value: 'Small, live groups' },
-          { label: 'Formats', value: 'Online · Dubai · Trivandrum, Kerala' },
+          { label: 'Formats', value: 'Online · Dubai · Thiruvananthapuram, Kerala' },
           { label: 'Intakes', value: 'Rolling' },
           { label: 'Programme', value: 'AI-Powered Digital Marketing' },
         ]}

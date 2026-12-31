@@ -9,10 +9,10 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Hero3DCore from '@/components/ui/hero-3d-core'
 
 const facts = [
-  { label: 'AI & product engineering', dot: '#ff6a45' },
-  { label: 'Cloud & data platforms', dot: '#3ee6c4' },
-  { label: 'Technology training', dot: '#f4c95d' },
-  { label: 'AI-powered digital marketing', dot: '#e8dcc3' },
+  { label: 'Software development', dot: '#f4c95d' },
+  { label: 'Cybersecurity', dot: '#3ee6c4' },
+  { label: 'Digital marketing', dot: '#ff6a45' },
+  { label: 'Training · Taiqon Academy', dot: '#e8dcc3' },
 ]
 
 export function ParallaxComponent() {
@@ -145,7 +145,7 @@ export function ParallaxComponent() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
                   <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
-                    TAIQON — Engineering Studio · Dubai &amp; Trivandrum, Kerala
+                    TAIQON — Engineering Studio · Dubai &amp; Kerala
                   </span>
                 </div>
 
@@ -153,7 +153,9 @@ export function ParallaxComponent() {
                   id="hero-title"
                   className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(1.75rem,8.8vw,4rem)] md:mt-7 lg:text-[clamp(3.3rem,5vw,6.1rem)]"
                 >
-                  Software, security and growth
+                  Software, security
+                  <br />
+                  and growth
                   <br />
                   <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
                     built for your business.
