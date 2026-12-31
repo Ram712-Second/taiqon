@@ -11,7 +11,7 @@ import { site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Talk to TAIQON about software, AI systems, cloud platforms or training. Based in Dubai, UAE with a delivery studio in Kerala.',
+    'Talk to TAIQON about software, security, AI systems, cloud platforms or training. Based in Dubai, UAE with a delivery studio in Trivandrum, Kerala.',
   alternates: { canonical: 'https://taiqontech.com/contact' },
   openGraph: {
     title: 'Contact TAIQON',

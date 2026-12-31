@@ -71,7 +71,7 @@ export default function AboutPage() {
         meta={[
           { label: 'Model', value: 'Senior engineers, direct' },
           { label: 'Headquarters', value: 'Dubai, UAE' },
-          { label: 'Delivery studio', value: 'Kerala, India' },
+          { label: 'Delivery studio', value: 'Trivandrum, Kerala, India' },
           { label: 'Focus', value: 'Software · AI · Cloud · Training' },
         ]}
       />
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 <p className="mt-4 max-w-md text-[15px] leading-[1.75] text-ink-soft">
                   Today we work across software and AI engineering, cloud and data platforms,
                   technology training and digital growth — with a team spanning Dubai and
-                  Kerala.
+                  Trivandrum, Kerala.
                 </p>
                 <div className="mt-8">
                   <Link href="/careers" className="link-arrow">
@@ -148,8 +148,9 @@ export default function AboutPage() {
             intro={
               <p>
                 Client-facing work is led from Dubai. Engineering and training delivery is
-                supported by our Kerala studio, giving coverage across UAE and India time
-                zones.
+                supported by our Trivandrum, Kerala studio, giving coverage across UAE and
+                India time zones.
+
               </p>
             }
           />
@@ -168,7 +169,7 @@ export default function AboutPage() {
             <div className="bg-cream p-7 md:p-9">
               <p className="mono-label text-teal-dark">Delivery studio</p>
               <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
-                Kerala, India
+                Trivandrum, Kerala, India
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
                 Engineering, cloud operations and training delivery for clients in the UAE.

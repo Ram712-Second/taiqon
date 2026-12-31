@@ -49,7 +49,7 @@ export default function TermsPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">2. Services Description</h2>
                 <p className="text-text-muted">
-                  TAIQON provides websites, web and mobile applications, SaaS platforms, AI engineering, cloud and data platforms, AI-powered digital marketing, and technology training delivered through Taiqon Academy. We reserve the right to modify, suspend, or discontinue any aspect of our services at any time.
+                  TAIQON provides websites, web and mobile applications, SaaS platforms, AI engineering, cloud and data platforms, cybersecurity including vulnerability assessment, penetration testing and web application security, AI-powered digital marketing, and technology training delivered through Taiqon Academy. We reserve the right to modify, suspend, or discontinue any aspect of our services at any time.
                 </p>
               </section>
 

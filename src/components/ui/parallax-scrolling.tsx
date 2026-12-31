@@ -9,10 +9,9 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Hero3DCore from '@/components/ui/hero-3d-core'
 
 const capabilityLinks = [
-  { n: '01', label: 'AI & Product', href: '/services#ai-engineering' },
-  { n: '02', label: 'Cloud & Data', href: '/services#cloud-data' },
-  { n: '03', label: 'Training', href: '/training' },
-  { n: '04', label: 'Growth', href: '/services#digital-growth' },
+  { n: '01', label: 'AI Marketing', href: '/services#digital-growth' },
+  { n: '02', label: 'Web & Mobile', href: '/services#web-mobile' },
+  { n: '03', label: 'Cybersecurity', href: '/services#cybersecurity' },
 ]
 
 const facts = [
@@ -152,7 +151,7 @@ export function ParallaxComponent() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
                   <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
-                    TAIQON — Engineering Studio · Dubai &amp; Kerala
+                    TAIQON — Engineering Studio · Dubai &amp; Trivandrum, Kerala
                   </span>
                 </div>
 
@@ -160,7 +159,7 @@ export function ParallaxComponent() {
                   id="hero-title"
                   className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(1.75rem,8.8vw,4rem)] md:mt-7 lg:text-[clamp(3.3rem,5vw,6.1rem)]"
                 >
-                  Software, apps and AI
+                  Software, security and growth
                   <br />
                   <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
                     built for your business.
@@ -171,9 +170,10 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run websites, web and mobile apps, SaaS
-                  platforms, AI systems and cloud platforms for organisations that need
-                  them to work in the real world — and train the teams who operate them.
+                  We design, build and run AI-powered digital marketing, websites,
+                  web and mobile apps, cybersecurity including VAPT, AI systems and
+                  cloud platforms — and train the teams who operate them through
+                  Taiqon Academy.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">

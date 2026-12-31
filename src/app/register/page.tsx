@@ -50,7 +50,7 @@ export default async function RegisterPage({
         }
         meta={[
           { label: 'Cohort size', value: 'Small, live groups' },
-          { label: 'Formats', value: 'Online · Dubai · Kerala' },
+          { label: 'Formats', value: 'Online · Dubai · Trivandrum, Kerala' },
           { label: 'Intakes', value: 'Rolling' },
           { label: 'Programmes', value: `${programmes.length} tracks` },
         ]}

@@ -58,7 +58,7 @@ export default function TrainingPage() {
         meta={[
           { label: 'Programmes', value: 'AI · Full-stack · Cloud · Data' },
           { label: 'Format', value: 'Live cohorts · online or on-site' },
-          { label: 'Locations', value: 'Online · Dubai · Kerala' },
+          { label: 'Locations', value: 'Online · Dubai · Trivandrum, Kerala' },
           { label: 'For teams', value: 'Private corporate cohorts' },
         ]}
       />

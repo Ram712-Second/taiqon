@@ -97,7 +97,7 @@ export default function CtaBand() {
                 </div>
 
                 <p className="mono-label mt-8 text-[10px] text-[#f4efe4]/35">
-                  Dubai · Kerala · Remote
+                  Dubai · Trivandrum, Kerala · Remote
                 </p>
               </div>
             </div>

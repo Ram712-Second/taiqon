@@ -46,7 +46,7 @@ export default function CareersPage() {
         meta={[
           { label: 'Open roles', value: `${jobs.length} positions` },
           { label: 'Teams', value: 'Engineering · Training' },
-          { label: 'Locations', value: 'Remote · Dubai · Kerala' },
+          { label: 'Locations', value: 'Remote · Dubai · Trivandrum, Kerala' },
           { label: 'Type', value: 'Full-time' },
         ]}
       />

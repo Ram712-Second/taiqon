@@ -260,15 +260,59 @@ type ServiceTab = {
 
 const tabs: ServiceTab[] = [
   {
+    id: 'digital-marketing',
+    label: 'AI-Powered Marketing',
+    text: 'Growth that connects to the product. We fix the technical foundation, use AI to speed up content and campaign workflows, run measured acquisition experiments and report on pipeline rather than vanity metrics.',
+    points: [
+      'Technical SEO audits and implementation',
+      'AI-assisted content and campaign workflows',
+      'Analytics, attribution and conversion tracking',
+    ],
+    href: '/services#digital-growth',
+    accent: '#f4c95d',
+    cards: [
+      { title: 'Technical SEO', motif: 'search' },
+      { title: 'Paid acquisition', motif: 'target' },
+      { title: 'Conversion tracking', motif: 'funnel' },
+    ],
+    photos: [
+      {
+        src: '/services/dm-1.jpg',
+        title: 'Technical SEO',
+        alt: 'Detailed view of programming code on a computer screen',
+      },
+      {
+        src: '/services/dm-2.jpg',
+        title: 'Paid acquisition',
+        alt: 'Business professional analysing performance data on a laptop',
+      },
+      {
+        src: '/services/dm-3.jpg',
+        title: 'Conversion tracking',
+        alt: 'Laptop displaying a data analytics graph in an office',
+      },
+      {
+        src: '/services/dm-4.jpg',
+        title: 'Analytics & attribution',
+        alt: 'Team analysing market trends and graphs on a laptop',
+      },
+      {
+        src: '/services/dm-5.jpg',
+        title: 'Content strategy',
+        alt: 'Laptop showing graphs beside printed documents and reports',
+      },
+    ],
+  },
+  {
     id: 'web-mobile-apps',
-    label: 'Web & Mobile Apps',
+    label: 'Web & Mobile Development',
     text: 'Websites, web applications and mobile apps. From a validated prototype to production, we own the full build: architecture, interface, APIs, testing, deployment and handover.',
     points: [
       'Web applications, dashboards and customer portals',
       'APIs, integrations and backend services',
       'Design systems and accessible front ends',
     ],
-    href: '/services#product-engineering',
+    href: '/services#web-mobile',
     accent: '#f4c95d',
     cards: [
       { title: 'Web applications', motif: 'browser' },
@@ -300,6 +344,50 @@ const tabs: ServiceTab[] = [
         src: '/services/web-5.jpg',
         title: 'Dashboards',
         alt: 'Laptop displaying analytics charts next to a tablet',
+      },
+    ],
+  },
+  {
+    id: 'cybersecurity',
+    label: 'Cybersecurity',
+    text: 'We test web applications and infrastructure the way attackers do: a scoped vulnerability assessment, hands-on penetration testing and a web application security review — with findings ranked by real risk and a remediation report your engineers can act on.',
+    points: [
+      'Vulnerability assessment',
+      'Penetration testing',
+      'Web application security',
+    ],
+    href: '/services#cybersecurity',
+    accent: '#ff6a45',
+    cards: [
+      { title: 'Vulnerability assessment', motif: 'shield' },
+      { title: 'Penetration testing', motif: 'target' },
+      { title: 'Web application security', motif: 'search' },
+    ],
+    photos: [
+      {
+        src: '/services/cyber-1.jpg',
+        title: 'Vulnerability assessment',
+        alt: 'Man in a hoodie using a laptop in a dark room',
+      },
+      {
+        src: '/services/cyber-2.jpg',
+        title: 'Penetration testing',
+        alt: 'Woman in a hoodie working late on a laptop with code on the screen',
+      },
+      {
+        src: '/services/cyber-3.jpg',
+        title: 'Web application security',
+        alt: 'Close-up of CSS code displayed on a computer monitor',
+      },
+      {
+        src: '/services/cyber-4.jpg',
+        title: 'VAPT reporting',
+        alt: 'Man in a blue hoodie sitting with a laptop in darkness',
+      },
+      {
+        src: '/services/cyber-5.jpg',
+        title: 'Security monitoring',
+        alt: 'Security officer in a dark control room with monitors',
       },
     ],
   },
@@ -436,50 +524,6 @@ const tabs: ServiceTab[] = [
     ],
   },
   {
-    id: 'digital-marketing',
-    label: 'Digital Marketing',
-    text: 'Technical SEO, performance marketing and conversion for software businesses. We fix the technical foundation, build content that answers real buying questions, and report on pipeline rather than vanity metrics.',
-    points: [
-      'Technical SEO audits and implementation',
-      'Paid acquisition and landing page experiments',
-      'Analytics, attribution and conversion tracking',
-    ],
-    href: '/services#digital-growth',
-    accent: '#f4c95d',
-    cards: [
-      { title: 'Technical SEO', motif: 'search' },
-      { title: 'Paid acquisition', motif: 'target' },
-      { title: 'Conversion tracking', motif: 'funnel' },
-    ],
-    photos: [
-      {
-        src: '/services/dm-1.jpg',
-        title: 'Technical SEO',
-        alt: 'Detailed view of programming code on a computer screen',
-      },
-      {
-        src: '/services/dm-2.jpg',
-        title: 'Paid acquisition',
-        alt: 'Business professional analysing performance data on a laptop',
-      },
-      {
-        src: '/services/dm-3.jpg',
-        title: 'Conversion tracking',
-        alt: 'Laptop displaying a data analytics graph in an office',
-      },
-      {
-        src: '/services/dm-4.jpg',
-        title: 'Analytics & attribution',
-        alt: 'Team analysing market trends and graphs on a laptop',
-      },
-      {
-        src: '/services/dm-5.jpg',
-        title: 'Content strategy',
-        alt: 'Laptop showing graphs beside printed documents and reports',
-      },
-    ],
-  },
-  {
     id: 'training',
     label: 'Training',
     text: 'Our programmes are taught by engineers who ship. Every track combines live instruction, weekly code review and a capstone that resembles real production work.',
@@ -612,11 +656,12 @@ export default function ServicesTabs() {
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  TAIQON is a software and AI company in Dubai and Kerala. We design, build and
-                  run AI systems, software products and cloud platforms — then train the teams
-                  who operate them.
+                  TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We
+                  design, build and run AI-powered digital marketing, web and mobile
+                  apps, cybersecurity including VAPT, AI systems and cloud platforms —
+                  and train the teams who operate them through Taiqon Academy.
                 </p>
-                <p className="mono-label text-ink-mute">Dubai · Kerala · Remote</p>
+                <p className="mono-label text-ink-mute">Dubai · Trivandrum, Kerala · Remote</p>
               </div>
             </div>
           </div>

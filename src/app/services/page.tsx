@@ -14,7 +14,7 @@ import { capabilities, engagements, processSteps } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'AI engineering, product and software engineering, cloud and data platforms, and digital growth from TAIQON in Dubai.',
+    'AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI engineering, cloud and data platforms from TAIQON in Dubai and Trivandrum, Kerala.',
   alternates: { canonical: 'https://taiqontech.com/services' },
   openGraph: {
     title: 'Services | TAIQON',
@@ -27,21 +27,24 @@ export const metadata: Metadata = {
 
 const serviceDetails = capabilities
   .filter((c) =>
-    ['ai-engineering', 'product-engineering', 'cloud-data', 'digital-growth'].includes(c.slug)
+    [
+      'digital-growth',
+      'web-mobile',
+      'cybersecurity',
+      'ai-engineering',
+      'product-engineering',
+      'cloud-data',
+    ].includes(c.slug)
   )
   .map((c, i) => ({ ...c, number: String(i + 1).padStart(2, '0') }))
 
 const relatedReading: Record<string, { label: string; href: string }> = {
-  'ai-engineering': {
-    label: 'Read: AI & Technology notes',
-    href: '/blog?category=AI%20%26%20Technology',
-  },
-  'product-engineering': {
-    label: 'Read: Development notes',
-    href: '/blog?category=Development',
-  },
-  'cloud-data': { label: 'Read: engineering notes', href: '/blog' },
   'digital-growth': { label: 'Read: engineering notes', href: '/blog' },
+  'web-mobile': { label: 'Read: engineering notes', href: '/blog' },
+  cybersecurity: { label: 'Read: engineering notes', href: '/blog' },
+  'ai-engineering': { label: 'Read: engineering notes', href: '/blog' },
+  'product-engineering': { label: 'Read: engineering notes', href: '/blog' },
+  'cloud-data': { label: 'Read: engineering notes', href: '/blog' },
 }
 
 const servicesJsonLd = {
@@ -88,14 +91,14 @@ export default function ServicesPage() {
         }
         intro={
           <p>
-            We work with organisations that need software to actually run: AI systems with
-            measurable accuracy, products that scale, and platforms their own teams can
-            operate.
+            We work with organisations that need their marketing and software to actually
+            run: AI-powered growth, web and mobile apps that ship, security tested like a
+            real attack, and platforms their own teams can operate.
           </p>
         }
         meta={[
-          { label: 'Disciplines', value: 'AI, product, cloud & growth' },
-          { label: 'Delivery', value: 'Dubai · Kerala · Remote' },
+          { label: 'Disciplines', value: 'Marketing · Web · Security · AI · Cloud' },
+          { label: 'Delivery', value: 'Dubai · Trivandrum, Kerala · Remote' },
           { label: 'First step', value: 'Discovery sprint' },
           { label: 'Engagement', value: 'Fixed-scope or embedded' },
         ]}

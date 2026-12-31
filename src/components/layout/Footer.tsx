@@ -121,7 +121,7 @@ export default function Footer() {
             <Link href="/terms" className="transition-colors hover:text-ink">
               Terms of Service
             </Link>
-            <span className="mono-label text-ink-mute/70">Dubai · Kerala</span>
+            <span className="mono-label text-ink-mute/70">Dubai · Trivandrum, Kerala</span>
           </div>
         </div>
       </Container>
