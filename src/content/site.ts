@@ -143,15 +143,15 @@ export const capabilities: Capability[] = [
     number: '06',
     title: 'Taiqon Academy — Training',
     short:
-      'An AI-powered Digital Marketing programme through Taiqon Academy, plus private cohorts for teams and institutions.',
+      'Practical programmes in software, digital marketing, artificial intelligence and entrepreneurship through Taiqon Academy.',
     description:
-      'Through Taiqon Academy: a practical AI-powered Digital Marketing programme — from foundations to campaigns, search visibility, paid media, analytics and automation, ending with a connected marketing system and a professional portfolio. Private cohorts for businesses, schools and colleges.',
+      'Taiqon Academy is the training arm of TAIQON. Its schools cover Software (Vibe Coding), Digital Marketing, Artificial Intelligence (AI for Everyone, Practical AI, AI for Engineers) and Entrepreneurship — practical, portfolio-focused and delivered online or on-site. Private cohorts for businesses, schools and colleges are scoped with TAIQON.',
     deliverables: [
-      'AI-Powered Digital Marketing programme',
-      'Practical, portfolio-based learning from foundations to automation',
-      'Portfolio deliverables and a final capstone',
+      'Software — Vibe Coding, Software Development',
+      'Marketing — AI-Powered Digital Marketing',
+      'Artificial Intelligence — AI for Everyone, Practical AI, AI for Engineers',
+      'Entrepreneurship — AI-first venture building',
       'Private cohorts for businesses, schools and colleges',
-      'Online + offline delivery',
     ],
     stack: ['SEO', 'Google Ads', 'Meta Ads', 'Canva', 'Analytics', 'AI Workflows'],
     href: '/training',
@@ -238,40 +238,85 @@ export const engagements = [
   },
 ]
 
-export type Programme = {
-  slug: string
-  title: string
-  level: string
-  mode: string
-  summary: string
-  modules: string[]
-  outcomes: string[]
-  tools: string[]
+export type TrainingProgramme = {
+  name: string
+  audience: string
+  blurb: string
 }
 
-export const programmes: Programme[] = [
+export type TrainingSchool = {
+  id: string
+  name: string
+  tagline: string
+  programmes: TrainingProgramme[]
+}
+
+export const TAIQON_ACADEMY_URL = 'https://taiqonacademy.com'
+
+export const trainingSchools: TrainingSchool[] = [
   {
-    slug: 'digital-marketing',
-    title: 'AI-Powered Digital Marketing',
-    level: 'Beginner → Intermediate',
-    mode: 'Online + Offline',
-    summary:
-      'A practical programme delivered through Taiqon Academy, inside the environment of a real technology company — from marketing fundamentals to campaigns, search visibility, paid media, conversion systems, analytics and AI-powered workflows, ending with a connected marketing system and a professional portfolio.',
-    modules: [
-      'Digital Marketing Foundations',
-      'AI for Digital Marketers',
-      'AI-Powered Content & Creative Marketing',
-      'Social Media Marketing',
-      'SEO & AI-Search Visibility',
-      'Performance Marketing',
-      'Website, Conversion, Analytics & Automation',
+    id: 'software',
+    name: 'Software',
+    tagline: 'Build working products with AI-assisted development.',
+    programmes: [
+      {
+        name: 'Vibe Coding — Software Development',
+        audience: 'Beginners, career-switchers and founders',
+        blurb:
+          'Go from idea to a working web app using AI-assisted coding, modern development workflows and real project practice.',
+      },
     ],
-    outcomes: [
-      'Digital Marketing Strategy — research, audience insights and campaign planning',
-      'Performance Campaigns — SEO, Google Ads, Meta Ads and conversion-focused marketing',
-      'Professional Portfolio — practical projects and a complete final capstone',
+  },
+  {
+    id: 'marketing',
+    name: 'Marketing',
+    tagline: 'Growth that connects to the product.',
+    programmes: [
+      {
+        name: 'AI-Powered Digital Marketing',
+        audience: 'Students, marketers and career-changers',
+        blurb:
+          'Strategy, SEO and AI-search visibility, paid media, analytics, conversion and AI-powered marketing workflows — with a portfolio.',
+      },
     ],
-    tools: ['SEO', 'Google Ads', 'Meta Ads', 'Analytics', 'Canva', 'AI Workflows'],
+  },
+  {
+    id: 'artificial-intelligence',
+    name: 'Artificial Intelligence',
+    tagline: 'From everyday AI literacy to building production systems.',
+    programmes: [
+      {
+        name: 'AI for Everyone',
+        audience: 'Non-technical professionals, educators and teams',
+        blurb:
+          'Confident, safe daily use of AI — prompting, research, content and practical workflows for any role.',
+      },
+      {
+        name: 'Practical AI',
+        audience: 'Working professionals and teams',
+        blurb:
+          'Apply AI to real work: assistants, automation, repeatable workflows and measurable outcomes.',
+      },
+      {
+        name: 'AI for Engineers',
+        audience: 'Developers and technical leads',
+        blurb:
+          'Build dependable AI systems — retrieval, evaluation, agents, monitoring and deployment.',
+      },
+    ],
+  },
+  {
+    id: 'entrepreneurship',
+    name: 'Entrepreneurship',
+    tagline: 'Turn an idea into a venture, AI-first.',
+    programmes: [
+      {
+        name: 'Entrepreneurship',
+        audience: 'Aspiring founders and small-business owners',
+        blurb:
+          'Shape an offer, validate demand, launch an AI-built presence and bring in your first customers.',
+      },
+    ],
   },
 ]
 
@@ -381,12 +426,12 @@ export const faqs = [
     category: 'Training',
     items: [
       {
-        q: 'Is the programme live or recorded?',
-        a: 'The programme is live and practical — mostly hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
+        q: 'Are the programmes live or recorded?',
+        a: 'Programmes are live and practical — mostly hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
       },
       {
         q: 'Is there placement support?',
-        a: 'The programme builds a portfolio of practical campaign work to prepare you for employment, freelancing or further study. We do not guarantee employment.',
+        a: 'Programmes build a portfolio of practical work to prepare you for employment, freelancing or further study. We do not guarantee employment.',
       },
       {
         q: 'Can you run a private cohort for our company?',

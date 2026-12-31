@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
-import { site, capabilities, programmes } from '@/content/site'
+import { site, capabilities, trainingSchools } from '@/content/site'
+
+const academyProgrammes = trainingSchools.flatMap((school) => school.programmes)
 
 const companyLinks = [
   { label: 'About', href: '/about' },
@@ -113,13 +115,13 @@ export default function Footer() {
                     <ArrowUpRight size={13} strokeWidth={1.75} className="text-ink-mute" />
                   </a>
                 </li>
-                {programmes.map((p) => (
-                  <li key={p.slug}>
+                {academyProgrammes.map((p) => (
+                  <li key={p.name}>
                     <Link
-                      href={`/training#${p.slug}`}
+                      href="/training#programmes"
                       className="text-[14px] text-ink-soft transition-colors hover:text-ink"
                     >
-                      {p.title}
+                      {p.name}
                     </Link>
                   </li>
                 ))}

@@ -483,11 +483,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'training',
     label: 'Training',
-    text: 'Through Taiqon Academy: a practical, portfolio-focused AI-powered Digital Marketing programme — online + offline, plus private cohorts for teams and institutions.',
+    text: 'Through Taiqon Academy: practical, portfolio-focused programmes in software, digital marketing, artificial intelligence and entrepreneurship — online and offline, plus private cohorts for teams and institutions.',
     points: [
-      'AI-Powered Digital Marketing programme',
-      'Hands-on learning with a portfolio at graduation',
-      'Private cohorts for teams and institutions',
+      'Software — Vibe Coding and Software Development',
+      'Digital Marketing · AI for Everyone · Practical AI · AI for Engineers',
+      'Entrepreneurship · private cohorts for teams and institutions',
     ],
     href: 'https://taiqonacademy.com',
     external: true,
