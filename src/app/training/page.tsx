@@ -14,16 +14,39 @@ import { programmes, site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Training',
   description:
-    'Live cohort programmes in AI & Machine Learning, Full-Stack Development, Cloud & DevOps, and Data Science. Online and on-site across UAE and India.',
+    'Taiqon Academy delivers a 16-week AI-powered Digital Marketing programme — 70% practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
   alternates: { canonical: 'https://taiqontech.com/training' },
   openGraph: {
     title: 'Technology Training | TAIQON',
     description:
-      'Live cohort programmes in AI, Full-Stack, Cloud and Data Science. Corporate cohorts available.',
+      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy — practical, portfolio-focused, online + offline.',
     url: 'https://taiqontech.com/training',
     images: [ogImage],
   },
 }
+
+const segments = [
+  {
+    number: '01',
+    title: 'Students',
+    body: 'Ages 17–25, building a career from scratch.',
+  },
+  {
+    number: '02',
+    title: 'Working Professionals',
+    body: 'Already employed, moving faster with AI.',
+  },
+  {
+    number: '03',
+    title: 'Educators',
+    body: 'Schools and colleges building AI literacy.',
+  },
+  {
+    number: '04',
+    title: 'Businesses',
+    body: 'Teams that need AI adoption to stick.',
+  },
+]
 
 export default function TrainingPage() {
   return (
@@ -34,53 +57,52 @@ export default function TrainingPage() {
         label="Training"
         title={
           <>
-            Training built around
+            Learn digital marketing.
             <br />
-            <span className="text-teal-dark">real delivery.</span>
+            Powered by <span className="text-teal-dark">AI.</span>
           </>
         }
         intro={
-          <p>
-            Live cohort programmes taught by engineers who ship software, delivered
-            through{' '}
+          <div>
+            <p>
+              Taiqon Academy&apos;s flagship programme: a 16-week practical journey
+              through the environment of a real technology company, where strategy,
+              AI, campaigns and real-world execution come together.
+            </p>
             <a
               href="https://taiqonacademy.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 transition-colors hover:text-[#e6d2a8]"
+              className="btn btn-light mt-7"
             >
-              Taiqon Academy
+              Visit Taiqon Academy
+              <ArrowUpRight size={16} strokeWidth={1.75} />
             </a>
-            . Weekly code review, a production-style capstone and career support —
-            online or on-site.
-          </p>
+          </div>
         }
         meta={[
-          { label: 'Programmes', value: 'AI · Full-stack · Cloud · Data' },
-          { label: 'Format', value: 'Live cohorts · online or on-site' },
-          { label: 'Locations', value: 'Online · Dubai · Trivandrum, Kerala' },
-          { label: 'For teams', value: 'Private corporate cohorts' },
+          { label: 'Programme', value: 'AI-Powered Digital Marketing' },
+          { label: 'Duration', value: '16 weeks · 4 days / week' },
+          { label: 'Format', value: 'Online + Offline' },
+          { label: 'Split', value: '70% practical · ~128 guided hours' },
         ]}
       />
 
-      {/* Programme index */}
+      {/* Who it&apos;s for */}
       <section className="border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {programmes.map((p, i) => (
-              <a
-                key={p.slug}
-                href={`#${p.slug}`}
-                className={`group flex flex-col gap-2 border-line py-5 sm:px-5 ${
+            {segments.map((s, i) => (
+              <div
+                key={s.number}
+                className={`flex flex-col gap-2 border-line py-5 sm:px-5 ${
                   i !== 0 ? 'lg:border-l' : ''
                 } ${i % 2 === 1 ? 'sm:border-l' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''}`}
               >
-                <span className="mono-label text-teal-dark">0{i + 1}</span>
-                <span className="text-[14px] font-medium text-ink transition-colors group-hover:text-teal-dark">
-                  {p.title}
-                </span>
-                <span className="mono-label text-[10px] text-ink-mute">{p.level}</span>
-              </a>
+                <span className="mono-label text-teal-dark">{s.number}</span>
+                <span className="text-[14px] font-medium text-ink">{s.title}</span>
+                <span className="text-[12.5px] leading-[1.55] text-ink-mute">{s.body}</span>
+              </div>
             ))}
           </div>
         </Container>
@@ -133,6 +155,17 @@ export default function TrainingPage() {
                       <ArrowUpRight size={15} strokeWidth={1.75} />
                     </Link>
                   </div>
+                  <div className="mt-4">
+                    <a
+                      href="https://taiqonacademy.com/curriculum/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-arrow"
+                    >
+                      Explore the full curriculum
+                      <ArrowUpRight size={15} strokeWidth={1.75} />
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -180,15 +213,15 @@ export default function TrainingPage() {
             dark
             title={
               <>
-                Train your team on
+                Upskill a team,
                 <br />
-                your own stack.
+                not just an individual.
               </>
             }
             intro={
               <p>
-                Private cohorts scoped to your systems, data and delivery constraints.
-                Delivered on-site or online, with exercises built on your real workflows.
+                Private cohorts for businesses, schools and colleges — built around
+                practical projects and deliverables, delivered online or on-site.
               </p>
             }
           />
@@ -196,12 +229,10 @@ export default function TrainingPage() {
           <div className="mt-12 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:gap-12">
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
               {[
-                'Skills assessment before scoping',
-                'Curriculum mapped to your stack',
-                'Hands-on labs on real use cases',
-                'Manager progress reporting',
-                'Post-cohort capability review',
-                'Flexible online or on-site delivery',
+                'For businesses, schools and colleges',
+                'Built around practical projects and deliverables',
+                'AI literacy and AI-powered workflows for teams',
+                'Online or on-site delivery',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-white/75">
                   <span className="mt-2 h-1 w-1 shrink-0 bg-signal" aria-hidden="true" />
