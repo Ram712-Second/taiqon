@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
-import { site, capabilities, trainingSchools } from '@/content/site'
+import { site, capabilities, trainingAreas } from '@/content/site'
 
-const academyProgrammes = trainingSchools.flatMap((school) => school.programmes)
+const academyProgrammes = trainingAreas.flatMap((area) => area.programmes)
 
 const companyLinks = [
   { label: 'About', href: '/about' },

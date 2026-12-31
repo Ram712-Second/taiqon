@@ -8,7 +8,7 @@ import Container from '@/components/Container'
 import PageHero from '@/components/ui/PageHero'
 import Reveal from '@/components/ui/Reveal'
 import CtaBand from '@/components/CtaBand'
-import { TAIQON_ACADEMY_URL, trainingSchools } from '@/content/site'
+import { TAIQON_ACADEMY_URL, trainingAreas } from '@/content/site'
 
 const ACADEMY_LINK = `${TAIQON_ACADEMY_URL}/?utm_source=taiqontech&utm_medium=training`
 
@@ -61,8 +61,8 @@ const academyJsonLd = {
 const audiences = [
   {
     number: '01',
-    title: 'Students',
-    body: 'Build a career from scratch with Vibe Coding or Digital Marketing.',
+    title: 'Everyone',
+    body: 'Start with AI for Everyone or Digital Marketing — no technical background needed.',
   },
   {
     number: '02',
@@ -71,13 +71,13 @@ const audiences = [
   },
   {
     number: '03',
-    title: 'Engineers & developers',
-    body: 'Design and ship dependable AI systems with AI for Engineers.',
+    title: 'Engineers & builders',
+    body: 'Build and ship with Vibe Coding and AI for Engineers.',
   },
   {
     number: '04',
-    title: 'Businesses & institutions',
-    body: 'Private cohorts scoped around your team, tools and objectives.',
+    title: 'Founders & teams',
+    body: 'Launch with Entrepreneurship, or scope a private cohort for your organisation.',
   },
 ]
 
@@ -102,9 +102,11 @@ export default function TrainingPage() {
         intro={
           <div>
             <p>
-              Taiqon Academy is the training arm of TAIQON. Programmes cover software,
-              digital marketing, artificial intelligence and entrepreneurship — taught
-              by engineers and practitioners who ship, online and on-site.
+              Taiqon Academy is the training arm of TAIQON. Practical programmes in
+              software, digital marketing, artificial intelligence and entrepreneurship —
+              for everyone, whether you&apos;re starting out, switching careers, leading a
+              team or building a business. Taught by engineers and practitioners who ship,
+              online and on-site.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
@@ -123,7 +125,7 @@ export default function TrainingPage() {
           </div>
         }
         meta={[
-          { label: 'Schools', value: 'Software · Marketing · AI · Entrepreneurship' },
+          { label: 'Programmes', value: 'Software · Marketing · AI · Entrepreneurship' },
           { label: 'Delivery', value: 'Online + Offline' },
           { label: 'Approach', value: 'Practical · portfolio-based' },
           { label: 'Enrolment', value: 'taiqonacademy.com' },
@@ -169,18 +171,18 @@ export default function TrainingPage() {
 
               <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                 <h2 className="font-display font-semibold leading-[0.95] tracking-[-0.045em] text-ink text-[clamp(2.4rem,5.2vw,4.5rem)] lg:col-span-7">
-                  Four schools.
+                  Practical programmes.
                   <br />
                   <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
-                    One practical approach.
+                    Built for everyone.
                   </span>
                 </h2>
 
                 <div className="flex flex-col justify-end gap-5 lg:col-span-5 lg:pb-1">
                   <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
                     Programme details, dates and enrolment are handled on Taiqon
-                    Academy&apos;s website. Explore the schools below, then continue there
-                    to apply.
+                    Academy&apos;s website. Explore the programme areas below, then
+                    continue there to apply.
                   </p>
                   <a
                     href={ACADEMY_LINK}
@@ -197,32 +199,32 @@ export default function TrainingPage() {
           </Reveal>
 
           <div className="mt-14 border-t border-ink/15 md:mt-20">
-            {trainingSchools.map((school, i) => (
-              <Reveal key={school.id} delay={i * 0.04} y={12}>
+            {trainingAreas.map((area, i) => (
+              <Reveal key={area.id} delay={i * 0.04} y={12}>
                 <div
-                  id={school.id}
+                  id={area.id}
                   className="grid scroll-mt-24 grid-cols-1 gap-8 border-b border-ink/12 py-9 md:grid-cols-12 md:gap-10 md:py-11"
                 >
                   <div className="md:col-span-4">
                     <p className="mono-label text-teal-dark">
-                      {String(i + 1).padStart(2, '0')} — School
+                      {String(i + 1).padStart(2, '0')} — Programme area
                     </p>
                     <h3 className="mt-4 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-[2.35rem]">
-                      {school.name}
+                      {area.name}
                     </h3>
                     <p className="mt-3 max-w-xs text-[15px] leading-[1.7] text-ink-soft">
-                      {school.tagline}
+                      {area.tagline}
                     </p>
                   </div>
 
                   <div className="md:col-span-8">
                     <ul className="border-t border-ink/12">
-                      {school.programmes.map((prog, idx) => (
+                      {area.programmes.map((prog, idx) => (
                         <li
                           key={prog.name}
                           className={`border-b border-ink/12 py-5 ${
                             idx === 0 ? 'pt-0' : ''
-                          } ${idx === school.programmes.length - 1 ? 'border-b-0 pb-0' : ''}`}
+                          } ${idx === area.programmes.length - 1 ? 'border-b-0 pb-0' : ''}`}
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                             <h4 className="font-display text-[1.3rem] font-semibold tracking-[-0.025em] text-ink md:text-[1.45rem]">

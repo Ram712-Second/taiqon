@@ -145,7 +145,7 @@ export const capabilities: Capability[] = [
     short:
       'Practical programmes in software, digital marketing, artificial intelligence and entrepreneurship through Taiqon Academy.',
     description:
-      'Taiqon Academy is the training arm of TAIQON. Its schools cover Software (Vibe Coding), Digital Marketing, Artificial Intelligence (AI for Everyone, Practical AI, AI for Engineers) and Entrepreneurship — practical, portfolio-focused and delivered online or on-site. Private cohorts for businesses, schools and colleges are scoped with TAIQON.',
+      'Taiqon Academy is the training arm of TAIQON. Its programme areas cover Software (Vibe Coding), Digital Marketing, Artificial Intelligence (AI for Everyone, Practical AI, AI for Engineers) and Entrepreneurship — practical, portfolio-focused and delivered online or on-site. Private cohorts for businesses, schools and colleges are scoped with TAIQON.',
     deliverables: [
       'Software — Vibe Coding, Software Development',
       'Marketing — AI-Powered Digital Marketing',
@@ -244,7 +244,7 @@ export type TrainingProgramme = {
   blurb: string
 }
 
-export type TrainingSchool = {
+export type TrainingArea = {
   id: string
   name: string
   tagline: string
@@ -253,7 +253,7 @@ export type TrainingSchool = {
 
 export const TAIQON_ACADEMY_URL = 'https://taiqonacademy.com'
 
-export const trainingSchools: TrainingSchool[] = [
+export const trainingAreas: TrainingArea[] = [
   {
     id: 'software',
     name: 'Software',
@@ -274,7 +274,7 @@ export const trainingSchools: TrainingSchool[] = [
     programmes: [
       {
         name: 'AI-Powered Digital Marketing',
-        audience: 'Students, marketers and career-changers',
+        audience: 'Marketers, career-changers and business owners',
         blurb:
           'Strategy, SEO and AI-search visibility, paid media, analytics, conversion and AI-powered marketing workflows — with a portfolio.',
       },
