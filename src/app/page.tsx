@@ -48,10 +48,36 @@ const jsonLd = {
         addressLocality: 'Dubai',
         addressCountry: 'AE',
       },
+      telephone: '+971567617499',
+      location: [
+        {
+          '@type': 'Place',
+          name: 'Headquarters — Dubai, UAE',
+          telephone: '+971567617499',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Dubai',
+            addressCountry: 'AE',
+          },
+        },
+        {
+          '@type': 'Place',
+          name: 'Branch — Taiqon Technologies Pvt Ltd, India',
+          telephone: '+919746912881',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '2nd Floor, Ambalamukku',
+            addressLocality: 'Thiruvananthapuram',
+            addressRegion: 'Keralam',
+            postalCode: '695003',
+            addressCountry: 'IN',
+          },
+        },
+      ],
       areaServed: ['AE'],
       sameAs: [
         'https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/',
-        'https://twitter.com/taiqon',
+        'https://x.com/Taiqon2970401',
         'https://www.instagram.com/taiqontech/',
         'https://www.facebook.com/profile.php?id=61589397355865',
       ],
@@ -75,6 +101,7 @@ const jsonLd = {
       name: 'TAIQON',
       url: 'https://taiqontech.com',
       image: 'https://taiqontech.com/logo.png',
+      telephone: '+971567617499',
       description:
         'Dubai and Trivandrum (Kerala) based engineering company specialising in AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI systems, cloud platforms and technology training.',
       address: {

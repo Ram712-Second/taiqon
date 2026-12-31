@@ -24,19 +24,28 @@ export default function Footer() {
               From blueprint to production. We build, market and secure the
               technology — and train the teams who run it.
             </p>
-            <div className="mt-8 space-y-1.5 text-[14px] text-ink-soft">
+            <div className="mt-8 text-[14px] text-ink-soft">
               <p>
                 <a href={`mailto:${site.email}`} className="transition-colors hover:text-ink">
                   {site.email}
                 </a>
               </p>
-              <p>
-                <a href={site.phoneHref} className="transition-colors hover:text-ink">
-                  {site.phone}
-                </a>
-              </p>
-              {site.locations.map((l) => (
-                <p key={l}>{l}</p>
+
+              {site.offices.map((o) => (
+                <div key={o.phoneHref} className="mt-6">
+                  <p className="mono-label text-ink-mute">{o.label}</p>
+                  <div className="mt-2 space-y-1">
+                    {o.org && <p>{o.org}</p>}
+                    {o.addressLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                    <p>
+                      <a href={o.phoneHref} className="transition-colors hover:text-ink">
+                        {o.phone}
+                      </a>
+                    </p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>

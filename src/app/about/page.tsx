@@ -10,7 +10,7 @@ import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
 import Principles from '@/components/home/Principles'
 import CtaBand from '@/components/CtaBand'
-import { processSteps } from '@/content/site'
+import { processSteps, site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -45,7 +45,7 @@ const timeline = [
   {
     year: 'Today',
     title: 'Two delivery hubs',
-    body: 'Dubai headquarters with a delivery and training studio in Kerala, serving clients across the UAE.',
+    body: 'Dubai headquarters with a delivery and training branch in Kerala, serving clients across the UAE.',
   },
 ]
 
@@ -74,7 +74,7 @@ const services = [
   {
     number: '04',
     title: 'Training — Taiqon Academy',
-    body: 'Live cohort programmes and corporate upskilling taught by engineers who ship: weekly code review, a production-style capstone and career support, online or on-site.',
+    body: 'The Taiqon Academy flagship: 16 weeks of AI-powered Digital Marketing — 70% practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
     href: '/training',
     link: 'Explore Taiqon Academy',
   },
@@ -129,7 +129,7 @@ export default function AboutPage() {
         meta={[
           { label: 'Model', value: 'Senior engineers, direct' },
           { label: 'Headquarters', value: 'Dubai, UAE' },
-          { label: 'Delivery studio', value: 'Trivandrum, Kerala, India' },
+          { label: 'Branch', value: 'Trivandrum, Kerala, India' },
           { label: 'Focus', value: 'Build · Market · Secure · Train' },
         ]}
       />
@@ -310,7 +310,7 @@ export default function AboutPage() {
             intro={
               <p>
                 Client-facing work is led from Dubai. Engineering and training delivery
-                is supported by our Trivandrum, Kerala studio, giving coverage across
+                is supported by our Trivandrum, Kerala branch, giving coverage across
                 UAE and India time zones.
               </p>
             }
@@ -325,16 +325,39 @@ export default function AboutPage() {
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
                 Client engagement, product discovery and partner delivery for the UAE.
               </p>
+              <p className="mt-4 text-[15px] leading-[1.7]">
+                <a
+                  href="tel:+971567617499"
+                  className="font-medium text-ink underline underline-offset-4 transition-colors hover:text-teal-dark"
+                >
+                  +971 56 761 7499
+                </a>
+                <span className="text-ink-mute"> · Headquarters</span>
+              </p>
               <p className="mono-label mt-8 text-ink-mute">GST · GMT+4</p>
             </div>
             <div className="bg-cream p-7 md:p-9">
-              <p className="mono-label text-teal-dark">Delivery studio</p>
+              <p className="mono-label text-teal-dark">Branch</p>
               <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
                 Trivandrum, Kerala, India
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
                 Engineering, cloud operations and training delivery for clients in the
                 UAE.
+              </p>
+              <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-ink-soft">
+                {site.offices[1].org} · {site.offices[1].addressLines[0]}
+                <br />
+                {site.offices[1].addressLines[1]}
+              </p>
+              <p className="mt-4 text-[15px] leading-[1.7]">
+                <a
+                  href="tel:+919746912881"
+                  className="font-medium text-ink underline underline-offset-4 transition-colors hover:text-teal-dark"
+                >
+                  +91 97469 12881
+                </a>
+                <span className="text-ink-mute"> · Branch</span>
               </p>
               <p className="mono-label mt-8 text-ink-mute">IST · GMT+5:30</p>
             </div>

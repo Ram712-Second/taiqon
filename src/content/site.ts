@@ -6,6 +6,22 @@
   whatsapp: 'https://wa.me/971567617499',
   location: 'Dubai, UAE',
   locations: ['Dubai, UAE', 'Trivandrum, Kerala, India'],
+  offices: [
+    {
+      label: 'Dubai, UAE (Headquarters)',
+      org: '',
+      addressLines: [] as string[],
+      phone: '+971 56 761 7499',
+      phoneHref: 'tel:+971567617499',
+    },
+    {
+      label: 'India (Branch)',
+      org: 'Taiqon Technologies Pvt Ltd',
+      addressLines: ['2nd Floor, Ambalamukku', 'Thiruvananthapuram, Keralam 695003'],
+      phone: '+91 97469 12881',
+      phoneHref: 'tel:+919746912881',
+    },
+  ],
   founded: 2023,
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/' },
@@ -141,17 +157,18 @@ export const capabilities: Capability[] = [
     slug: 'training',
     number: '07',
     title: 'Technology Training',
-    short: 'Cohort programmes and corporate upskilling built around real projects.',
+    short:
+      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy, plus private cohorts for teams.',
     description:
-      'Our programmes are taught by engineers who ship. Every track combines live instruction, weekly code review and a capstone that resembles real production work. Corporate cohorts are scoped to your stack, data and delivery constraints.',
+      'Through Taiqon Academy: a 16-week AI-powered Digital Marketing programme — 70% practical, from foundations to campaigns, search visibility, paid media, analytics and automation, ending with a connected marketing system and a professional portfolio. Private cohorts for businesses, schools and colleges.',
     deliverables: [
-      'Live instructor-led cohort programmes',
-      'Corporate upskilling scoped to your stack',
-      'Hands-on labs, code reviews and capstone projects',
-      'Career support and interview preparation',
-      'Online and on-site delivery across UAE and India',
+      '16-week AI-Powered Digital Marketing programme',
+      'Seven phases from foundations to automation',
+      'Practical deliverables and a final capstone portfolio',
+      'Private cohorts for businesses, schools and colleges',
+      'Online + offline delivery',
     ],
-    stack: ['AI & ML', 'Full-Stack', 'Cloud & DevOps', 'Data Science'],
+    stack: ['SEO', 'Google Ads', 'Meta Ads', 'Canva', 'Analytics', 'AI Workflows'],
     href: '/training',
   },
 ]
@@ -320,15 +337,15 @@ export const jobs = [
     location: 'Remote / Trivandrum, Kerala',
     type: 'Full-time',
     description:
-      'Teach and mentor cohort programmes in AI, cloud or full-stack development, and help shape the curriculum.',
+      'Teach and mentor the Taiqon Academy digital marketing programme, and help shape the curriculum.',
     requirements: [
-      'Hands-on industry experience building or shipping software',
-      'Confidence running live technical sessions and code reviews',
-      'Ability to break down complex topics for working professionals',
-      'Experience designing labs or capstone projects',
+      'Hands-on industry experience in digital marketing',
+      'Confidence running live sessions and practical reviews',
+      'Ability to break down complex topics for students and working professionals',
+      'Experience designing practical projects or capstones',
     ],
     responsibilities: [
-      'Deliver live sessions across assigned programmes',
+      'Deliver live sessions for the digital marketing programme',
       'Review learner projects and give actionable feedback',
       'Maintain curriculum in line with industry practice',
       'Support corporate training engagements',
@@ -379,16 +396,16 @@ export const faqs = [
     category: 'Training',
     items: [
       {
-        q: 'Are the programmes live or recorded?',
-        a: 'They are live, instructor-led cohorts with weekly code reviews. Recordings are available for revision but attendance and project delivery are expected.',
+        q: 'Is the programme live or recorded?',
+        a: 'The programme is live and practical — 70% hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
       },
       {
         q: 'Is there placement support?',
-        a: 'Graduates receive portfolio review, interview preparation and introductions to our partner network. We do not guarantee employment.',
+        a: 'The programme builds a portfolio of practical campaign work to prepare you for employment, freelancing or further study. We do not guarantee employment.',
       },
       {
         q: 'Can you run a private cohort for our company?',
-        a: 'Yes. Corporate cohorts are scoped around your stack, data and delivery constraints, and can be delivered on-site or online.',
+        a: 'Yes. Private cohorts for businesses, schools and colleges — scoped to your objectives and delivered online or on-site.',
       },
     ],
   },
