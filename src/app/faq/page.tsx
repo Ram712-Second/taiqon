@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     title: 'FAQ | TAIQON',
     description: 'Answers on engagements, AI and security, and training programmes.',
     url: 'https://taiqontech.com/faq',
+    images: [ogImage],
   },
 }
 
@@ -70,8 +72,8 @@ export default function FAQPage() {
                   not a sales team.
                 </h2>
                 <p className="mt-4 max-w-sm text-[15px] leading-[1.7] text-ink-soft">
-                  Send your question and we will give you a direct answer within one business
-                  day.
+                  Send your question and we will give you a direct answer within 8
+                  working hours.
                 </p>
                 <div className="mt-7 flex flex-col items-start gap-4">
                   <Link href="/contact" className="btn btn-primary">

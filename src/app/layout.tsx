@@ -29,14 +29,19 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://taiqontech.com'),
   title: {
-    default: 'TAIQON — Software, AI & Product Engineering in Dubai',
+    default: 'TAIQON — Software, Security & Digital Growth in Dubai',
     template: '%s | TAIQON',
   },
   description:
-    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems, cloud platforms and technology training for ambitious organisations.',
+    'TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
   keywords: [
     'software engineering Dubai',
     'AI development UAE',
+    'cybersecurity company Dubai',
+    'penetration testing UAE',
+    'web application security',
+    'mobile app development Dubai',
+    'digital marketing Dubai',
     'product engineering Dubai',
     'cloud data platforms UAE',
     'technology training Dubai',
@@ -49,9 +54,9 @@ export const metadata: Metadata = {
     locale: 'en_AE',
     url: 'https://taiqontech.com',
     siteName: 'TAIQON',
-    title: 'TAIQON — Software, AI & Product Engineering in Dubai',
+    title: 'TAIQON — Software, Security & Digital Growth in Dubai',
     description:
-      'We design, build and operate software, AI systems and cloud platforms for organisations that need them to work in production.',
+      'AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms — built to work in production.',
     images: [
       {
         url: '/og-image.jpg',
@@ -74,6 +79,15 @@ export const metadata: Metadata = {
       'application/rss+xml': 'https://taiqontech.com/rss.xml',
     },
   },
+}
+
+/* Shared OG/Twitter preview image — imported by every static page so
+   page-level openGraph overrides don't drop the site image. */
+export const ogImage = {
+  url: '/og-image.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'TAIQON — Software, AI & Product Engineering',
 }
 
 export default function RootLayout({

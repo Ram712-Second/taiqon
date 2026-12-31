@@ -9,9 +9,10 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Hero3DCore from '@/components/ui/hero-3d-core'
 
 const facts = [
-  { label: 'Software development', dot: '#f4c95d' },
-  { label: 'Cybersecurity', dot: '#3ee6c4' },
-  { label: 'Digital marketing & training', dot: '#ff6a45' },
+  { label: 'AI & product engineering', dot: '#ff6a45' },
+  { label: 'Cloud & data platforms', dot: '#3ee6c4' },
+  { label: 'Technology training', dot: '#f4c95d' },
+  { label: 'AI-powered digital marketing', dot: '#e8dcc3' },
 ]
 
 export function ParallaxComponent() {
@@ -144,18 +145,18 @@ export function ParallaxComponent() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
                   <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
-                    TAIQON — Engineering Studio · Dubai &amp; Kerala
+                    TAIQON — Engineering Studio · Dubai &amp; Trivandrum, Kerala
                   </span>
                 </div>
 
                 <h1
                   id="hero-title"
-                  className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(2.2rem,9vw,4rem)] md:mt-7 lg:text-[clamp(4rem,7.2vw,7.4rem)]"
+                  className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(1.75rem,8.8vw,4rem)] md:mt-7 lg:text-[clamp(3.3rem,5vw,6.1rem)]"
                 >
-                  Hard problems.
+                  Software, security and growth
                   <br />
                   <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
-                    Calm software.
+                    built for your business.
                   </span>
                 </h1>
 
@@ -163,9 +164,10 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run software, AI systems, cybersecurity and digital
-                  marketing for organisations that need them to work in the real world — and
-                  train the teams who operate them.
+                  We design, build and run AI-powered digital marketing, websites,
+                  web and mobile apps, cybersecurity including VAPT, AI systems and
+                  cloud platforms — and train the teams who operate them through
+                  Taiqon Academy.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">

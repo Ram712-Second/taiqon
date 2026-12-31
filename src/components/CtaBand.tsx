@@ -79,8 +79,8 @@ export default function CtaBand() {
 
               <div className="flex flex-col justify-end lg:col-span-4 lg:pb-1">
                 <p className="max-w-sm text-[16px] leading-[1.7] text-[#f4efe4]/70">
-                  Tell us what you are trying to build or fix. We reply within one business day
-                  with clear next steps.
+                  Tell us what you are trying to build or fix. We reply within 8
+                  working hours with clear next steps.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -97,7 +97,7 @@ export default function CtaBand() {
                 </div>
 
                 <p className="mono-label mt-8 text-[10px] text-[#f4efe4]/35">
-                  Dubai · Kerala · Remote
+                  Dubai · Trivandrum, Kerala · Remote
                 </p>
               </div>
             </div>

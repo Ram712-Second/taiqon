@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
 import { site, capabilities, programmes } from '@/content/site'
 
@@ -24,7 +25,8 @@ export default function Footer() {
           TAI
           <span className="relative inline-block">
             Q
-            {/* <span className="pointer-events-none absolute left-[48%] top-[60%] h-[7.5%] w-[58%] origin-left rotate-[27deg] rounded-full bg-current" /> */}
+            {/* Brand-style Q tail so the watermark always reads TAIQON, not TAION */}
+            <span className="pointer-events-none absolute left-[44%] top-[52%] h-[7.5%] w-[60%] origin-left rotate-[25deg] rounded-full bg-current" />
           </span>
           ON
         </p>
@@ -35,20 +37,32 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <p className="mono-label text-teal-dark">TAIQON</p>
             <p className="mt-5 max-w-sm font-display text-[1.85rem] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
-              From blueprint to production. Software, AI and cloud systems built to work.
+              From blueprint to production. We build, market and secure the
+              technology — and train the teams who run it.
             </p>
-            <div className="mt-8 space-y-1.5 text-[14px] text-ink-soft">
+            <div className="mt-8 text-[14px] text-ink-soft">
               <p>
                 <a href={`mailto:${site.email}`} className="transition-colors hover:text-ink">
                   {site.email}
                 </a>
               </p>
-              <p>
-                <a href={site.phoneHref} className="transition-colors hover:text-ink">
-                  {site.phone}
-                </a>
-              </p>
-              <p>{site.location}</p>
+
+              {site.offices.map((o) => (
+                <div key={o.phoneHref} className="mt-6">
+                  <p className="mono-label text-ink-mute">{o.label}</p>
+                  <div className="mt-2 space-y-1">
+                    {o.org && <p>{o.org}</p>}
+                    {o.addressLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                    <p>
+                      <a href={o.phoneHref} className="transition-colors hover:text-ink">
+                        {o.phone}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -86,8 +100,19 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="mono-label text-ink-mute">Programmes</h4>
+              <h4 className="mono-label text-ink-mute">Taiqon Academy</h4>
               <ul className="mt-5 space-y-3">
+                <li>
+                  <a
+                    href="https://taiqonacademy.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[14px] text-ink-soft transition-colors hover:text-ink"
+                  >
+                    taiqonacademy.com
+                    <ArrowUpRight size={13} strokeWidth={1.75} className="text-ink-mute" />
+                  </a>
+                </li>
                 {programmes.map((p) => (
                   <li key={p.slug}>
                     <Link
@@ -136,7 +161,7 @@ export default function Footer() {
             <Link href="/terms" className="transition-colors hover:text-ink">
               Terms of Service
             </Link>
-            <span className="mono-label text-ink-mute/70">Dubai · Kerala</span>
+            <span className="mono-label text-ink-mute/70">Dubai · Trivandrum, Kerala</span>
           </div>
         </div>
       </Container>

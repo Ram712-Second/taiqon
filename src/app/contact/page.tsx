@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
+import { ogImage } from '@/app/layout'
+import { Mail, Phone, MessageCircle } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -10,12 +11,13 @@ import { site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Talk to TAIQON about software, AI systems, cloud platforms or training. Based in Dubai, UAE with a delivery studio in Kerala.',
+    'Talk to TAIQON about software, security, AI systems, cloud platforms or training. Based in Dubai, UAE with a branch in Trivandrum, Kerala.',
   alternates: { canonical: 'https://taiqontech.com/contact' },
   openGraph: {
     title: 'Contact TAIQON',
-    description: 'Start a project or ask a question. We reply within one business day.',
+    description: 'Start a project or ask a question. We reply within 8 working hours.',
     url: 'https://taiqontech.com/contact',
+    images: [ogImage],
   },
 }
 
@@ -29,10 +31,17 @@ const channels = [
   },
   {
     icon: Phone,
-    label: 'Phone',
-    value: site.phone,
-    href: site.phoneHref,
-    note: 'Sun–Thu, 09:00–18:00 GST',
+    label: site.offices[0].label,
+    value: site.offices[0].phone,
+    href: site.offices[0].phoneHref,
+    note: 'Mon–Sat, 09:00–18:00 (Dubai time)',
+  },
+  {
+    icon: Phone,
+    label: site.offices[1].label,
+    value: site.offices[1].phone,
+    href: site.offices[1].phoneHref,
+    note: 'Taiqon Academy enquiries',
   },
   {
     icon: MessageCircle,
@@ -40,13 +49,6 @@ const channels = [
     value: 'Message the team',
     href: site.whatsapp,
     note: 'Quick questions and introductions',
-  },
-  {
-    icon: MapPin,
-    label: 'Offices',
-    value: 'Dubai, UAE · Kerala, India',
-    href: undefined,
-    note: 'Meetings by appointment',
   },
 ]
 
@@ -67,7 +69,7 @@ export default function ContactPage() {
         intro={
           <p>
             Share the problem, the constraints and any deadlines. A senior engineer reads
-            every enquiry and replies within one business day.
+            every enquiry and replies within 8 working hours.
           </p>
         }
       />
@@ -107,9 +109,29 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-8 rounded-[4px] border border-line bg-mist p-5">
+                <p className="mono-label text-ink-mute">Offices</p>
+                <div className="mt-4 space-y-5">
+                  {site.offices.map((o) => (
+                    <div key={o.phoneHref}>
+                      <p className="text-[14px] font-medium text-ink">{o.label}</p>
+                      {o.org && (
+                        <div className="mt-1.5 space-y-0.5 text-[13px] leading-[1.6] text-ink-soft">
+                          <p>{o.org}</p>
+                          {o.addressLines.map((line) => (
+                            <p key={line}>{line}</p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-[12.5px] text-ink-mute">Meetings by appointment</p>
+              </div>
+
+              <div className="mt-8 rounded-[4px] border border-line bg-mist p-5">
                 <p className="mono-label text-ink-mute">What happens next</p>
                 <ol className="mt-3 space-y-2 text-[13.5px] leading-[1.65] text-ink-soft">
-                  <li>1. We reply within one business day to clarify scope.</li>
+                  <li>1. We reply within 8 working hours to clarify scope.</li>
                   <li>2. A short call to align on goals and constraints.</li>
                   <li>3. A written proposal with scope, timeline and cost.</li>
                 </ol>

@@ -175,7 +175,7 @@ export default function ContactForm() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <p className="max-w-xs text-[12.5px] leading-relaxed text-ink-mute">
-          We reply within one business day. Your details are only used to respond to this enquiry.
+          We reply within 8 working hours. Your details are only used to respond to this enquiry.
         </p>
         <button type="submit" className="btn btn-primary">
           Send enquiry

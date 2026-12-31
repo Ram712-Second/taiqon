@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     title: 'Careers at TAIQON',
     description: 'Open roles in engineering and technology training. Remote and hybrid positions available.',
     url: 'https://taiqontech.com/careers',
+    images: [ogImage],
   },
 }
 
@@ -44,7 +46,7 @@ export default function CareersPage() {
         meta={[
           { label: 'Open roles', value: `${jobs.length} positions` },
           { label: 'Teams', value: 'Engineering · Training' },
-          { label: 'Locations', value: 'Remote · Dubai · Kerala' },
+          { label: 'Locations', value: 'Remote · Dubai · Trivandrum, Kerala' },
           { label: 'Type', value: 'Full-time' },
         ]}
       />

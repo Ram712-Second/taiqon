@@ -20,7 +20,7 @@
   /* Semantic tokens */
   --color-ink: #1b211b;
   --color-ink-soft: #4a554d;
-  --color-ink-mute: #6f7a70;
+  --color-ink-mute: #59635a;
   --color-paper: #f7f1e7;
   --color-mist: #f0e8d9;
   --color-cream: #fcf6ec;
@@ -542,6 +542,16 @@ html {
   background: #074c45;
   border: 2px solid #f2ebde;
   background-clip: padding-box;
+}
+
+/* ── Services photo carousel progress line ────────────────────── */
+@keyframes services-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 ::-webkit-scrollbar-corner {

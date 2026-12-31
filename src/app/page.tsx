@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import { Suspense } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import Hero from '@/components/home/Hero'
-import PositioningSection from '@/components/home/PositioningSection'
+import ServicesTabs from '@/components/home/ServicesTabs'
 import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
 import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
@@ -14,15 +15,16 @@ import { prisma } from '@/lib/prisma'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'TAIQON — Software, AI & Product Engineering in Dubai',
+  title: 'TAIQON — Software, Security & Digital Growth in Dubai',
   description:
-    'TAIQON is a Dubai-based engineering company. We design, build and operate software, AI systems, cloud platforms and technology training for ambitious organisations.',
+    'TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
   alternates: { canonical: 'https://taiqontech.com' },
   openGraph: {
-    title: 'TAIQON — Software, AI & Product Engineering in Dubai',
+    title: 'TAIQON — Software, Security & Digital Growth in Dubai',
     description:
-      'Software, AI systems, cloud platforms and technology training from Dubai and Kerala.',
+      'AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms from Dubai and Trivandrum, Kerala.',
     url: 'https://taiqontech.com',
+    images: [ogImage],
     siteName: 'TAIQON',
     locale: 'en_AE',
     type: 'website',
@@ -40,16 +42,42 @@ const jsonLd = {
       logo: { '@type': 'ImageObject', url: 'https://taiqontech.com/logo.png' },
       foundingDate: '2023',
       description:
-        'Engineering company delivering software, AI systems, cloud platforms, technology training and digital growth.',
+        'Engineering company delivering AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems, cloud platforms and technology training through Taiqon Academy.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Dubai',
         addressCountry: 'AE',
       },
-      areaServed: ['AE', 'IN', 'SA', 'GB'],
+      telephone: '+971567617499',
+      location: [
+        {
+          '@type': 'Place',
+          name: 'Headquarters — Dubai, UAE',
+          telephone: '+971567617499',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Dubai',
+            addressCountry: 'AE',
+          },
+        },
+        {
+          '@type': 'Place',
+          name: 'Branch — Taiqon Technologies Pvt Ltd, India',
+          telephone: '+919746912881',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '2nd Floor, Ambalamukku',
+            addressLocality: 'Thiruvananthapuram',
+            addressRegion: 'Keralam',
+            postalCode: '695003',
+            addressCountry: 'IN',
+          },
+        },
+      ],
+      areaServed: ['AE'],
       sameAs: [
         'https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/',
-        'https://twitter.com/taiqon',
+        'https://x.com/Taiqon2970401',
         'https://www.instagram.com/taiqontech/',
         'https://www.facebook.com/profile.php?id=61589397355865',
       ],
@@ -57,6 +85,9 @@ const jsonLd = {
         '@type': 'OfferCatalog',
         name: 'TAIQON Services',
         itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI-Powered Digital Marketing' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web & Mobile Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cybersecurity (VAPT)' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Engineering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Product & Software Engineering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cloud & Data Platforms' } },
@@ -70,8 +101,9 @@ const jsonLd = {
       name: 'TAIQON',
       url: 'https://taiqontech.com',
       image: 'https://taiqontech.com/logo.png',
+      telephone: '+971567617499',
       description:
-        'Dubai-based engineering company specialising in software development, AI systems, cloud platforms and technology training.',
+        'Dubai and Trivandrum (Kerala) based engineering company specialising in AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI systems, cloud platforms and technology training.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Dubai',
@@ -82,7 +114,7 @@ const jsonLd = {
       priceRange: '$$',
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         opens: '09:00',
         closes: '18:00',
       },
@@ -155,7 +187,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <PositioningSection />
+      <ServicesTabs />
       <StoryProcess />
       <Principles />
       <Suspense fallback={<InsightsFallback />}>

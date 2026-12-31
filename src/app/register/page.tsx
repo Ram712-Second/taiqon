@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -6,17 +7,18 @@ import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
 import PageHero from '@/components/ui/PageHero'
 import RegisterForm from './RegisterForm'
-import { programmes, site } from '@/content/site'
+import { site } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Register',
   description:
-    'Register for the next TAIQON training cohort in AI, Full-Stack Development, Cloud & DevOps or Data Science.',
+    'Register for the next Taiqon Academy cohort — the 16-week AI-Powered Digital Marketing programme.',
   alternates: { canonical: 'https://taiqontech.com/register' },
   openGraph: {
     title: 'Register for Training | TAIQON',
     description: 'Reserve a place in the next live cohort.',
     url: 'https://taiqontech.com/register',
+    images: [ogImage],
   },
 }
 
@@ -48,9 +50,9 @@ export default async function RegisterPage({
         }
         meta={[
           { label: 'Cohort size', value: 'Small, live groups' },
-          { label: 'Formats', value: 'Online · Dubai · Kerala' },
+          { label: 'Formats', value: 'Online · Dubai · Trivandrum, Kerala' },
           { label: 'Intakes', value: 'Rolling' },
-          { label: 'Programmes', value: `${programmes.length} tracks` },
+          { label: 'Programme', value: 'AI-Powered Digital Marketing' },
         ]}
       />
 

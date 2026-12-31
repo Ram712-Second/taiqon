@@ -5,7 +5,23 @@
   phoneHref: 'tel:+971567617499',
   whatsapp: 'https://wa.me/971567617499',
   location: 'Dubai, UAE',
-  locations: ['Dubai, UAE', 'Kerala, India'],
+  locations: ['Dubai, UAE', 'Trivandrum, Kerala, India'],
+  offices: [
+    {
+      label: 'Dubai, UAE (Headquarters)',
+      org: '',
+      addressLines: [] as string[],
+      phone: '+971 56 761 7499',
+      phoneHref: 'tel:+971567617499',
+    },
+    {
+      label: 'India (Branch)',
+      org: 'Taiqon Technologies Pvt Ltd',
+      addressLines: ['2nd Floor, Ambalamukku', 'Thiruvananthapuram, Keralam 695003'],
+      phone: '+91 97469 12881',
+      phoneHref: 'tel:+919746912881',
+    },
+  ],
   founded: 2023,
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/' },
@@ -17,6 +33,7 @@
 
 export const nav = [
   { label: 'Services', href: '/services' },
+  { label: 'Cybersecurity', href: '/services#cybersecurity' },
   { label: 'Training', href: '/training' },
   { label: 'Company', href: '/about' },
   { label: 'Insights', href: '/blog' },
@@ -36,12 +53,62 @@ export type Capability = {
 
 export const capabilities: Capability[] = [
   {
-    slug: 'ai-engineering',
+    slug: 'digital-growth',
     number: '01',
-    title: 'AI Engineering',
-    short: 'LLM applications, retrieval, agents and evaluation — built for production.',
+    title: 'AI-Powered Digital Marketing',
+    short:
+      'AI-assisted technical SEO, content and performance marketing that reports on pipeline.',
     description:
-      'We build AI systems where the output has to be right, traceable and affordable to run. That means retrieval over your own data, evaluation before launch, guardrails, observability and a clear fallback path when a model is unavailable.',
+      'Growth work that connects to the product. We fix the technical foundation, use AI to speed up content and campaign workflows, run measured acquisition experiments and report on pipeline rather than vanity metrics.',
+    deliverables: [
+      'Technical SEO audits and implementation',
+      'AI-assisted content strategy and editorial production',
+      'Paid acquisition and landing page experiments',
+      'Analytics, attribution and conversion tracking',
+      'Brand positioning and launch campaigns',
+    ],
+    stack: ['Technical SEO', 'GA4', 'Search Console', 'Paid Social', 'CRO'],
+    href: '/services#digital-growth',
+  },
+  {
+    slug: 'web-mobile',
+    number: '02',
+    title: 'Web & Mobile Development',
+    short: 'Websites, web applications and mobile apps from prototype to production.',
+    description:
+      'From a validated prototype to a live product, we own the full build: architecture, interface, APIs, testing, deployment and handover. You get code you own, documentation your team can use and a release process that does not depend on us.',
+    deliverables: [
+      'Websites, web applications and customer portals',
+      'Mobile apps for iOS and Android',
+      'APIs, integrations and backend services',
+      'Design systems and accessible front ends',
+      'CI/CD, automated testing and observability',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'React Native', 'Node.js', 'PostgreSQL'],
+    href: '/services#web-mobile',
+  },
+  {
+    slug: 'cybersecurity',
+    number: '03',
+    title: 'Cybersecurity (VAPT)',
+    short: 'Vulnerability assessment, penetration testing and web application security.',
+    description:
+      'We test web applications and infrastructure the way attackers do: a scoped vulnerability assessment, hands-on penetration testing and a web application security review. You get findings ranked by real risk and a remediation report your engineers can act on.',
+    deliverables: [
+      'Vulnerability assessment',
+      'Penetration testing',
+      'Web application security',
+    ],
+    stack: ['VAPT', 'OWASP', 'Burp Suite', 'Nmap'],
+    href: '/services#cybersecurity',
+  },
+  {
+    slug: 'ai-engineering',
+    number: '04',
+    title: 'AI Engineering',
+    short: 'AI assistants and task automation, built on your own data and tested before launch.',
+    description:
+      'We build AI systems that give dependable answers: assistants that use your own data, automation of repetitive tasks, and accuracy testing before launch. Each system is monitored for quality and running cost, with a safe fallback when the AI model is unavailable.',
     deliverables: [
       'LLM applications and internal copilots',
       'Retrieval-augmented generation over private data',
@@ -54,7 +121,7 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'product-engineering',
-    number: '02',
+    number: '05',
     title: 'Product & Software Engineering',
     short: 'Web platforms, SaaS products and internal tools from architecture to operations.',
     description:
@@ -71,13 +138,13 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'cloud-data',
-    number: '03',
+    number: '06',
     title: 'Cloud & Data Platforms',
-    short: 'Infrastructure, pipelines and analytics foundations that scale without surprises.',
+    short: 'Cloud setup, data pipelines and reporting that scale without surprises.',
     description:
-      'We design and run the platform underneath the product: reproducible cloud infrastructure, reliable data pipelines, sensible access controls and cost visibility. Built with infrastructure as code so environments can be recreated, audited and improved.',
+      'We set up and run the technology behind your product: a secure cloud setup, automated infrastructure, data pipelines that feed your reports, and release pipelines that ship updates safely. Because the setup is automated, it can be recreated, audited and improved — with security reviews and clear cloud costs.',
     deliverables: [
-      'Cloud architecture and landing zones',
+      'Cloud architecture and secure starting environments',
       'Infrastructure as code and environment automation',
       'Data pipelines, warehouses and reporting layers',
       'Containerisation, orchestration and release pipelines',
@@ -88,37 +155,21 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'training',
-    number: '04',
+    number: '07',
     title: 'Technology Training',
-    short: 'Cohort programmes and corporate upskilling built around real projects.',
+    short:
+      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy, plus private cohorts for teams.',
     description:
-      'Our programmes are taught by engineers who ship. Every track combines live instruction, weekly code review and a capstone that resembles real production work. Corporate cohorts are scoped to your stack, data and delivery constraints.',
+      'Through Taiqon Academy: a 16-week AI-powered Digital Marketing programme — 70% practical, from foundations to campaigns, search visibility, paid media, analytics and automation, ending with a connected marketing system and a professional portfolio. Private cohorts for businesses, schools and colleges.',
     deliverables: [
-      'Live instructor-led cohort programmes',
-      'Corporate upskilling scoped to your stack',
-      'Hands-on labs, code reviews and capstone projects',
-      'Career support and interview preparation',
-      'Online and on-site delivery across UAE and India',
+      '16-week AI-Powered Digital Marketing programme',
+      'Seven phases from foundations to automation',
+      'Practical deliverables and a final capstone portfolio',
+      'Private cohorts for businesses, schools and colleges',
+      'Online + offline delivery',
     ],
-    stack: ['AI & ML', 'Full-Stack', 'Cloud & DevOps', 'Data Science'],
+    stack: ['SEO', 'Google Ads', 'Meta Ads', 'Canva', 'Analytics', 'AI Workflows'],
     href: '/training',
-  },
-  {
-    slug: 'digital-growth',
-    number: '05',
-    title: 'Digital Growth',
-    short: 'Technical SEO, performance marketing and conversion for software businesses.',
-    description:
-      'Growth work that connects to the product. We fix the technical foundation, build content that answers real buying questions, run measured acquisition experiments and report on pipeline rather than vanity metrics.',
-    deliverables: [
-      'Technical SEO audits and implementation',
-      'Content strategy and editorial production',
-      'Paid acquisition and landing page experiments',
-      'Analytics, attribution and conversion tracking',
-      'Brand positioning and launch campaigns',
-    ],
-    stack: ['Technical SEO', 'GA4', 'Search Console', 'Paid Social', 'CRO'],
-    href: '/services#digital-growth',
   },
 ]
 
@@ -151,7 +202,7 @@ export const processSteps = [
     number: '05',
     title: 'Operate',
     summary: 'After go-live we stay accountable for reliability, improvements and handover.',
-    deliverables: ['SLOs and on-call runbooks', 'Monthly improvement plan', 'Team handover'],
+    deliverables: ['Reliability targets and incident response guides', 'Monthly improvement plan', 'Team handover'],
   },
 ]
 
@@ -215,101 +266,27 @@ export type Programme = {
 
 export const programmes: Programme[] = [
   {
-    slug: 'ai-machine-learning',
-    title: 'AI & Machine Learning',
-    level: 'All levels',
-    mode: 'Online & Dubai / Kerala',
+    slug: 'digital-marketing',
+    title: 'AI-Powered Digital Marketing',
+    level: 'Beginner → Intermediate',
+    mode: 'Online + Offline',
     summary:
-      'The full applied ML pipeline: data preparation, model training, evaluation and deploying production AI systems.',
+      'A 16-week practical programme delivered through Taiqon Academy, inside the environment of a real technology company — from marketing fundamentals to campaigns, search visibility, paid media, conversion systems, analytics and AI-powered workflows, ending with a connected marketing system and a professional portfolio.',
     modules: [
-      'Python for data science and AI',
-      'Mathematics for ML: linear algebra and statistics',
-      'Supervised and unsupervised learning',
-      'Neural networks and deep learning',
-      'Natural language processing and computer vision',
-      'Model deployment, evaluation and MLOps',
-      'Capstone: end-to-end AI system',
+      'Weeks 1–2 — Digital Marketing Foundations',
+      'Weeks 3–4 — AI for Digital Marketers',
+      'Weeks 5–6 — AI-Powered Content & Creative Marketing',
+      'Weeks 7–8 — Social Media Marketing',
+      'Weeks 9–11 — SEO & AI-Search Visibility',
+      'Weeks 12–14 — Performance Marketing',
+      'Weeks 15–16 — Website, Conversion, Analytics & Automation',
     ],
     outcomes: [
-      'Build and deploy models with PyTorch and scikit-learn',
-      'Design evaluation sets and measure real accuracy',
-      'Ship an NLP or vision application to production',
-      'Present a capstone with documented trade-offs',
+      'Digital Marketing Strategy — research, audience insights and campaign planning',
+      'Performance Campaigns — SEO, Google Ads, Meta Ads and conversion-focused marketing',
+      'Professional Portfolio — practical projects and a complete final capstone',
     ],
-    tools: ['Python', 'PyTorch', 'scikit-learn', 'Hugging Face', 'FastAPI'],
-  },
-  {
-    slug: 'full-stack-development',
-    title: 'Full-Stack Development',
-    level: 'Intermediate',
-    mode: 'Online & Dubai / Kerala',
-    summary:
-      'From modern JavaScript to a deployed SaaS application, with code review on every project.',
-    modules: [
-      'HTML, CSS and modern JavaScript',
-      'React and Next.js App Router',
-      'Node.js APIs and authentication',
-      'PostgreSQL and data modelling',
-      'REST APIs, validation and testing',
-      'Cloud deployment and CI/CD',
-      'Capstone: multi-tenant SaaS application',
-    ],
-    outcomes: [
-      'Build and deploy full-stack web applications',
-      'Work confidently with React, Next.js and TypeScript',
-      'Design relational schemas and APIs',
-      'Run a release pipeline with automated checks',
-    ],
-    tools: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Vercel'],
-  },
-  {
-    slug: 'cloud-devops',
-    title: 'Cloud Computing & DevOps',
-    level: 'All levels',
-    mode: 'Online & Dubai / Kerala',
-    summary:
-      'Cloud fundamentals, containers, infrastructure as code and the release practices used by platform teams.',
-    modules: [
-      'Cloud fundamentals across AWS, Azure and GCP',
-      'Linux and shell scripting',
-      'Docker and container delivery',
-      'Kubernetes orchestration',
-      'Infrastructure as code with Terraform',
-      'CI/CD with GitHub Actions',
-      'Security, monitoring and cost optimisation',
-      'Capstone: cloud-native architecture',
-    ],
-    outcomes: [
-      'Design and provision cloud infrastructure with Terraform',
-      'Containerise and orchestrate services on Kubernetes',
-      'Build reliable CI/CD pipelines',
-      'Prepare for associate-level cloud certifications',
-    ],
-    tools: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions'],
-  },
-  {
-    slug: 'data-science-analytics',
-    title: 'Data Science & Analytics',
-    level: 'Beginner-friendly',
-    mode: 'Online & Dubai / Kerala',
-    summary:
-      'Analytics that holds up in a business: SQL, Python, statistics, visualisation and predictive modelling.',
-    modules: [
-      'Python and Pandas for data analysis',
-      'SQL and database querying',
-      'Statistics and probability for analysts',
-      'Visualisation and dashboards',
-      'Applied machine learning for analysts',
-      'Business intelligence and reporting',
-      'Capstone: end-to-end data project',
-    ],
-    outcomes: [
-      'Clean, query and analyse real datasets with SQL and Python',
-      'Build dashboards that answer business questions',
-      'Explain model results to non-technical stakeholders',
-      'Deliver a portfolio-ready capstone project',
-    ],
-    tools: ['Python', 'Pandas', 'SQL', 'Tableau', 'scikit-learn'],
+    tools: ['SEO', 'Google Ads', 'Meta Ads', 'Analytics', 'Canva', 'AI Workflows'],
   },
 ]
 
@@ -357,18 +334,18 @@ export const jobs = [
   {
     slug: 'technology-training-specialist',
     title: 'Technology Training Specialist',
-    location: 'Remote / Kerala',
+    location: 'Remote / Trivandrum, Kerala',
     type: 'Full-time',
     description:
-      'Teach and mentor cohort programmes in AI, cloud or full-stack development, and help shape the curriculum.',
+      'Teach and mentor the Taiqon Academy digital marketing programme, and help shape the curriculum.',
     requirements: [
-      'Hands-on industry experience building or shipping software',
-      'Confidence running live technical sessions and code reviews',
-      'Ability to break down complex topics for working professionals',
-      'Experience designing labs or capstone projects',
+      'Hands-on industry experience in digital marketing',
+      'Confidence running live sessions and practical reviews',
+      'Ability to break down complex topics for students and working professionals',
+      'Experience designing practical projects or capstones',
     ],
     responsibilities: [
-      'Deliver live sessions across assigned programmes',
+      'Deliver live sessions for the digital marketing programme',
       'Review learner projects and give actionable feedback',
       'Maintain curriculum in line with industry practice',
       'Support corporate training engagements',
@@ -419,16 +396,16 @@ export const faqs = [
     category: 'Training',
     items: [
       {
-        q: 'Are the programmes live or recorded?',
-        a: 'They are live, instructor-led cohorts with weekly code reviews. Recordings are available for revision but attendance and project delivery are expected.',
+        q: 'Is the programme live or recorded?',
+        a: 'The programme is live and practical — 70% hands-on, delivered across online and classroom environments, with portfolio deliverables throughout.',
       },
       {
         q: 'Is there placement support?',
-        a: 'Graduates receive portfolio review, interview preparation and introductions to our partner network. We do not guarantee employment.',
+        a: 'The programme builds a portfolio of practical campaign work to prepare you for employment, freelancing or further study. We do not guarantee employment.',
       },
       {
         q: 'Can you run a private cohort for our company?',
-        a: 'Yes. Corporate cohorts are scoped around your stack, data and delivery constraints, and can be delivered on-site or online.',
+        a: 'Yes. Private cohorts for businesses, schools and colleges — scoped to your objectives and delivered online or on-site.',
       },
     ],
   },

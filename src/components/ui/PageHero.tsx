@@ -54,7 +54,7 @@ export default function PageHero({ index, label, title, intro, meta }: PageHeroP
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[#f7f3eb]/10 bg-[#f7f3eb]/10 md:grid-cols-4">
             {meta.map((m) => (
               <div key={m.label} className="bg-[#081713] px-5 py-4">
-                <dt className="mono-label text-[#f7f3eb]/40">{m.label}</dt>
+                <dt className="mono-label text-[#f7f3eb]/70">{m.label}</dt>
                 <dd className="mt-2 font-display text-lg font-medium text-[#f7f3eb]">{m.value}</dd>
               </div>
             ))}

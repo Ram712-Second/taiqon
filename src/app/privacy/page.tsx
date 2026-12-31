@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/app/layout'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy | TAIQON',
     description: 'How TAIQON collects, uses, and safeguards your personal data. Your privacy matters to us.',
     url: 'https://taiqontech.com/privacy',
+    images: [ogImage],
   },
 }
 
@@ -40,7 +42,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">1. Introduction</h2>
                 <p className="text-text-muted">
-                  TAIQON ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+                  TAIQON (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
                 </p>
               </section>
 
@@ -52,15 +54,21 @@ export default function PrivacyPage() {
                 </p>
                 <ul className="list-disc pl-6 text-text-muted space-y-2">
                   <li>Fill out contact forms</li>
-                  <li>Subscribe to our newsletter</li>
                   <li>Apply for job positions</li>
                   <li>Request information about our services</li>
-                  <li>Participate in training programs</li>
+                  <li>Participate in training programmes</li>
                 </ul>
+                <p className="text-text-muted mt-4">
+                  The contact and registration forms open your email application with your
+                  details pre-filled, so your information is sent directly to our email
+                  address and is not stored on this website.
+                </p>
 
                 <h3 className="font-heading text-xl font-semibold text-text-dark mb-3 mt-6">2.2 Automatically Collected Information</h3>
                 <p className="text-text-muted">
-                  When you visit our website, we may automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies installed on your device.
+                  This website does not run analytics tools or advertising trackers. The only
+                  cookie on the site is a session cookie that lets our team sign in to the
+                  admin area. Visitors do not receive tracking cookies.
                 </p>
               </section>
 
@@ -71,12 +79,9 @@ export default function PrivacyPage() {
                 </p>
                 <ul className="list-disc pl-6 text-text-muted space-y-2">
                   <li>Provide, operate, and maintain our services</li>
-                  <li>Improve, personalize, and expand our services</li>
-                  <li>Understand and analyze how you use our services</li>
-                  <li>Develop new products, services, features, and functionality</li>
-                  <li>Communicate with you for customer service, updates, and marketing purposes</li>
+                  <li>Improve our services</li>
+                  <li>Communicate with you for customer service and updates</li>
                   <li>Process job applications</li>
-                  <li>Send you newsletters and promotional materials</li>
                   <li>Prevent fraud and enhance security</li>
                 </ul>
               </section>
@@ -97,7 +102,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">5. Data Security</h2>
                 <p className="text-text-muted">
-                  We implement appropriate technical and organizational security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
+                  We implement appropriate technical and organisational security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
                 </p>
               </section>
 
@@ -117,9 +122,12 @@ export default function PrivacyPage() {
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">7. Cookies and Tracking Technologies</h2>
+                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">7. Cookies</h2>
                 <p className="text-text-muted">
-                  We use cookies and similar tracking technologies to track activity on our website and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+                  This website does not use advertising or analytics cookies. The only cookie
+                  is a session cookie that lets our team sign in to the admin area to manage
+                  blog posts. You can block or delete cookies in your browser settings at any
+                  time.
                 </p>
               </section>
 
@@ -131,7 +139,7 @@ export default function PrivacyPage() {
               </section>
 
               <section>
-                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">9. Children's Privacy</h2>
+                <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">9. Children&apos;s Privacy</h2>
                 <p className="text-text-muted">
                   Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children under 18.
                 </p>
@@ -140,7 +148,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading text-2xl font-bold text-text-dark mb-4">10. Changes to This Privacy Policy</h2>
                 <p className="text-text-muted">
-                  We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                  We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                 </p>
               </section>
 
@@ -150,8 +158,7 @@ export default function PrivacyPage() {
                   If you have any questions about this Privacy Policy, please contact us at:
                 </p>
                 <p className="text-text-muted mt-4">
-                  Email: info@taiqontech.com<br />
-                  Address: [Your Business Address]
+                  Email: info@taiqontech.com
                 </p>
               </section>
             </div>
