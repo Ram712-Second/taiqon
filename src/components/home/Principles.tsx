@@ -6,46 +6,49 @@ import { principles } from '@/content/site'
 export default function Principles() {
   return (
     <section
-      className="relative overflow-hidden border-b border-line text-ink"
+      className="relative border-b border-line text-ink"
       style={{
         background:
           'radial-gradient(46% 58% at 88% 6%, rgba(62,230,196,0.13) 0%, rgba(251,247,239,0) 64%), radial-gradient(40% 52% at 4% 96%, rgba(244,201,93,0.14) 0%, rgba(251,247,239,0) 70%), linear-gradient(180deg, #fdfaf3 0%, #faf5ea 100%)',
       }}
     >
-      {/* Blueprint grid — quiet texture so the cream section isn't flat */}
+      {/* Decorative layers live in their own clipping wrapper — keeping overflow off the
+          section itself so the sticky left column can pin while the principles scroll */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(27,33,27,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,33,27,0.05) 1px, transparent 1px)',
-          backgroundSize: '76px 76px',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 85% 85% at 66% 42%, black 12%, transparent 100%)',
-          maskImage: 'radial-gradient(ellipse 85% 85% at 66% 42%, black 12%, transparent 100%)',
-        }}
-      />
-
-      {/* Faint skyline watermark along the bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] opacity-[0.1]"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <Image
-          src="/dubai-skyline.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-bottom"
-          style={{ filter: 'grayscale(1) contrast(1.25)' }}
-        />
+        {/* Blueprint grid — quiet texture so the cream section isn't flat */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-70"
           style={{
-            background:
-              'linear-gradient(180deg, #faf5ea 0%, rgba(250,245,234,0.35) 48%, rgba(250,245,234,0.55) 100%)',
+            backgroundImage:
+              'linear-gradient(to right, rgba(27,33,27,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,33,27,0.05) 1px, transparent 1px)',
+            backgroundSize: '76px 76px',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 85% 85% at 66% 42%, black 12%, transparent 100%)',
+            maskImage: 'radial-gradient(ellipse 85% 85% at 66% 42%, black 12%, transparent 100%)',
           }}
         />
+
+        {/* Faint skyline watermark along the bottom */}
+        <div className="absolute inset-x-0 bottom-0 h-[58%] opacity-[0.1]">
+          <Image
+            src="/dubai-skyline.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-bottom"
+            style={{ filter: 'grayscale(1) contrast(1.25)' }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, #faf5ea 0%, rgba(250,245,234,0.35) 48%, rgba(250,245,234,0.55) 100%)',
+            }}
+          />
+        </div>
       </div>
 
       <Container className="relative z-10 py-20 md:py-28">
