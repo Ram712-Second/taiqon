@@ -1,98 +1,142 @@
 import type { Metadata } from 'next'
 import { ogImage } from '@/app/layout'
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/Container'
 import PageHero from '@/components/ui/PageHero'
-import SectionHeader from '@/components/ui/SectionHeader'
 import Reveal from '@/components/ui/Reveal'
 import CtaBand from '@/components/CtaBand'
-import { programmes, site } from '@/content/site'
+import { TAIQON_ACADEMY_URL, trainingAreas } from '@/content/site'
+
+const ACADEMY_LINK = `${TAIQON_ACADEMY_URL}/?utm_source=taiqontech&utm_medium=training`
 
 export const metadata: Metadata = {
-  title: 'Training',
+  title: 'Taiqon Academy — Training',
   description:
-    'Taiqon Academy delivers a 16-week AI-powered Digital Marketing programme — 70% practical, portfolio-focused, online + offline, with private cohorts for teams and institutions.',
+    'Taiqon Academy is the training arm of TAIQON. Practical programmes in software, digital marketing, artificial intelligence and entrepreneurship — details and enrolment at taiqonacademy.com.',
   alternates: { canonical: 'https://taiqontech.com/training' },
   openGraph: {
-    title: 'Technology Training | TAIQON',
+    title: 'Taiqon Academy — Training | TAIQON',
     description:
-      'A 16-week AI-powered Digital Marketing programme through Taiqon Academy — practical, portfolio-focused, online + offline.',
+      'Practical programmes in software, digital marketing, artificial intelligence and entrepreneurship through Taiqon Academy.',
     url: 'https://taiqontech.com/training',
     images: [ogImage],
   },
 }
 
-const segments = [
+const academyJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': 'https://taiqontech.com/training#academy',
+      name: 'Taiqon Academy',
+      url: TAIQON_ACADEMY_URL,
+      sameAs: [TAIQON_ACADEMY_URL],
+      description:
+        'Practical, portfolio-focused training in software, digital marketing, artificial intelligence and entrepreneurship.',
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'TAIQON',
+        '@id': 'https://taiqontech.com/#organization',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taiqontech.com/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Training',
+          item: 'https://taiqontech.com/training',
+        },
+      ],
+    },
+  ],
+}
+
+const audiences = [
   {
     number: '01',
-    title: 'Students',
-    body: 'Ages 17–25, building a career from scratch.',
+    title: 'Everyone',
+    body: 'Start with AI for Everyone or Digital Marketing — no technical background needed.',
   },
   {
     number: '02',
-    title: 'Working Professionals',
-    body: 'Already employed, moving faster with AI.',
+    title: 'Working professionals',
+    body: 'Apply AI to daily work with Practical AI and Digital Marketing.',
   },
   {
     number: '03',
-    title: 'Educators',
-    body: 'Schools and colleges building AI literacy.',
+    title: 'Engineers & builders',
+    body: 'Build and ship with Vibe Coding and AI for Engineers.',
   },
   {
     number: '04',
-    title: 'Businesses',
-    body: 'Teams that need AI adoption to stick.',
+    title: 'Founders & teams',
+    body: 'Launch with Entrepreneurship, or scope a private cohort for your organisation.',
   },
 ]
 
 export default function TrainingPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(academyJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="03"
         label="Training"
         title={
           <>
-            Learn digital marketing.
+            Practical skills.
             <br />
-            Powered by <span className="text-teal-dark">AI.</span>
+            Built for the <span className="text-teal-dark">AI era.</span>
           </>
         }
         intro={
           <div>
             <p>
-              Taiqon Academy&apos;s flagship programme: a 16-week practical journey
-              through the environment of a real technology company, where strategy,
-              AI, campaigns and real-world execution come together.
+              Taiqon Academy is the training arm of TAIQON. Practical programmes in
+              software, digital marketing, artificial intelligence and entrepreneurship —
+              for everyone, whether you&apos;re starting out, switching careers, leading a
+              team or building a business. Taught by engineers and practitioners who ship,
+              online and on-site.
             </p>
-            <a
-              href="https://taiqonacademy.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-light mt-7"
-            >
-              Visit Taiqon Academy
-              <ArrowUpRight size={16} strokeWidth={1.75} />
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={ACADEMY_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+              >
+                Visit Taiqon Academy
+                <ArrowUpRight size={16} strokeWidth={1.75} />
+              </a>
+              <Link href="/contact" className="btn btn-outline-light">
+                Discuss a cohort
+              </Link>
+            </div>
           </div>
         }
         meta={[
-          { label: 'Programme', value: 'AI-Powered Digital Marketing' },
-          { label: 'Duration', value: '16 weeks · 4 days / week' },
-          { label: 'Format', value: 'Online + Offline' },
-          { label: 'Split', value: '70% practical · ~128 guided hours' },
+          { label: 'Programmes', value: 'Software · Marketing · AI · Entrepreneurship' },
+          { label: 'Delivery', value: 'Online + Offline' },
+          { label: 'Approach', value: 'Practical · portfolio-based' },
+          { label: 'Enrolment', value: 'taiqonacademy.com' },
         ]}
       />
 
-      {/* Who it&apos;s for */}
+      {/* Who it's for */}
       <section className="border-b border-line bg-cream">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {segments.map((s, i) => (
+            {audiences.map((s, i) => (
               <div
                 key={s.number}
                 className={`flex flex-col gap-2 border-line py-5 sm:px-5 ${
@@ -108,123 +152,137 @@ export default function TrainingPage() {
         </Container>
       </section>
 
-      {programmes.map((p, i) => (
-        <section
-          key={p.slug}
-          id={p.slug}
-          className={`section-pad scroll-mt-16 border-b border-line ${
-            i % 2 === 1 ? 'bg-mist' : 'bg-cream'
-          }`}
-        >
-          <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
-                <div className="lg:sticky lg:top-28">
-                  <div className="flex items-center gap-3">
-                    <span className="mono-label text-teal-dark">0{i + 1}</span>
-                    <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
-                    <span className="mono-label text-ink-mute">Programme</span>
-                  </div>
-                  <h2 className="display-lg mt-6 text-ink">{p.title}</h2>
-                  <p className="mt-6 max-w-md text-[17px] leading-[1.7] text-ink-soft">
-                    {p.summary}
+      {/* Programme areas — information only; details & enrolment live on taiqonacademy.com */}
+      <section
+        id="programmes"
+        className="relative section-pad scroll-mt-16 border-b border-line bg-mist"
+      >
+        {/* Legacy anchor kept so older links still land on the programmes area */}
+        <span id="digital-marketing" className="absolute top-0" aria-hidden="true" />
+
+        <Container>
+          <Reveal>
+            <div className="border-t border-ink/15 pt-5">
+              <div className="flex items-center gap-3">
+                <span className="mono-label text-ember">01</span>
+                <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
+                <span className="mono-label text-ink-mute">Programme areas</span>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+                <h2 className="font-display font-semibold leading-[0.95] tracking-[-0.045em] text-ink text-[clamp(2.4rem,5.2vw,4.5rem)] lg:col-span-7">
+                  Practical programmes.
+                  <br />
+                  <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
+                    Built for everyone.
+                  </span>
+                </h2>
+
+                <div className="flex flex-col justify-end gap-5 lg:col-span-5 lg:pb-1">
+                  <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
+                    Programme details, dates and enrolment are handled on Taiqon
+                    Academy&apos;s website. Explore the programme areas below, then
+                    continue there to apply.
                   </p>
+                  <a
+                    href={ACADEMY_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-arrow self-start"
+                  >
+                    Browse programmes on Taiqon Academy
+                    <ArrowUpRight size={15} strokeWidth={1.75} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
 
-                  <dl className="mt-8 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-line bg-line">
-                    <div className="bg-cream px-4 py-3.5">
-                      <dt className="mono-label text-ink-mute">Level</dt>
-                      <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.level}</dd>
-                    </div>
-                    <div className="bg-cream px-4 py-3.5">
-                      <dt className="mono-label text-ink-mute">Format</dt>
-                      <dd className="mt-1.5 text-[14px] font-medium text-ink">{p.mode}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-5 flex max-w-md flex-wrap gap-x-3 gap-y-1.5">
-                    {p.tools.map((t) => (
-                      <span key={t} className="mono-label text-[10px] text-ink-mute">
-                        {t}
-                      </span>
-                    ))}
+          <div className="mt-14 border-t border-ink/15 md:mt-20">
+            {trainingAreas.map((area, i) => (
+              <Reveal key={area.id} delay={i * 0.04} y={12}>
+                <div
+                  id={area.id}
+                  className="grid scroll-mt-24 grid-cols-1 gap-8 border-b border-ink/12 py-9 md:grid-cols-12 md:gap-10 md:py-11"
+                >
+                  <div className="md:col-span-4">
+                    <p className="mono-label text-teal-dark">
+                      {String(i + 1).padStart(2, '0')} — Programme area
+                    </p>
+                    <h3 className="mt-4 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-[2.35rem]">
+                      {area.name}
+                    </h3>
+                    <p className="mt-3 max-w-xs text-[15px] leading-[1.7] text-ink-soft">
+                      {area.tagline}
+                    </p>
                   </div>
 
-                  <div className="mt-8">
-                    <Link href={`/register?programme=${p.slug}`} className="link-arrow">
-                      Register for this programme
-                      <ArrowUpRight size={15} strokeWidth={1.75} />
-                    </Link>
-                  </div>
-                  <div className="mt-4">
+                  <div className="md:col-span-8">
+                    <ul>
+                      {area.programmes.map((prog, idx) => (
+                        <li
+                          key={prog.name}
+                          className={`border-b border-ink/12 py-5 ${
+                            idx === 0 ? 'pt-0' : ''
+                          } ${idx === area.programmes.length - 1 ? 'border-b-0 pb-0' : ''}`}
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                            <h4 className="font-display text-[1.3rem] font-semibold tracking-[-0.025em] text-ink md:text-[1.45rem]">
+                              {prog.name}
+                            </h4>
+                            <span className="mono-label text-[9px] text-ink-mute">
+                              {prog.audience}
+                            </span>
+                          </div>
+                          <p className="mt-2 max-w-2xl text-[14.5px] leading-[1.7] text-ink-soft">
+                            {prog.blurb}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+
                     <a
-                      href="https://taiqonacademy.com/curriculum/"
+                      href={ACADEMY_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-arrow"
+                      className="link-arrow mt-5"
                     >
-                      Explore the full curriculum
-                      <ArrowUpRight size={15} strokeWidth={1.75} />
+                      Details on Taiqon Academy
+                      <ArrowUpRight size={14} strokeWidth={1.75} />
                     </a>
                   </div>
                 </div>
-              </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-              <div className="lg:col-span-7">
-                <Reveal>
-                  <p className="mono-label text-ink-mute">Curriculum</p>
-                  <ol className="mt-5 border-t border-line">
-                    {p.modules.map((m, idx) => (
-                      <li
-                        key={m}
-                        className="grid grid-cols-[32px_1fr] items-baseline gap-4 border-b border-line py-4 md:grid-cols-[44px_1fr]"
-                      >
-                        <span className="mono-label text-[10px] text-ink-mute">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-[15.5px] font-medium leading-snug text-ink">{m}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </Reveal>
-
-                <Reveal delay={0.08} className="mt-8">
-                  <p className="mono-label text-ink-mute">What you leave with</p>
-                  <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {p.outcomes.map((o) => (
-                      <li key={o} className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-ink-soft">
-                        <Check size={15} strokeWidth={1.75} className="mt-1 shrink-0 text-teal" />
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
-            </div>
-          </Container>
-        </section>
-      ))}
-
-      {/* Corporate training */}
+      {/* Corporate training — scoped and sold through TAIQON */}
       <section className="grain relative overflow-hidden bg-navy py-20 text-white md:py-28">
         <Container className="relative z-10">
-          <SectionHeader
-            index="04"
-            label="Corporate cohorts"
-            dark
-            title={
-              <>
+          <div className="border-t border-white/15 pt-5">
+            <div className="flex items-center gap-3">
+              <span className="mono-label text-[#f4c95d]">02</span>
+              <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+              <span className="mono-label text-white/55">Corporate cohorts</span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+              <h2 className="display-lg text-white lg:col-span-6">
                 Upskill a team,
                 <br />
-                not just an individual.
-              </>
-            }
-            intro={
-              <p>
-                Private cohorts for businesses, schools and colleges — built around
-                practical projects and deliverables, delivered online or on-site.
-              </p>
-            }
-          />
+                not just an <span className="font-serif font-normal italic text-signal">individual.</span>
+              </h2>
+              <div className="lg:col-span-6 lg:self-end">
+                <p className="max-w-xl text-[16px] leading-[1.75] text-white/70">
+                  Private cohorts for businesses, schools and colleges — scoped to your
+                  team, tools and objectives. Delivered online or on-site, with practical
+                  projects and deliverables built on your real workflows.
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div className="mt-12 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:gap-12">
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -234,7 +292,10 @@ export default function TrainingPage() {
                 'AI literacy and AI-powered workflows for teams',
                 'Online or on-site delivery',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-white/75">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-white/75"
+                >
                   <span className="mt-2 h-1 w-1 shrink-0 bg-signal" aria-hidden="true" />
                   {item}
                 </li>
@@ -242,19 +303,24 @@ export default function TrainingPage() {
             </ul>
 
             <div className="lg:col-span-5">
-              <p className="max-w-md text-[15px] leading-[1.7] text-white/65">
-                Cohorts are scheduled around your team&apos;s calendar, for groups of any size.
-                Share your objectives and we will outline a programme.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-2 flex flex-wrap items-center gap-3">
                 <Link href="/contact" className="btn btn-light">
                   Discuss a cohort
                   <ArrowUpRight size={16} strokeWidth={1.75} />
                 </Link>
-                <a href={`mailto:${site.email}`} className="text-[13.5px] text-white/70 underline underline-offset-4 hover:text-white">
-                  {site.email}
-                </a>
               </div>
+              <p className="mt-6 max-w-sm text-[14px] leading-[1.7] text-white/60">
+                Individual enrolment and programme details are handled at{' '}
+                <a
+                  href={ACADEMY_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/85 underline underline-offset-4 hover:text-white"
+                >
+                  taiqonacademy.com
+                </a>
+                .
+              </p>
             </div>
           </div>
         </Container>

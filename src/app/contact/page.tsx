@@ -11,7 +11,7 @@ import { site } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Talk to TAIQON about software, security, AI systems, cloud platforms or training. Based in Dubai, UAE with a branch in Trivandrum, Kerala.',
+    'Talk to TAIQON about software, security, AI systems, cloud platforms or training. Based in Dubai, UAE with a branch in Thiruvananthapuram, Kerala.',
   alternates: { canonical: 'https://taiqontech.com/contact' },
   openGraph: {
     title: 'Contact TAIQON',
@@ -52,9 +52,35 @@ const channels = [
   },
 ]
 
+const contactJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': 'https://taiqontech.com/contact#page',
+      url: 'https://taiqontech.com/contact',
+      name: 'Contact TAIQON',
+      description:
+        'Talk to TAIQON about software development, cybersecurity, AI-powered digital marketing, cloud platforms or training.',
+      mainEntity: { '@id': 'https://taiqontech.com/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taiqontech.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://taiqontech.com/contact' },
+      ],
+    },
+  ],
+}
+
 export default function ContactPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       <Navbar />
       <PageHero
         index="05"

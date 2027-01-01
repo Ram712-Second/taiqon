@@ -17,12 +17,12 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'TAIQON — Software, Security & Digital Growth in Dubai',
   description:
-    'TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
+    'TAIQON is an engineering company in Dubai and Thiruvananthapuram, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
   alternates: { canonical: 'https://taiqontech.com' },
   openGraph: {
     title: 'TAIQON — Software, Security & Digital Growth in Dubai',
     description:
-      'AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms from Dubai and Trivandrum, Kerala.',
+      'AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms from Dubai and Thiruvananthapuram, Kerala.',
     url: 'https://taiqontech.com',
     images: [ogImage],
     siteName: 'TAIQON',
@@ -68,7 +68,7 @@ const jsonLd = {
             '@type': 'PostalAddress',
             streetAddress: '2nd Floor, Ambalamukku',
             addressLocality: 'Thiruvananthapuram',
-            addressRegion: 'Keralam',
+            addressRegion: 'Kerala',
             postalCode: '695003',
             addressCountry: 'IN',
           },
@@ -85,13 +85,12 @@ const jsonLd = {
         '@type': 'OfferCatalog',
         name: 'TAIQON Services',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI-Powered Digital Marketing' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web & Mobile Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Software Development' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cybersecurity (VAPT)' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI-Powered Digital Marketing' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Engineering' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Product & Software Engineering' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cloud & Data Platforms' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technology Training' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Taiqon Academy — Training' } },
         ],
       },
     },
@@ -103,7 +102,7 @@ const jsonLd = {
       image: 'https://taiqontech.com/logo.png',
       telephone: '+971567617499',
       description:
-        'Dubai and Trivandrum (Kerala) based engineering company specialising in AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI systems, cloud platforms and technology training.',
+        'Dubai and Thiruvananthapuram (Kerala) based engineering company specialising in AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI systems, cloud platforms and technology training.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Dubai',

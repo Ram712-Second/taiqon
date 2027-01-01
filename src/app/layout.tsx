@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | TAIQON',
   },
   description:
-    'TAIQON is an engineering company in Dubai and Trivandrum, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
+    'TAIQON is an engineering company in Dubai and Thiruvananthapuram, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
   keywords: [
     'software engineering Dubai',
     'AI development UAE',

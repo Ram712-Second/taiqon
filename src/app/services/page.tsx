@@ -14,12 +14,12 @@ import { capabilities, engagements, processSteps } from '@/content/site'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'AI-powered digital marketing, web and mobile development, cybersecurity including VAPT, AI engineering, cloud and data platforms from TAIQON in Dubai and Trivandrum, Kerala.',
+    'AI-powered digital marketing, software development, cybersecurity including VAPT, AI engineering, cloud and data platforms from TAIQON in Dubai and Thiruvananthapuram, Kerala.',
   alternates: { canonical: 'https://taiqontech.com/services' },
   openGraph: {
     title: 'Services | TAIQON',
     description:
-      'AI engineering, product and software engineering, cloud and data platforms, and digital growth from Dubai.',
+      'Software development, cybersecurity (VAPT), AI-powered digital marketing, AI engineering, cloud and data platforms from Dubai and Thiruvananthapuram.',
     url: 'https://taiqontech.com/services',
     images: [ogImage],
   },
@@ -28,22 +28,20 @@ export const metadata: Metadata = {
 const serviceDetails = capabilities
   .filter((c) =>
     [
-      'digital-growth',
-      'web-mobile',
+      'software-development',
       'cybersecurity',
+      'digital-growth',
       'ai-engineering',
-      'product-engineering',
       'cloud-data',
     ].includes(c.slug)
   )
   .map((c, i) => ({ ...c, number: String(i + 1).padStart(2, '0') }))
 
 const relatedReading: Record<string, { label: string; href: string }> = {
-  'digital-growth': { label: 'Read: engineering notes', href: '/blog' },
-  'web-mobile': { label: 'Read: engineering notes', href: '/blog' },
+  'software-development': { label: 'Read: engineering notes', href: '/blog' },
   cybersecurity: { label: 'Read: engineering notes', href: '/blog' },
+  'digital-growth': { label: 'Read: engineering notes', href: '/blog' },
   'ai-engineering': { label: 'Read: engineering notes', href: '/blog' },
-  'product-engineering': { label: 'Read: engineering notes', href: '/blog' },
   'cloud-data': { label: 'Read: engineering notes', href: '/blog' },
 }
 
@@ -78,6 +76,19 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taiqontech.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://taiqontech.com/services' },
+            ],
+          }),
+        }}
+      />
       <Navbar />
       <PageHero
         index="01"
@@ -98,7 +109,7 @@ export default function ServicesPage() {
         }
         meta={[
           { label: 'Disciplines', value: 'Marketing · Web · Security · AI · Cloud' },
-          { label: 'Delivery', value: 'Dubai · Trivandrum, Kerala · Remote' },
+          { label: 'Delivery', value: 'Dubai · Thiruvananthapuram · Remote' },
           { label: 'First step', value: 'Discovery sprint' },
           { label: 'Engagement', value: 'Fixed-scope or embedded' },
         ]}
@@ -130,10 +141,17 @@ export default function ServicesPage() {
         <section
           key={c.slug}
           id={c.slug}
-          className={`section-pad scroll-mt-16 border-b border-line ${
+          className={`relative section-pad scroll-mt-16 border-b border-line ${
             i % 2 === 1 ? 'bg-mist' : 'bg-cream'
           }`}
         >
+          {/* Legacy anchors kept so older links still land on Software Development */}
+          {c.slug === 'software-development' && (
+            <>
+              <span id="web-mobile" className="absolute top-0" aria-hidden="true" />
+              <span id="product-engineering" className="absolute top-0" aria-hidden="true" />
+            </>
+          )}
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
