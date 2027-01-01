@@ -59,16 +59,11 @@ export default function PrivacyPage() {
                   <li>Participate in training programmes</li>
                 </ul>
                 <p className="text-text-muted mt-4">
-                  The contact and registration forms open your email application with your
-                  details pre-filled, so your information is sent directly to our email
-                  address and is not stored on this website.
-                </p>
-
-                <h3 className="font-heading text-xl font-semibold text-text-dark mb-3 mt-6">2.2 Automatically Collected Information</h3>
-                <p className="text-text-muted">
-                  This website does not run analytics tools or advertising trackers. The only
-                  cookie on the site is a session cookie that lets our team sign in to the
-                  admin area. Visitors do not receive tracking cookies.
+                  When you submit the contact form, your enquiry is processed by
+                  Web3Forms, a third-party form service, which emails it to us. The
+                  training registration form opens your email application with your
+                  details pre-filled, so those details are sent directly from your
+                  email address.
                 </p>
               </section>
 
