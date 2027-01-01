@@ -29,7 +29,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="mono-label mt-6 text-ink-mute">
-              Last updated: March 4, 2026
+              Last updated: January 1, 2027
             </p>
           </div>
         </Container>
@@ -60,10 +60,10 @@ export default function PrivacyPage() {
                 </ul>
                 <p className="text-text-muted mt-4">
                   When you submit the contact form, your enquiry is processed by
-                  Web3Forms, a third-party form service, which emails it to us. The
-                  training registration form opens your email application with your
-                  details pre-filled, so those details are sent directly from your
-                  email address.
+                  Web3Forms, a third-party form service, which emails it to us,
+                  and is also stored in Google Sheets. The training registration
+                  form opens your email application with your details pre-filled,
+                  so those details are sent directly from your email address.
                 </p>
               </section>
 

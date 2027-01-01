@@ -77,44 +77,76 @@ export default function ContactForm() {
     }
 
     // Honeypot: submissions that fill the hidden botcheck field are dropped
-    // without ever reaching Web3Forms.
+    // without ever reaching Web3Forms or our Google Sheet.
     if (botcheck) {
       setSubmitted(true)
       return
     }
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
-    if (!accessKey) {
+    const sheetUrl = process.env.NEXT_PUBLIC_SHEET_URL
+    if (!accessKey && !sheetUrl) {
       setFailed(true)
       return
     }
 
     setSending(true)
     setFailed(false)
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Project enquiry — ${form.service || 'General'}`,
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          company: form.company,
-          service: form.service,
-          budget: form.budget,
-          message: form.message,
-        }),
-      })
-      const data = (await res.json().catch(() => null)) as { success?: boolean } | null
-      if (res.ok && data?.success) setSubmitted(true)
-      else setFailed(true)
-    } catch {
-      setFailed(true)
-    } finally {
-      setSending(false)
+
+    // Each destination is delivered to independently: a failure — or a missing
+    // key — on one side never stops the other. The enquiry counts as sent when
+    // at least one destination confirms.
+    const sendToWeb3Forms = async (): Promise<boolean> => {
+      if (!accessKey) return false
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Project enquiry — ${form.service || 'General'}`,
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            company: form.company,
+            service: form.service,
+            budget: form.budget,
+            message: form.message,
+          }),
+        })
+        const data = (await res.json().catch(() => null)) as { success?: boolean } | null
+        return Boolean(res.ok && data?.success)
+      } catch {
+        return false
+      }
     }
+
+    const sendToSheet = async (): Promise<boolean> => {
+      if (!sheetUrl) return false
+      try {
+        const res = await fetch(sheetUrl, {
+          method: 'POST',
+          body: new URLSearchParams({
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            company: form.company,
+            service: form.service,
+            budget: form.budget,
+            message: form.message,
+            botcheck: botcheck ? 'on' : '',
+          }),
+        })
+        return res.ok
+      } catch {
+        return false
+      }
+    }
+
+    const [web3formsOk, sheetOk] = await Promise.all([sendToWeb3Forms(), sendToSheet()])
+    if (web3formsOk || sheetOk) setSubmitted(true)
+    else setFailed(true)
+    setSending(false)
   }
 
   if (submitted) {
