@@ -3,9 +3,8 @@
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import TiptapImage from '@tiptap/extension-image'
+import { ArrowLeft, ImagePlus, Loader2, Upload } from 'lucide-react'
+import RichTextEditor from '@/components/admin/RichTextEditor'
 import { CATEGORIES } from '@/lib/posts'
 
 type ExistingPost = {
@@ -19,20 +18,10 @@ type ExistingPost = {
   featured: boolean
 }
 
-function ToolbarButton({ label, active, onClick, title }: { label: string; active?: boolean; onClick: () => void; title: string }) {
-  return (
-    <button
-      type="button"
-      title={title}
-      onClick={onClick}
-      className={`min-w-9 rounded-lg px-2.5 py-1.5 text-sm font-semibold transition ${
-        active ? 'bg-teal text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-      }`}
-    >
-      {label}
-    </button>
-  )
-}
+const inputClass =
+  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-teal focus:shadow-[0_0_0_4px_rgba(15,157,140,0.10)]'
+
+const labelClass = 'mb-1.5 block text-[13px] font-medium text-slate-700'
 
 export default function PostEditor({ post }: { post?: ExistingPost }) {
   const router = useRouter()
@@ -41,22 +30,11 @@ export default function PostEditor({ post }: { post?: ExistingPost }) {
   const [author, setAuthor] = useState(post?.author ?? 'TAIQON Team')
   const [imageUrl, setImageUrl] = useState(post?.imageUrl ?? '')
   const [featured, setFeatured] = useState(post?.featured ?? false)
+  const [content, setContent] = useState(post?.content ?? '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [uploading, setUploading] = useState<'featured' | 'inline' | null>(null)
+  const [uploading, setUploading] = useState(false)
   const featuredFileRef = useRef<HTMLInputElement>(null)
-  const inlineFileRef = useRef<HTMLInputElement>(null)
-
-  const editor = useEditor({
-    extensions: [StarterKit, TiptapImage],
-    content: post?.content ?? '<p></p>',
-    immediatelyRender: false,
-    editorProps: {
-      attributes: {
-        class: 'prose prose-lg max-w-none min-h-72 focus:outline-none px-4 py-3',
-      },
-    },
-  })
 
   async function uploadImage(file: File): Promise<string | null> {
     if (!file.type.startsWith('image/')) {
@@ -76,28 +54,20 @@ export default function PostEditor({ post }: { post?: ExistingPost }) {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
-    setUploading('featured')
+    setUploading(true)
     setError('')
     const url = await uploadImage(file)
-    setUploading(null)
+    setUploading(false)
     if (url) setImageUrl(url)
-  }
-
-  async function onInlineFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (!file) return
-    setUploading('inline')
-    setError('')
-    const url = await uploadImage(file)
-    setUploading(null)
-    if (url) editor?.chain().focus().setImage({ src: url }).run()
   }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const content = editor?.getHTML() ?? ''
-    if (!title.trim() || !content.replace(/<[^>]+>/g, '').trim()) {
+    const plain = content
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .trim()
+    if (!title.trim() || !plain) {
       setError('Title and content are required.')
       return
     }
@@ -120,106 +90,189 @@ export default function PostEditor({ post }: { post?: ExistingPost }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto max-w-3xl px-4 py-10">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="font-heading text-3xl font-bold text-teal-dark">{post ? 'Edit Post' : 'New Post'}</h1>
-        <Link href="/admin" className="text-sm font-semibold text-slate-500 hover:text-slate-800">← Back to posts</Link>
-      </div>
-
-      <div className="space-y-5 rounded-2xl bg-white p-6 shadow-sm">
+    <form onSubmit={onSubmit} className="mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      {/* Page header */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Title</label>
-          <input
-            value={title}
-            onChange={e => setTitle(e.target.value)}
-            required
-            placeholder="Post title — the URL slug is generated from this"
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
-          />
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:text-slate-900"
+          >
+            <ArrowLeft size={15} strokeWidth={2} />
+            Back to posts
+          </Link>
+          <h1 className="mt-3 font-heading text-3xl font-bold tracking-[-0.02em] text-slate-900">
+            {post ? 'Edit post' : 'New post'}
+          </h1>
         </div>
-
-        <div className="grid gap-5 sm:grid-cols-3">
-          <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Category</label>
-            <select
-              value={category}
-              onChange={e => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-teal focus:outline-none"
-            >
-              {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Author</label>
-            <input
-              value={author}
-              onChange={e => setAuthor(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Featured image</label>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={uploading === 'featured'}
-                onClick={() => featuredFileRef.current?.click()}
-                className="shrink-0 rounded-xl border border-slate-300 px-3 py-3 text-xs font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-60"
-              >
-                {uploading === 'featured' ? 'Uploading…' : '⬆ Upload'}
-              </button>
-              <input
-                value={imageUrl}
-                onChange={e => setImageUrl(e.target.value)}
-                placeholder="…or paste an image URL"
-                className="w-full rounded-xl border border-slate-300 px-3 py-3 text-xs focus:border-teal focus:outline-none"
-              />
-            </div>
-            <input ref={featuredFileRef} type="file" accept="image/*" hidden onChange={onFeaturedFile} />
-            {imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={imageUrl} alt="Featured preview" className="mt-2 h-24 w-full rounded-lg object-cover" />
-            )}
-          </div>
-        </div>
-
-        <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-          <input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)} className="size-4 accent-teal" />
-          Featured (shown as the large card on the blog listing)
-        </label>
-
-        <div>
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Content</label>
-          <div className="mb-1.5 flex flex-wrap gap-1.5">
-            <ToolbarButton title="Heading 2" label="H2" active={editor?.isActive('heading', { level: 2 })} onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()} />
-            <ToolbarButton title="Heading 3" label="H3" active={editor?.isActive('heading', { level: 3 })} onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()} />
-            <ToolbarButton title="Bold" label="B" active={editor?.isActive('bold')} onClick={() => editor?.chain().focus().toggleBold().run()} />
-            <ToolbarButton title="Italic" label="I" active={editor?.isActive('italic')} onClick={() => editor?.chain().focus().toggleItalic().run()} />
-            <ToolbarButton title="Bullet list" label="• List" active={editor?.isActive('bulletList')} onClick={() => editor?.chain().focus().toggleBulletList().run()} />
-            <ToolbarButton title="Numbered list" label="1. List" active={editor?.isActive('orderedList')} onClick={() => editor?.chain().focus().toggleOrderedList().run()} />
-            <ToolbarButton title="Insert image (uploads to Vercel Blob)" label="🖼 Image" onClick={() => inlineFileRef.current?.click()} />
-            <ToolbarButton title="Undo" label="↺" onClick={() => editor?.chain().focus().undo().run()} />
-            <ToolbarButton title="Redo" label="↻" onClick={() => editor?.chain().focus().redo().run()} />
-          </div>
-          <input ref={inlineFileRef} type="file" accept="image/*" hidden onChange={onInlineFile} />
-          <div className="rounded-xl border border-slate-300 focus-within:border-teal focus-within:ring-2 focus-within:ring-teal/30">
-            <EditorContent editor={editor} />
-          </div>
-          {uploading === 'inline' && <p className="mt-1.5 text-xs font-medium text-slate-500">Uploading image…</p>}
-        </div>
-
-        {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-
-        <div className="flex items-center gap-3 border-t border-slate-100 pt-5">
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/admin"
+            className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900"
+          >
+            Cancel
+          </Link>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-teal px-6 py-3 text-sm font-bold text-white transition hover:bg-teal-dark disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60"
           >
-            {saving ? 'Saving…' : post ? 'Save Changes' : 'Publish Post'}
+            {saving && <Loader2 size={15} strokeWidth={2} className="animate-spin" />}
+            {saving ? 'Saving…' : post ? 'Save changes' : 'Publish post'}
           </button>
-          {post && <span className="text-xs text-slate-400">Slug (fixed): /blog/{post.slug}</span>}
         </div>
+      </div>
+
+      <div className="space-y-6">
+        {/* Post details */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+          <div className="space-y-5">
+            <div>
+              <label htmlFor="post-title" className={labelClass}>
+                Title
+              </label>
+              <input
+                id="post-title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                placeholder="Post title — the URL slug is generated from this"
+                className={`${inputClass} text-base font-medium`}
+              />
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="post-category" className={labelClass}>
+                  Category
+                </label>
+                <select
+                  id="post-category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className={`${inputClass} cursor-pointer`}
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="post-author" className={labelClass}>
+                  Author
+                </label>
+                <input
+                  id="post-author"
+                  value={author}
+                  onChange={(e) => setAuthor(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="post-image" className={labelClass}>
+                Featured image
+              </label>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  disabled={uploading}
+                  onClick={() => featuredFileRef.current?.click()}
+                  className="inline-flex h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60"
+                >
+                  {uploading ? (
+                    <Loader2 size={15} strokeWidth={2} className="animate-spin" />
+                  ) : (
+                    <Upload size={15} strokeWidth={2} />
+                  )}
+                  {uploading ? 'Uploading…' : 'Upload'}
+                </button>
+                <input
+                  id="post-image"
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  placeholder="…or paste an image URL"
+                  className={inputClass}
+                />
+              </div>
+              <input
+                ref={featuredFileRef}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={onFeaturedFile}
+              />
+              {imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl}
+                  alt="Featured preview"
+                  className="mt-3 h-36 w-full rounded-xl border border-slate-200 object-cover"
+                />
+              )}
+            </div>
+
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-600">
+              <input
+                type="checkbox"
+                checked={featured}
+                onChange={(e) => setFeatured(e.target.checked)}
+                className="mt-0.5 size-4 accent-teal"
+              />
+              <span>
+                <span className="block font-medium text-slate-800">Feature this post</span>
+                <span className="mt-0.5 block text-[12.5px] text-slate-500">
+                  Shown as the large card at the top of the blog listing.
+                </span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        {/* Content editor */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="flex items-center gap-2 text-[13px] font-medium text-slate-700">
+                <ImagePlus size={15} strokeWidth={2} className="text-teal-dark" />
+                Content
+              </p>
+              <p className="mt-1 text-[12.5px] text-slate-500">
+                Rich text with headings, lists, links and inline images.
+              </p>
+            </div>
+          </div>
+
+          <RichTextEditor
+            initialContent={content}
+            onChange={setContent}
+            onUploadImage={uploadImage}
+            placeholder="Write your story…"
+          />
+
+          {error && (
+            <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-600">
+              {error}
+            </p>
+          )}
+
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+            <span className="text-xs text-slate-400">
+              {post ? `Slug (fixed): /blog/${post.slug}` : 'Slug is generated from the title on publish.'}
+            </span>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-lg bg-teal-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60"
+            >
+              {saving && <Loader2 size={15} strokeWidth={2} className="animate-spin" />}
+              {saving ? 'Saving…' : post ? 'Save changes' : 'Publish post'}
+            </button>
+          </div>
+        </section>
       </div>
     </form>
   )
