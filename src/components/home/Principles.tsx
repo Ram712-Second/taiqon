@@ -61,16 +61,15 @@ export default function Principles() {
                 <span className="mono-label text-ink-mute">Operating principles</span>
               </div>
               <h2 className="mt-7 font-display font-semibold leading-[0.98] tracking-[-0.045em] text-ink text-[clamp(2.3rem,4.6vw,4.1rem)]">
-                How we hold
+                How we work
                 <br />
-                ourselves to the{' '}
+                with{' '}
                 <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
-                  work.
+                  you.
                 </span>
               </h2>
               <p className="mt-6 max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                These are not values on a wall. They are the commitments we make at kickoff and
-                are held to at every review.
+                Four promises we make at the start and check at every review.
               </p>
             </div>
           </div>

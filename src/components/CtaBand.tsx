@@ -73,13 +73,13 @@ export default function CtaBand() {
                 <br />
                 that{' '}
                 <span className="font-serif font-normal italic tracking-[-0.01em] text-[#e6d2a8]">
-                  runs.
+                  works.
                 </span>
               </h2>
 
               <div className="flex flex-col justify-end lg:col-span-4 lg:pb-1">
                 <p className="max-w-sm text-[16px] leading-[1.7] text-[#f4efe4]/70">
-                  Tell us what you are trying to build or fix. We reply within 8
+                  Tell us what you want to build or fix. We reply within 8
                   working hours with clear next steps.
                 </p>
 

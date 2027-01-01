@@ -35,7 +35,7 @@ const LAYERS: HeroLayer[] = [
     n: '03',
     label: 'GROW',
     tech: 'Digital Marketing',
-    sub: 'SEO · AEO · Performance · Social',
+    sub: 'SEO · AI Search · Ads · Social',
     accent: '#ff6a45',
     emissive: 0x6e2a17,
   },
@@ -142,7 +142,7 @@ function drawLayerCanvas(
   }
   ctx.fillText('CORE SERVICES', W - 64, 70)
   ctx.fillStyle = 'rgba(244, 239, 228, 0.24)'
-  ctx.fillText('TAIQON / 2026', W - 64, H - 38)
+  ctx.fillText('TAIQON / 2027', W - 64, H - 38)
   ctx.restore()
 }
 

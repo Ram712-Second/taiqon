@@ -145,7 +145,7 @@ export function ParallaxComponent() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
                   <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
-                    TAIQON — Engineering Studio · Dubai &amp; Kerala
+                    TAIQON — Technology Partner · Dubai &amp; Kerala
                   </span>
                 </div>
 
@@ -153,9 +153,7 @@ export function ParallaxComponent() {
                   id="hero-title"
                   className="mt-6 font-display font-semibold leading-[0.9] tracking-[-0.045em] text-[#f4efe4] text-[clamp(1.75rem,8.8vw,4rem)] md:mt-7 lg:text-[clamp(3.3rem,5vw,6.1rem)]"
                 >
-                  Software, security
-                  <br />
-                  and growth
+                  Websites, apps and AI
                   <br />
                   <span className="font-serif text-[1.1em] font-normal italic leading-[0.82] tracking-[-0.02em] text-[#e6d2a8]">
                     built for your business.
@@ -166,10 +164,9 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run AI-powered digital marketing, websites,
-                  web and mobile apps, cybersecurity including VAPT, AI systems and
-                  cloud platforms — and train the teams who operate them through
-                  Taiqon Academy.
+                  We develop software, secure it and market it, and train
+                  your team. Based in Dubai, with a branch in
+                  Thiruvananthapuram.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">

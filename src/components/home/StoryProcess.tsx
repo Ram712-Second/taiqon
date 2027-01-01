@@ -12,13 +12,13 @@ const storySteps = [
   },
   {
     ...processSteps[1],
-    big: ['Design the', 'whole system.'],
+    big: ['Plan before', 'we build.'],
     background: '#101f19',
     color: '#fcf6ec',
   },
   {
     ...processSteps[2],
-    big: ['Ship working', 'software.'],
+    big: ['See it', 'working early.'],
     background: '#efe6d8',
     color: '#1b211b',
   },
