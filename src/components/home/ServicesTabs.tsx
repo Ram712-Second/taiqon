@@ -262,11 +262,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'digital-marketing',
     label: 'Digital Marketing',
-    text: 'Growth that connects to the product. We fix the technical foundation, use AI to speed up content and campaign workflows, run measured acquisition experiments and report on pipeline rather than vanity metrics.',
+    text: 'Marketing that reports on real business results. We fix the technical basics, use AI to speed up content and campaigns, and test what we do — so you see leads and sales, not vanity numbers.',
     points: [
-      'Technical SEO audits and implementation',
-      'AI-assisted content and campaign workflows',
-      'Analytics, attribution and conversion tracking',
+      'Technical SEO audits and fixes',
+      'AI-assisted content and campaigns',
+      'Analytics that show what brings customers in',
     ],
     href: '/services#digital-growth',
     accent: '#f4c95d',
@@ -306,7 +306,7 @@ const tabs: ServiceTab[] = [
   {
     id: 'software-development',
     label: 'Software Development',
-    text: 'Websites, web and mobile apps, SaaS platforms and internal tools. From a validated prototype to production, we own the full build: architecture, interface, APIs, testing, deployment and handover.',
+    text: 'Websites, web and mobile apps, SaaS platforms and internal tools. We handle the whole build — planning, design, code, testing, launch and handover — so your team can run it without us.',
     points: [
       'Web applications, dashboards and customer portals',
       'Mobile apps for iOS and Android',
@@ -351,11 +351,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'cybersecurity',
     label: 'Cybersecurity',
-    text: 'We test web applications and infrastructure the way attackers do: a scoped vulnerability assessment, hands-on penetration testing and a web application security review — with findings ranked by real risk and a remediation report your engineers can act on.',
+    text: 'We test your website and systems the way real attackers do: a planned vulnerability assessment, hands-on penetration testing (VAPT) and a web application review. You get risks ranked by importance and a report your engineers can act on.',
     points: [
-      'Vulnerability assessment',
-      'Penetration testing',
-      'Web application security',
+      'Vulnerability assessment — find the weak spots',
+      'Penetration testing — a controlled attack test',
+      'Web application security — websites and apps',
     ],
     href: '/services#cybersecurity',
     accent: '#ff6a45',
@@ -395,11 +395,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'ai-engineering',
     label: 'AI Engineering',
-    text: 'We build AI systems that give dependable answers: assistants that use your own data, automation of repetitive tasks, and accuracy testing before launch.',
+    text: 'We build AI assistants and automation you can trust. They answer using your own data, take over repetitive tasks, and are tested for accuracy before launch.',
     points: [
-      'LLM applications and internal copilots',
-      'Workflow automation and task-specific agents',
-      'Evaluation harnesses, guardrails and monitoring',
+      'AI assistants and internal copilots',
+      'Automation for repetitive work',
+      'Accuracy testing, guardrails and monitoring',
     ],
     href: '/services#ai-engineering',
     accent: '#ff6a45',
@@ -439,11 +439,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'cloud-data',
     label: 'Cloud & Data',
-    text: 'We set up and run the technology behind your product: a secure cloud setup, automated infrastructure, data pipelines that feed your reports, and release pipelines that ship updates safely.',
+    text: 'We set up and run the technology behind your product: secure cloud hosting, automated systems, data that feeds your reports, and safe, regular updates.',
     points: [
-      'Cloud architecture and secure starting environments',
-      'Infrastructure as code and environment automation',
-      'Security reviews and cloud cost optimisation',
+      'Cloud setup, secure from day one',
+      'Automated infrastructure and environments',
+      'Security reviews and cloud cost control',
     ],
     href: '/services#cloud-data',
     accent: '#0f9d8c',
@@ -483,7 +483,7 @@ const tabs: ServiceTab[] = [
   {
     id: 'training',
     label: 'Training',
-    text: 'Through Taiqon Academy: practical, portfolio-focused programmes in software, digital marketing, artificial intelligence and entrepreneurship — online and offline, plus private cohorts for teams and institutions.',
+    text: 'Through Taiqon Academy: hands-on programmes in software, digital marketing, AI and entrepreneurship. Learn online or on-site, build a portfolio, or book a private cohort for your team.',
     points: [
       'Software — Vibe Coding and Software Development',
       'Digital Marketing · AI for Everyone · Practical AI · AI for Engineers',
@@ -613,10 +613,10 @@ export default function ServicesTabs() {
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  TAIQON is an engineering company in Dubai and Thiruvananthapuram,
-                  Kerala. We design, build and run software, AI-powered digital
-                  marketing, cybersecurity including VAPT and cloud platforms — and
-                  train the teams who operate them through Taiqon Academy.
+                  TAIQON is a technology company in Dubai and Thiruvananthapuram,
+                  Kerala. We build software and AI systems, test security, run
+                  digital marketing, manage cloud platforms — and train your team
+                  through Taiqon Academy.
                 </p>
                 <p className="mono-label text-ink-mute">Dubai · Thiruvananthapuram · Remote</p>
               </div>

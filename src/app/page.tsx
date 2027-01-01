@@ -17,7 +17,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'TAIQON — Software, Security & Digital Growth in Dubai',
   description:
-    'TAIQON is an engineering company in Dubai and Thiruvananthapuram, Kerala. We build AI-powered digital marketing, web and mobile apps, cybersecurity including VAPT, AI systems and cloud platforms, and train teams through Taiqon Academy.',
+    'TAIQON builds websites, apps and AI systems, tests security, runs digital marketing and trains teams. Offices in Dubai, UAE and Thiruvananthapuram, Kerala.',
   alternates: { canonical: 'https://taiqontech.com' },
   openGraph: {
     title: 'TAIQON — Software, Security & Digital Growth in Dubai',

@@ -69,8 +69,8 @@ export default function Principles() {
                 </span>
               </h2>
               <p className="mt-6 max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                These are not values on a wall. They are the commitments we make at kickoff and
-                are held to at every review.
+                These are not words on a wall. They are promises we make at the
+                start and keep at every review.
               </p>
             </div>
           </div>

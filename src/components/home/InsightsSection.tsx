@@ -197,8 +197,8 @@ export default function InsightsSection({ posts }: { posts: InsightPost[] }) {
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-5 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  Practical writing on AI systems, product engineering and technology training.
-                  No trend reports, just what we learn building and operating software.
+                  Practical articles on AI, software and training. No trend
+                  reports — just what we learn building and running software.
                 </p>
                 {posts.length > 0 && (
                   <Link href="/blog" className="link-arrow self-start">

@@ -162,32 +162,32 @@ export const processSteps = [
   {
     number: '01',
     title: 'Discovery',
-    summary: 'We map the problem, constraints and what success actually looks like.',
-    deliverables: ['Stakeholder interviews', 'Technical audit', 'Scope and risk register'],
+    summary: 'We listen first, then agree the problem, the limits and what success looks like.',
+    deliverables: ['Conversations with your team', 'Technical audit', 'Clear scope and risks'],
   },
   {
     number: '02',
     title: 'Architecture',
-    summary: 'We choose the stack, draw the system and agree the delivery plan before writing code.',
-    deliverables: ['System blueprint', 'Data model', 'Delivery roadmap'],
+    summary: 'We pick the tools, design the system and agree the plan before writing code.',
+    deliverables: ['System design', 'Data plan', 'Delivery roadmap'],
   },
   {
     number: '03',
     title: 'Build',
-    summary: 'Short sprints with working software at every review. No black-box development.',
-    deliverables: ['Sprint demos', 'Automated tests', 'Staging environment'],
+    summary: 'Short sprints, working software at every review. Nothing hidden.',
+    deliverables: ['Sprint demos', 'Automated tests', 'Test environment'],
   },
   {
     number: '04',
     title: 'Launch',
-    summary: 'We ship with monitoring, runbooks and a rollback path already in place.',
-    deliverables: ['CI/CD pipeline', 'Observability dashboards', 'Launch checklist'],
+    summary: 'We launch with monitoring in place and a safe way back if anything goes wrong.',
+    deliverables: ['Release pipeline', 'Monitoring dashboards', 'Launch checklist'],
   },
   {
     number: '05',
     title: 'Operate',
-    summary: 'After go-live we stay accountable for reliability, improvements and handover.',
-    deliverables: ['Reliability targets and incident response guides', 'Monthly improvement plan', 'Team handover'],
+    summary: 'After launch we stay responsible for reliability, improvements and handover.',
+    deliverables: ['Reliability targets and response guides', 'Monthly improvement plan', 'Team handover'],
   },
 ]
 
@@ -195,22 +195,22 @@ export const principles = [
   {
     number: '01',
     title: 'Senior engineers on the work',
-    body: 'The people in your kickoff call are the people writing the code. No handover to a junior bench after signing.',
+    body: 'The people you meet at the start are the people who do the work. Nothing is passed to juniors after you sign.',
   },
   {
     number: '02',
-    title: 'Production-grade from day one',
-    body: 'Environments, tests, access control and monitoring are part of the build, not a phase bolted on before launch.',
+    title: 'Built properly from day one',
+    body: 'Testing, security and monitoring are part of the build from the start — not bolted on before launch.',
   },
   {
     number: '03',
     title: 'You own everything',
-    body: 'Repositories, infrastructure, documentation and credentials sit in your accounts from the start of the engagement.',
+    body: 'Your code, systems, documents and logins sit in your accounts from day one. Nothing locks you to us.',
   },
   {
     number: '04',
-    title: 'Evidence over opinion',
-    body: 'Architecture decisions are written down. Experiments have a metric. AI features have an evaluation set before release.',
+    title: 'Proof, not opinions',
+    body: 'Decisions are written down. Marketing tests have a number to beat. AI features are tested before release.',
   },
 ]
 

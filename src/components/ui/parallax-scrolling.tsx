@@ -145,7 +145,7 @@ export function ParallaxComponent() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#f4c95d]" aria-hidden="true" />
                   <span className="mono-label text-[10px] text-[#f4efe4]/60 sm:text-[11px]">
-                    TAIQON — Engineering Studio · Dubai &amp; Kerala
+                    TAIQON — Technology Partner · Dubai &amp; Kerala
                   </span>
                 </div>
 
@@ -166,10 +166,9 @@ export function ParallaxComponent() {
                   className="mt-6 max-w-[47ch] text-[15px] leading-[1.7] text-[#f4efe4]/65 md:mt-7 md:text-[17px]"
                   style={{ textShadow: '0 2px 20px rgba(5,14,11,0.55)' }}
                 >
-                  We design, build and run AI-powered digital marketing, websites,
-                  web and mobile apps, cybersecurity including VAPT, AI systems and
-                  cloud platforms — and train the teams who operate them through
-                  Taiqon Academy.
+                  We build websites, web and mobile apps, AI systems and cloud
+                  platforms. We test your security, run your digital marketing,
+                  and train your team to run it all — through Taiqon Academy.
                 </p>
 
                 <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-9">
