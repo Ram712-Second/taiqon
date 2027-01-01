@@ -1,0 +1,1238 @@
+{
+  "generatedAt": "2027-01-01T07:13:02.178Z",
+  "baseUrl": "https://taiqon.vercel.app",
+  "summary": {
+    "pass": 59,
+    "warn": 44,
+    "fail": 5,
+    "pagesTested": 15,
+    "internalLinksChecked": 21
+  },
+  "pages": [
+    {
+      "path": "/",
+      "label": "Home",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 836,
+        "sections": 11,
+        "headings": {
+          "h1": 1,
+          "h2": 9,
+          "h3": 5,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 60,
+        "images": 11,
+        "imagesNoAlt": 5,
+        "forms": 0,
+        "jsonLdTypes": [
+          "Organization",
+          "LocalBusiness",
+          "WebSite"
+        ]
+      }
+    },
+    {
+      "path": "/services",
+      "label": "Services",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 1224,
+        "sections": 10,
+        "headings": {
+          "h1": 1,
+          "h2": 8,
+          "h3": 8,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 70,
+        "images": 2,
+        "imagesNoAlt": 1,
+        "forms": 0,
+        "jsonLdTypes": [
+          "ItemList",
+          "BreadcrumbList"
+        ]
+      }
+    },
+    {
+      "path": "/training",
+      "label": "Training",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 677,
+        "sections": 5,
+        "headings": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 4,
+          "h4": 10,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 64,
+        "images": 2,
+        "imagesNoAlt": 1,
+        "forms": 0,
+        "jsonLdTypes": [
+          "EducationalOrganization",
+          "BreadcrumbList"
+        ]
+      }
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 1120,
+        "sections": 8,
+        "headings": {
+          "h1": 1,
+          "h2": 7,
+          "h3": 23,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 62,
+        "images": 3,
+        "imagesNoAlt": 2,
+        "forms": 0,
+        "jsonLdTypes": [
+          "AboutPage",
+          "BreadcrumbList"
+        ]
+      }
+    },
+    {
+      "path": "/blog",
+      "label": "Insights",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 249,
+        "sections": 3,
+        "headings": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 58,
+        "images": 1,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 384,
+        "sections": 2,
+        "headings": {
+          "h1": 1,
+          "h2": 1,
+          "h3": 0,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 57,
+        "images": 1,
+        "imagesNoAlt": 0,
+        "forms": 1,
+        "jsonLdTypes": [
+          "ContactPage",
+          "BreadcrumbList"
+        ]
+      }
+    },
+    {
+      "path": "/careers",
+      "label": "Careers",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 645,
+        "sections": 4,
+        "headings": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 7,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 58,
+        "images": 2,
+        "imagesNoAlt": 1,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/faq",
+      "label": "FAQ",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 509,
+        "sections": 2,
+        "headings": {
+          "h1": 1,
+          "h2": 1,
+          "h3": 0,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 55,
+        "images": 1,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": [
+          "FAQPage"
+        ]
+      }
+    },
+    {
+      "path": "/privacy",
+      "label": "Privacy Policy",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 697,
+        "sections": 13,
+        "headings": {
+          "h1": 1,
+          "h2": 11,
+          "h3": 2,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 53,
+        "images": 1,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/terms",
+      "label": "Terms of Service",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 462,
+        "sections": 10,
+        "headings": {
+          "h1": 1,
+          "h2": 8,
+          "h3": 0,
+          "h4": 4,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 53,
+        "images": 1,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/register",
+      "label": "Register (redirect)",
+      "status": 307,
+      "expected": 307,
+      "location": "/training",
+      "error": null,
+      "counts": {
+        "words": 9,
+        "sections": 0,
+        "headings": {
+          "h1": 0,
+          "h2": 0,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 0,
+        "images": 0,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/admin",
+      "label": "Admin (protected)",
+      "status": 307,
+      "expected": 307,
+      "location": "/admin/login",
+      "error": null,
+      "counts": {
+        "words": 3,
+        "sections": 0,
+        "headings": {
+          "h1": 0,
+          "h2": 0,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 0,
+        "images": 0,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/admin/login",
+      "label": "Admin login",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 14,
+        "sections": 0,
+        "headings": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 0,
+        "images": 0,
+        "imagesNoAlt": 0,
+        "forms": 1,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/this-route-should-not-exist-audit",
+      "label": "404 test",
+      "status": 404,
+      "expected": 404,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 23,
+        "sections": 0,
+        "headings": {
+          "h1": 1,
+          "h2": 1,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 0,
+        "images": 0,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "path": "/blog/this-post-should-not-exist-audit",
+      "label": "Missing blog post",
+      "status": 500,
+      "expected": 404,
+      "location": null,
+      "error": null,
+      "counts": {
+        "words": 8,
+        "sections": 0,
+        "headings": {
+          "h1": 1,
+          "h2": 1,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "links": 0,
+        "images": 0,
+        "imagesNoAlt": 0,
+        "forms": 0,
+        "jsonLdTypes": []
+      }
+    }
+  ],
+  "internalLinks": [
+    {
+      "url": "https://taiqon.vercel.app/",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services#software-development",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services#cybersecurity",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services#digital-growth",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services#ai-engineering",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/services#cloud-data",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/training",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/about",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/blog",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/contact",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/#what-we-do",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/careers",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/faq",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/training#programmes",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/rss.xml",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/privacy",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/terms",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/blog?category=AI%20%26%20Technology",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/blog?category=Development",
+      "status": 200,
+      "location": null,
+      "error": null
+    },
+    {
+      "url": "https://taiqon.vercel.app/blog?category=Training",
+      "status": 200,
+      "location": null,
+      "error": null
+    }
+  ],
+  "externalLinks": [
+    {
+      "url": "https://taiqonacademy.com/",
+      "status": 200,
+      "finalUrl": "https://taiqonacademy.com/",
+      "error": null
+    },
+    {
+      "url": "https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/",
+      "status": 200,
+      "finalUrl": "https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/",
+      "error": null
+    },
+    {
+      "url": "https://twitter.com/Taiqon2970401",
+      "status": 200,
+      "finalUrl": "https://x.com/Taiqon2970401",
+      "error": null
+    },
+    {
+      "url": "https://www.instagram.com/taiqontech/",
+      "status": 200,
+      "finalUrl": "https://www.instagram.com/taiqontech/",
+      "error": null
+    },
+    {
+      "url": "https://www.facebook.com/profile.php?id=61589397355865",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/people/Taiqon/61589397355865/",
+      "error": null
+    },
+    {
+      "url": "https://taiqonacademy.com/?utm_source=taiqontech&utm_medium=training",
+      "status": 200,
+      "finalUrl": "https://taiqonacademy.com/?utm_source=taiqontech&utm_medium=training",
+      "error": null
+    },
+    {
+      "url": "https://wa.me/971567617499",
+      "status": 200,
+      "finalUrl": "https://api.whatsapp.com/send/?phone=971567617499&text&type=phone_number&app_absent=0",
+      "error": null
+    }
+  ],
+  "sitemapUrls": [
+    "https://taiqontech.com",
+    "https://taiqontech.com/services",
+    "https://taiqontech.com/training",
+    "https://taiqontech.com/about",
+    "https://taiqontech.com/contact",
+    "https://taiqontech.com/blog",
+    "https://taiqontech.com/careers",
+    "https://taiqontech.com/faq"
+  ],
+  "checks": [
+    {
+      "area": "Page /",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Home"
+    },
+    {
+      "area": "Page /services",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Services"
+    },
+    {
+      "area": "Page /training",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Training"
+    },
+    {
+      "area": "Page /about",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "About"
+    },
+    {
+      "area": "Page /blog",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Insights"
+    },
+    {
+      "area": "Page /contact",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Contact"
+    },
+    {
+      "area": "Page /careers",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Careers"
+    },
+    {
+      "area": "Page /faq",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "FAQ"
+    },
+    {
+      "area": "Page /privacy",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Privacy Policy"
+    },
+    {
+      "area": "Page /terms",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Terms of Service"
+    },
+    {
+      "area": "Page /register",
+      "status": "WARN",
+      "name": "Redirects to /training with HTTP 307",
+      "detail": "Use 308 for a permanent redirect"
+    },
+    {
+      "area": "Page /admin",
+      "status": "PASS",
+      "name": "Admin is protected and redirects to login",
+      "detail": "307 → /admin/login"
+    },
+    {
+      "area": "Page /admin/login",
+      "status": "PASS",
+      "name": "Returns HTTP 200",
+      "detail": "Admin login"
+    },
+    {
+      "area": "Page /this-route-should-not-exist-audit",
+      "status": "PASS",
+      "name": "Returns HTTP 404",
+      "detail": "404 test"
+    },
+    {
+      "area": "Page /blog/this-post-should-not-exist-audit",
+      "status": "FAIL",
+      "name": "Returns HTTP 500 instead of 404",
+      "detail": "Unknown route resolves to a server error"
+    },
+    {
+      "area": "SEO /",
+      "status": "PASS",
+      "name": "Title present (53 chars)",
+      "detail": "TAIQON — Software, Security & Digital Growth in Dubai"
+    },
+    {
+      "area": "SEO /",
+      "status": "WARN",
+      "name": "Meta description is 235 chars (>160)",
+      "detail": "Will be truncated in search results"
+    },
+    {
+      "area": "SEO /",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com"
+    },
+    {
+      "area": "SEO /",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Software, security and growth built for your business."
+    },
+    {
+      "area": "SEO /",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /services",
+      "status": "PASS",
+      "name": "Title present (17 chars)",
+      "detail": "Services | TAIQON"
+    },
+    {
+      "area": "SEO /services",
+      "status": "WARN",
+      "name": "Meta description is 175 chars (>160)",
+      "detail": "Will be truncated in search results"
+    },
+    {
+      "area": "SEO /services",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/services"
+    },
+    {
+      "area": "SEO /services",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Engineering that holds up in production."
+    },
+    {
+      "area": "SEO /services",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /training",
+      "status": "PASS",
+      "name": "Title present (34 chars)",
+      "detail": "Taiqon Academy — Training | TAIQON"
+    },
+    {
+      "area": "SEO /training",
+      "status": "WARN",
+      "name": "Meta description is 189 chars (>160)",
+      "detail": "Will be truncated in search results"
+    },
+    {
+      "area": "SEO /training",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/training"
+    },
+    {
+      "area": "SEO /training",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Practical skills. Built for the AI era."
+    },
+    {
+      "area": "SEO /training",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /about",
+      "status": "PASS",
+      "name": "Title present (14 chars)",
+      "detail": "About | TAIQON"
+    },
+    {
+      "area": "SEO /about",
+      "status": "WARN",
+      "name": "Meta description is 226 chars (>160)",
+      "detail": "Will be truncated in search results"
+    },
+    {
+      "area": "SEO /about",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/about"
+    },
+    {
+      "area": "SEO /about",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Build it. Grow it. Secure it. Teach it."
+    },
+    {
+      "area": "SEO /about",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /blog",
+      "status": "PASS",
+      "name": "Title present (17 chars)",
+      "detail": "Insights | TAIQON"
+    },
+    {
+      "area": "SEO /blog",
+      "status": "PASS",
+      "name": "Meta description present (115 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /blog",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/blog"
+    },
+    {
+      "area": "SEO /blog",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Notes from the engineering floor."
+    },
+    {
+      "area": "SEO /blog",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h1 → h4"
+    },
+    {
+      "area": "SEO /contact",
+      "status": "PASS",
+      "name": "Title present (16 chars)",
+      "detail": "Contact | TAIQON"
+    },
+    {
+      "area": "SEO /contact",
+      "status": "PASS",
+      "name": "Meta description present (146 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /contact",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/contact"
+    },
+    {
+      "area": "SEO /contact",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Tell us what you are building."
+    },
+    {
+      "area": "SEO /contact",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /careers",
+      "status": "PASS",
+      "name": "Title present (16 chars)",
+      "detail": "Careers | TAIQON"
+    },
+    {
+      "area": "SEO /careers",
+      "status": "PASS",
+      "name": "Meta description present (100 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /careers",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/careers"
+    },
+    {
+      "area": "SEO /careers",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Build software that ships."
+    },
+    {
+      "area": "SEO /careers",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /faq",
+      "status": "PASS",
+      "name": "Title present (12 chars)",
+      "detail": "FAQ | TAIQON"
+    },
+    {
+      "area": "SEO /faq",
+      "status": "PASS",
+      "name": "Meta description present (113 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /faq",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/faq"
+    },
+    {
+      "area": "SEO /faq",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Questions, answered plainly."
+    },
+    {
+      "area": "SEO /faq",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /privacy",
+      "status": "PASS",
+      "name": "Title present (23 chars)",
+      "detail": "Privacy Policy | TAIQON"
+    },
+    {
+      "area": "SEO /privacy",
+      "status": "PASS",
+      "name": "Meta description present (123 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /privacy",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/privacy"
+    },
+    {
+      "area": "SEO /privacy",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Privacy Policy"
+    },
+    {
+      "area": "SEO /privacy",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "SEO /terms",
+      "status": "PASS",
+      "name": "Title present (25 chars)",
+      "detail": "Terms of Service | TAIQON"
+    },
+    {
+      "area": "SEO /terms",
+      "status": "PASS",
+      "name": "Meta description present (145 chars)",
+      "detail": ""
+    },
+    {
+      "area": "SEO /terms",
+      "status": "WARN",
+      "name": "Canonical points to another host (taiqontech.com)",
+      "detail": "https://taiqontech.com/terms"
+    },
+    {
+      "area": "SEO /terms",
+      "status": "PASS",
+      "name": "Exactly one H1",
+      "detail": "Terms of Service"
+    },
+    {
+      "area": "SEO /terms",
+      "status": "WARN",
+      "name": "Heading levels skip a level",
+      "detail": "h2 → h4"
+    },
+    {
+      "area": "Images /",
+      "status": "WARN",
+      "name": "5 of 11 images have empty/missing alt",
+      "detail": "/_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75, /hero-stack-poster-2.webp, /hero-stack-poster-2.webp, /_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75, /_"
+    },
+    {
+      "area": "Images /services",
+      "status": "WARN",
+      "name": "1 of 2 images have empty/missing alt",
+      "detail": "/_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75"
+    },
+    {
+      "area": "Images /training",
+      "status": "WARN",
+      "name": "1 of 2 images have empty/missing alt",
+      "detail": "/_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75"
+    },
+    {
+      "area": "Images /about",
+      "status": "WARN",
+      "name": "2 of 3 images have empty/missing alt",
+      "detail": "/_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75, /_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75"
+    },
+    {
+      "area": "Images /blog",
+      "status": "PASS",
+      "name": "All 1 images have alt text",
+      "detail": ""
+    },
+    {
+      "area": "Images /contact",
+      "status": "PASS",
+      "name": "All 1 images have alt text",
+      "detail": ""
+    },
+    {
+      "area": "Images /careers",
+      "status": "WARN",
+      "name": "1 of 2 images have empty/missing alt",
+      "detail": "/_next/image?url=%2Fdubai-skyline.webp&w=3840&q=75"
+    },
+    {
+      "area": "Images /faq",
+      "status": "PASS",
+      "name": "All 1 images have alt text",
+      "detail": ""
+    },
+    {
+      "area": "Images /privacy",
+      "status": "PASS",
+      "name": "All 1 images have alt text",
+      "detail": ""
+    },
+    {
+      "area": "Images /terms",
+      "status": "PASS",
+      "name": "All 1 images have alt text",
+      "detail": ""
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "All 21 unique internal links resolve",
+      "detail": ""
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link OK (200)",
+      "detail": "https://taiqonacademy.com/"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link OK (200)",
+      "detail": "https://www.linkedin.com/company/taiqon-technologies-pvt-ltd/"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link redirects (200)",
+      "detail": "https://twitter.com/Taiqon2970401 → https://x.com/Taiqon2970401"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link OK (200)",
+      "detail": "https://www.instagram.com/taiqontech/"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link redirects (200)",
+      "detail": "https://www.facebook.com/profile.php?id=61589397355865 → https://www.facebook.com/people/Taiqon/61589397355865/"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link OK (200)",
+      "detail": "https://taiqonacademy.com/?utm_source=taiqontech&utm_medium=training"
+    },
+    {
+      "area": "Links",
+      "status": "PASS",
+      "name": "External link redirects (200)",
+      "detail": "https://wa.me/971567617499 → https://api.whatsapp.com/send/?phone=971567617499&text&type=phone_number&app_absent=0"
+    },
+    {
+      "area": "Robots",
+      "status": "FAIL",
+      "name": "Sitemap host does not match site host",
+      "detail": "declares https://taiqontech.com/sitemap.xml"
+    },
+    {
+      "area": "Robots",
+      "status": "WARN",
+      "name": "Disallow: /_next/ blocks CSS/JS needed for rendering",
+      "detail": "Googlebot needs /_next/static to render pages"
+    },
+    {
+      "area": "Sitemap",
+      "status": "PASS",
+      "name": "Sitemap reachable with 8 URLs",
+      "detail": ""
+    },
+    {
+      "area": "Sitemap",
+      "status": "FAIL",
+      "name": "All 8 URLs point to another host",
+      "detail": "https://taiqontech.com"
+    },
+    {
+      "area": "Sitemap",
+      "status": "WARN",
+      "name": "/privacy is not in the sitemap",
+      "detail": "Minor — legal pages are still indexable"
+    },
+    {
+      "area": "Sitemap",
+      "status": "WARN",
+      "name": "/terms is not in the sitemap",
+      "detail": "Minor — legal pages are still indexable"
+    },
+    {
+      "area": "RSS",
+      "status": "WARN",
+      "name": "RSS feed is valid but has 0 items",
+      "detail": "Blog appears empty in production"
+    },
+    {
+      "area": "RSS",
+      "status": "WARN",
+      "name": "RSS channel link points to another host",
+      "detail": "https://taiqontech.com/blog"
+    },
+    {
+      "area": "Content",
+      "status": "WARN",
+      "name": "Blog has no published articles",
+      "detail": "Empty state shown — check DATABASE_URL / seed in the deployment"
+    },
+    {
+      "area": "Contact form",
+      "status": "PASS",
+      "name": "Form rendered with 6 fields",
+      "detail": "name, email, company, service, budget, message"
+    },
+    {
+      "area": "Contact form",
+      "status": "PASS",
+      "name": "3 required field(s) use native validation",
+      "detail": "name, email, message"
+    },
+    {
+      "area": "Contact form",
+      "status": "WARN",
+      "name": "Submission uses a mailto: link (opens visitor’s email client)",
+      "detail": "No server-side delivery — fails for webmail-only visitors; newer Web3Forms version exists on branch but is not deployed"
+    },
+    {
+      "area": "Domain",
+      "status": "FAIL",
+      "name": "Canonical/OG/sitemap host is taiqontech.com, but site is served from taiqon.vercel.app",
+      "detail": "Search engines and social previews resolve to the other host"
+    },
+    {
+      "area": "Social",
+      "status": "FAIL",
+      "name": "og:image is broken (404)",
+      "detail": "https://taiqontech.com/og-image.jpg"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "Missing content-security-policy",
+      "detail": "Add via next.config headers()"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "Missing x-content-type-options",
+      "detail": "Add via next.config headers()"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "Missing x-frame-options",
+      "detail": "Add via next.config headers()"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "Missing referrer-policy",
+      "detail": "Add via next.config headers()"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "Missing permissions-policy",
+      "detail": "Add via next.config headers()"
+    },
+    {
+      "area": "Headers",
+      "status": "PASS",
+      "name": "strict-transport-security present",
+      "detail": "max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "area": "Headers",
+      "status": "WARN",
+      "name": "x-powered-by exposes Next.js",
+      "detail": "Disable poweredByHeader"
+    },
+    {
+      "area": "Privacy",
+      "status": "PASS",
+      "name": "No third-party scripts on the home page (matches privacy policy)",
+      "detail": ""
+    },
+    {
+      "area": "Performance",
+      "status": "WARN",
+      "name": "Favicon/app icon is 466 KB (loaded on every page)",
+      "detail": "/icon.png should be a small favicon + a separate touch icon"
+    },
+    {
+      "area": "Admin",
+      "status": "PASS",
+      "name": "Admin login is noindex, nofollow",
+      "detail": ""
+    },
+    {
+      "area": "Admin",
+      "status": "PASS",
+      "name": "Admin posts API rejects unauthenticated requests (401)",
+      "detail": ""
+    }
+  ]
+}
