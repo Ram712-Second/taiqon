@@ -163,31 +163,31 @@ export const processSteps = [
     number: '01',
     title: 'Discovery',
     summary: 'We listen first, then agree the problem, the limits and what success looks like.',
-    deliverables: ['Conversations with your team', 'Technical audit', 'Clear scope and risks'],
+    deliverables: ['Team discussions', 'Technical review', 'Clear scope and risks'],
   },
   {
     number: '02',
     title: 'Architecture',
-    summary: 'We pick the tools, design the system and agree the plan before writing code.',
-    deliverables: ['System design', 'Data plan', 'Delivery roadmap'],
+    summary: 'We choose the tools, design the system and agree the plan with you before writing code.',
+    deliverables: ['System design', 'Data plan', 'Delivery timeline'],
   },
   {
     number: '03',
     title: 'Build',
-    summary: 'Short sprints, working software at every review. Nothing hidden.',
-    deliverables: ['Sprint demos', 'Automated tests', 'Test environment'],
+    summary: 'We work in short cycles and show you working software at every review.',
+    deliverables: ['Progress demos', 'Automated tests', 'Test environment'],
   },
   {
     number: '04',
     title: 'Launch',
-    summary: 'We launch with monitoring in place and a safe way back if anything goes wrong.',
-    deliverables: ['Release pipeline', 'Monitoring dashboards', 'Launch checklist'],
+    summary: 'We monitor the launch and keep a safe way back if anything goes wrong.',
+    deliverables: ['Release process', 'Monitoring dashboards', 'Launch checklist'],
   },
   {
     number: '05',
     title: 'Operate',
-    summary: 'After launch we stay responsible for reliability, improvements and handover.',
-    deliverables: ['Reliability targets and response guides', 'Monthly improvement plan', 'Team handover'],
+    summary: 'After launch, we help keep it reliable, improve it and hand over to your team.',
+    deliverables: ['Support plan', 'Monthly improvements', 'Team handover'],
   },
 ]
 
@@ -195,22 +195,22 @@ export const principles = [
   {
     number: '01',
     title: 'Senior engineers on the work',
-    body: 'The people you meet at the start are the people who do the work. Nothing is passed to juniors after you sign.',
+    body: 'The people you meet at the start are the people who do the work.',
   },
   {
     number: '02',
     title: 'Built properly from day one',
-    body: 'Testing, security and monitoring are part of the build from the start — not bolted on before launch.',
+    body: 'Testing, security and monitoring are part of the build.',
   },
   {
     number: '03',
     title: 'You own everything',
-    body: 'Your code, systems, documents and logins sit in your accounts from day one. Nothing locks you to us.',
+    body: 'Your code, documents and logins stay in your accounts.',
   },
   {
     number: '04',
     title: 'Proof, not opinions',
-    body: 'Decisions are written down. Marketing tests have a number to beat. AI features are tested before release.',
+    body: 'We record decisions, set targets for marketing tests and test AI features before release.',
   },
 ]
 

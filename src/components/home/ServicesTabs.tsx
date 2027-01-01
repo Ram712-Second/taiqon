@@ -260,58 +260,13 @@ type ServiceTab = {
 
 const tabs: ServiceTab[] = [
   {
-    id: 'digital-marketing',
-    label: 'Digital Marketing',
-    text: 'Marketing that reports on real business results. We fix the technical basics, use AI to speed up content and campaigns, and test what we do — so you see leads and sales, not vanity numbers.',
-    points: [
-      'Technical SEO audits and fixes',
-      'AI-assisted content and campaigns',
-      'Analytics that show what brings customers in',
-    ],
-    href: '/services#digital-growth',
-    accent: '#f4c95d',
-    cards: [
-      { title: 'Technical SEO', motif: 'search' },
-      { title: 'Paid acquisition', motif: 'target' },
-      { title: 'Conversion tracking', motif: 'funnel' },
-    ],
-    photos: [
-      {
-        src: '/services/dm-1.jpg',
-        title: 'Technical SEO',
-        alt: 'Detailed view of programming code on a computer screen',
-      },
-      {
-        src: '/services/dm-2.jpg',
-        title: 'Paid acquisition',
-        alt: 'Business professional analysing performance data on a laptop',
-      },
-      {
-        src: '/services/dm-3.jpg',
-        title: 'Conversion tracking',
-        alt: 'Laptop displaying a data analytics graph in an office',
-      },
-      {
-        src: '/services/dm-4.jpg',
-        title: 'Analytics & attribution',
-        alt: 'Team analysing market trends and graphs on a laptop',
-      },
-      {
-        src: '/services/dm-5.jpg',
-        title: 'Content strategy',
-        alt: 'Laptop showing graphs beside printed documents and reports',
-      },
-    ],
-  },
-  {
     id: 'software-development',
     label: 'Software Development',
-    text: 'Websites, web and mobile apps, SaaS platforms and internal tools. We handle the whole build — planning, design, code, testing, launch and handover — so your team can run it without us.',
+    text: 'Websites, apps and business systems built around the way you work.',
     points: [
-      'Web applications, dashboards and customer portals',
-      'Mobile apps for iOS and Android',
-      'SaaS platforms, internal tools and integrations',
-      'Code you own, with documentation your team can use',
+      'Business websites and web apps',
+      'Android and iOS mobile apps',
+      'APIs and system integration',
     ],
     href: '/services#software-development',
     accent: '#f4c95d',
@@ -323,13 +278,8 @@ const tabs: ServiceTab[] = [
     photos: [
       {
         src: '/services/web-1.jpg',
-        title: 'Web applications',
+        title: 'Web apps',
         alt: 'Developer typing code on a laptop',
-      },
-      {
-        src: '/services/saas-1.jpg',
-        title: 'Product discovery',
-        alt: 'Team planning strategy on a whiteboard with sticky notes',
       },
       {
         src: '/services/web-4.jpg',
@@ -338,68 +288,19 @@ const tabs: ServiceTab[] = [
       },
       {
         src: '/services/saas-2.jpg',
-        title: 'CI/CD & testing',
+        title: 'Integrations',
         alt: 'Close-up of programming code on a computer screen',
-      },
-      {
-        src: '/services/web-5.jpg',
-        title: 'SaaS dashboards',
-        alt: 'Laptop displaying analytics charts next to a tablet',
-      },
-    ],
-  },
-  {
-    id: 'cybersecurity',
-    label: 'Cybersecurity',
-    text: 'We test your website and systems the way real attackers do: a planned vulnerability assessment, hands-on penetration testing (VAPT) and a web application review. You get risks ranked by importance and a report your engineers can act on.',
-    points: [
-      'Vulnerability assessment — find the weak spots',
-      'Penetration testing — a controlled attack test',
-      'Web application security — websites and apps',
-    ],
-    href: '/services#cybersecurity',
-    accent: '#ff6a45',
-    cards: [
-      { title: 'Vulnerability assessment', motif: 'shield' },
-      { title: 'Penetration testing', motif: 'target' },
-      { title: 'Web application security', motif: 'search' },
-    ],
-    photos: [
-      {
-        src: '/services/cyber-1.jpg',
-        title: 'Vulnerability assessment',
-        alt: 'Man in a hoodie using a laptop in a dark room',
-      },
-      {
-        src: '/services/cyber-2.jpg',
-        title: 'Penetration testing',
-        alt: 'Woman in a hoodie working late on a laptop with code on the screen',
-      },
-      {
-        src: '/services/cyber-3.jpg',
-        title: 'Web application security',
-        alt: 'Close-up of CSS code displayed on a computer monitor',
-      },
-      {
-        src: '/services/cyber-4.jpg',
-        title: 'VAPT reporting',
-        alt: 'Man in a blue hoodie sitting with a laptop in darkness',
-      },
-      {
-        src: '/services/cyber-5.jpg',
-        title: 'Security monitoring',
-        alt: 'Security officer in a dark control room with monitors',
       },
     ],
   },
   {
     id: 'ai-engineering',
     label: 'AI Engineering',
-    text: 'We build AI assistants and automation you can trust. They answer using your own data, take over repetitive tasks, and are tested for accuracy before launch.',
+    text: 'AI that does a clear job, tested before your customers see it.',
     points: [
-      'AI assistants and internal copilots',
-      'Automation for repetitive work',
-      'Accuracy testing, guardrails and monitoring',
+      'AI assistants and chatbots',
+      'Automation of repeated tasks',
+      'AI features inside your existing software',
     ],
     href: '/services#ai-engineering',
     accent: '#ff6a45',
@@ -416,22 +317,12 @@ const tabs: ServiceTab[] = [
       },
       {
         src: '/services/ai-2.jpg',
-        title: 'Task automation',
+        title: 'Automation',
         alt: 'Robotic hand reaching into a digital network',
       },
       {
-        src: '/services/ai-3.jpg',
-        title: 'Accuracy testing',
-        alt: 'Person analysing data and charts on a laptop',
-      },
-      {
-        src: '/services/ai-4.jpg',
-        title: 'LLM applications',
-        alt: 'Colourful programming code on a computer screen',
-      },
-      {
         src: '/services/ai-5.jpg',
-        title: 'Workflow automation',
+        title: 'AI features',
         alt: 'Detailed view of code and file structure in a development environment',
       },
     ],
@@ -439,11 +330,11 @@ const tabs: ServiceTab[] = [
   {
     id: 'cloud-data',
     label: 'Cloud & Data',
-    text: 'We set up and run the technology behind your product: secure cloud hosting, automated systems, data that feeds your reports, and safe, regular updates.',
+    text: 'Reliable cloud systems and data you can actually use.',
     points: [
-      'Cloud setup, secure from day one',
-      'Automated infrastructure and environments',
-      'Security reviews and cloud cost control',
+      'Cloud setup and migration',
+      'Dashboards and reports',
+      'Monitoring, backups and support',
     ],
     href: '/services#cloud-data',
     accent: '#0f9d8c',
@@ -455,39 +346,97 @@ const tabs: ServiceTab[] = [
     photos: [
       {
         src: '/services/cloud-1.jpg',
-        title: 'Cloud architecture',
+        title: 'Cloud migration',
         alt: 'Data center corridor with server racks',
       },
       {
         src: '/services/cloud-2.jpg',
-        title: 'Infrastructure as code',
+        title: 'Dashboards',
         alt: 'Detailed close-up of programming code on a monitor',
       },
       {
-        src: '/services/cloud-3.jpg',
-        title: 'Security & cost reviews',
-        alt: 'Close-up of a padlock on a metal surface',
-      },
-      {
         src: '/services/cloud-4.jpg',
-        title: 'Data pipelines',
+        title: 'Managed support',
         alt: 'IT technician managing systems in a server room',
       },
+    ],
+  },
+  {
+    id: 'cybersecurity',
+    label: 'Cybersecurity',
+    text: 'Find weak points before someone else does.',
+    points: [
+      'Vulnerability assessment and penetration testing (VAPT)',
+      'Security monitoring',
+      'Fix plans and compliance support',
+    ],
+    href: '/services#cybersecurity',
+    accent: '#ff6a45',
+    cards: [
+      { title: 'Vulnerability assessment', motif: 'shield' },
+      { title: 'Penetration testing', motif: 'target' },
+      { title: 'Web application security', motif: 'search' },
+    ],
+    photos: [
       {
-        src: '/services/cloud-5.jpg',
-        title: 'Release pipelines',
-        alt: 'Programming code on a computer screen during a release',
+        src: '/services/cyber-1.jpg',
+        title: 'VAPT',
+        alt: 'Man in a hoodie using a laptop in a dark room',
+      },
+      {
+        src: '/services/cyber-5.jpg',
+        title: 'Monitoring',
+        alt: 'Security officer in a dark control room with monitors',
+      },
+      {
+        src: '/services/cyber-4.jpg',
+        title: 'Compliance',
+        alt: 'Man in a blue hoodie sitting with a laptop in darkness',
+      },
+    ],
+  },
+  {
+    id: 'digital-marketing',
+    label: 'Digital Marketing',
+    text: 'Marketing measured by leads and sales.',
+    points: [
+      'SEO and AI search optimisation',
+      'Paid ads and social media',
+      'Analytics that show what brings customers in',
+    ],
+    href: '/services#digital-growth',
+    accent: '#f4c95d',
+    cards: [
+      { title: 'Technical SEO', motif: 'search' },
+      { title: 'Paid acquisition', motif: 'target' },
+      { title: 'Conversion tracking', motif: 'funnel' },
+    ],
+    photos: [
+      {
+        src: '/services/dm-1.jpg',
+        title: 'SEO',
+        alt: 'Detailed view of programming code on a computer screen',
+      },
+      {
+        src: '/services/dm-2.jpg',
+        title: 'Paid ads',
+        alt: 'Business professional analysing performance data on a laptop',
+      },
+      {
+        src: '/services/dm-4.jpg',
+        title: 'Social media',
+        alt: 'Team analysing market trends and graphs on a laptop',
       },
     ],
   },
   {
     id: 'training',
     label: 'Training',
-    text: 'Through Taiqon Academy: hands-on programmes in software, digital marketing, AI and entrepreneurship. Learn online or on-site, build a portfolio, or book a private cohort for your team.',
+    text: 'Hands-on courses for students, professionals and company teams.',
     points: [
-      'Software — Vibe Coding and Software Development',
-      'Digital Marketing · AI for Everyone · Practical AI · AI for Engineers',
-      'Entrepreneurship · private cohorts for teams and institutions',
+      'Software and AI courses',
+      'Digital marketing courses',
+      'Training for company teams',
     ],
     href: 'https://taiqonacademy.com',
     external: true,
@@ -499,29 +448,19 @@ const tabs: ServiceTab[] = [
     ],
     photos: [
       {
-        src: '/services/tr-1.jpg',
-        title: 'Live learning',
-        alt: 'Group of people with laptops engaged in a workshop meeting',
-      },
-      {
-        src: '/services/tr-2.jpg',
-        title: 'Private cohorts',
-        alt: 'Group of professionals collaborating on laptops in a modern office',
-      },
-      {
-        src: '/services/tr-3.jpg',
-        title: 'Online + offline',
-        alt: 'Two people working on laptops at an office desk',
-      },
-      {
         src: '/services/tr-4.jpg',
-        title: 'Practical projects',
+        title: 'Students',
         alt: 'Presenter engaging an attentive audience during a workshop',
       },
       {
-        src: '/services/tr-5.jpg',
-        title: 'Capstone portfolio',
-        alt: 'Diverse group of adults in a workshop session',
+        src: '/services/tr-2.jpg',
+        title: 'Professionals',
+        alt: 'Group of professionals collaborating on laptops in a modern office',
+      },
+      {
+        src: '/services/tr-1.jpg',
+        title: 'Teams',
+        alt: 'Group of people with laptops engaged in a workshop meeting',
       },
     ],
   },
@@ -604,19 +543,16 @@ export default function ServicesTabs() {
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               <h2 className="font-display font-semibold leading-[0.95] tracking-[-0.045em] text-ink text-[clamp(2.5rem,6vw,5.4rem)] lg:col-span-8">
-                We build software and AI systems that{' '}
+                What we can do for{' '}
                 <span className="font-serif font-normal italic tracking-[-0.015em] text-teal-dark">
-                  work
-                </span>{' '}
-                in the real world.
+                  you.
+                </span>
               </h2>
 
               <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-1">
                 <p className="max-w-md text-[16px] leading-[1.75] text-ink-soft">
-                  TAIQON is a technology company in Dubai and Thiruvananthapuram,
-                  Kerala. We build software and AI systems, test security, run
-                  digital marketing, manage cloud platforms — and train your team
-                  through Taiqon Academy.
+                  From your first website to AI systems, we build it, protect
+                  it, promote it and teach your team to use it.
                 </p>
                 <p className="mono-label text-ink-mute">Dubai · Thiruvananthapuram · Remote</p>
               </div>

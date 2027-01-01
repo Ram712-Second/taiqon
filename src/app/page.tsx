@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { ogImage } from '@/app/layout'
-import { Suspense } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ScrollProgress from '@/components/ui/ScrollProgress'
@@ -8,9 +7,9 @@ import Hero from '@/components/home/Hero'
 import ServicesTabs from '@/components/home/ServicesTabs'
 import StoryProcess from '@/components/home/StoryProcess'
 import Principles from '@/components/home/Principles'
-import InsightsSection, { type InsightPost } from '@/components/home/InsightsSection'
+import InsightsSection from '@/components/home/InsightsSection'
+import AcademySection from '@/components/home/AcademySection'
 import CtaBand from '@/components/CtaBand'
-import { prisma } from '@/lib/prisma'
 
 export const revalidate = 60
 
@@ -128,53 +127,7 @@ const jsonLd = {
   ],
 }
 
-async function getLatestPosts(): Promise<InsightPost[]> {
-  try {
-    const posts = await prisma.post.findMany({
-      orderBy: [{ createdAt: 'desc' }],
-      take: 3,
-      select: {
-        slug: true,
-        title: true,
-        excerpt: true,
-        category: true,
-        readTime: true,
-        createdAt: true,
-      },
-    })
-    return posts.map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.excerpt,
-      category: p.category,
-      readTime: p.readTime,
-      date: p.createdAt.toISOString(),
-    }))
-  } catch {
-    return []
-  }
-}
 
-async function LatestInsights() {
-  const posts = await getLatestPosts()
-  return <InsightsSection posts={posts} />
-}
-
-function InsightsFallback() {
-  return (
-    <section className="section-pad border-b border-line bg-cream" aria-hidden="true">
-      <div className="mx-auto w-full max-w-[1320px] px-5 md:px-8 lg:px-12">
-        <div className="h-3 w-28 bg-line" />
-        <div className="mt-8 h-10 w-2/3 max-w-xl bg-line/70" />
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div className="h-44 border-t border-line" />
-          <div className="h-44 border-t border-line" />
-          <div className="h-44 border-t border-line" />
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export default function Home() {
   return (
@@ -189,9 +142,8 @@ export default function Home() {
       <ServicesTabs />
       <StoryProcess />
       <Principles />
-      <Suspense fallback={<InsightsFallback />}>
-        <LatestInsights />
-      </Suspense>
+      <InsightsSection />
+      <AcademySection />
       <CtaBand />
       <Footer />
     </main>

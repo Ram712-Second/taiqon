@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Container from '@/components/Container'
-import { site, capabilities, trainingAreas } from '@/content/site'
+import { site, trainingAreas } from '@/content/site'
 
 const academyProgrammes = trainingAreas.flatMap((area) => area.programmes)
 
@@ -11,6 +11,15 @@ const companyLinks = [
   { label: 'Insights', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
+]
+// Homepage service list — same destinations as the Services page anchors
+const serviceLinks = [
+  { label: 'Software Development', href: '/services#software-development' },
+  { label: 'AI Engineering', href: '/services#ai-engineering' },
+  { label: 'Cloud & Data', href: '/services#cloud-data' },
+  { label: 'Cybersecurity (VAPT)', href: '/services#cybersecurity' },
+  { label: 'Digital Marketing', href: '/services#digital-growth' },
+  { label: 'Training', href: '/training' },
 ]
 
 export default function Footer() {
@@ -39,8 +48,8 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <p className="mono-label text-teal-dark">TAIQON</p>
             <p className="mt-5 max-w-sm font-display text-[1.85rem] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
-              From blueprint to production. We build, market and secure the
-              technology — and train the teams who run it.
+              We build, secure and market technology, and train the teams
+              who use it.
             </p>
             <div className="mt-8 text-[14px] text-ink-soft">
               <p>
@@ -72,13 +81,13 @@ export default function Footer() {
             <div>
               <h4 className="mono-label text-ink-mute">Services</h4>
               <ul className="mt-5 space-y-3">
-                {capabilities.map((c) => (
-                  <li key={c.slug}>
+                {serviceLinks.map((c) => (
+                  <li key={c.href}>
                     <Link
                       href={c.href}
                       className="text-[14px] text-ink-soft transition-colors hover:text-ink"
                     >
-                      {c.title}
+                      {c.label}
                     </Link>
                   </li>
                 ))}
